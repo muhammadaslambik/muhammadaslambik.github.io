@@ -4,7 +4,7 @@ export async function triggerRebuild() {
   const token = process.env.GITHUB_DISPATCH_TOKEN;
   if (!token) return;
   try {
-    await fetch(
+    const res = await fetch(
       "https://api.github.com/repos/muhammadaslambik/muhammadaslambik.github.io/actions/workflows/pages.yml/dispatches",
       {
         method: "POST",
@@ -19,7 +19,8 @@ export async function triggerRebuild() {
         signal: AbortSignal.timeout(5000),
       },
     );
+    console.log("rebuild-status", res.status);
   } catch {
-    // diabaikan: jadwal harian tetap menerbitkan ulang
+    console.error("rebuild-trigger-failed");
   }
 }
