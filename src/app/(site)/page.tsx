@@ -6,8 +6,8 @@ import { before } from "@/legacy/before";
 import { after } from "@/legacy/after";
 import { renderApps } from "@/lib/apps-html";
 
-// Diperbarui otomatis tiap jam, dan langsung saat Anda menyimpan di admin
-export const revalidate = 3600;
+// Rilis awal: selalu ambil data terbaru dari Neon
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const items = await db
