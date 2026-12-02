@@ -12,7 +12,8 @@
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
     "build:legacy": "node scripts/build-legacy.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "build:static": "tsx scripts/build-static.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "muhammadaslambik",
   "workers_dev": true,
+  "routes": [{ "pattern": "portfolio.mab-app.eu.org", "custom_domain": true }],
   "keep_vars": true,
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-06-01",
