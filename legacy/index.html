@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Aslambik — AI Automation Engineer</title>
+<meta name="description" content="Muhammad Aslambik — AI Automation Engineer. Merancang workflow n8n dengan integrasi AI Agent untuk proses bisnis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+<nav class="wrap">
+<div class="brand"><span class="mark">MA</span> Muhammad Aslambik</div>
+<div class="navlinks">
+<a href="#home" data-navlink><span data-i18n="en">Home</span><span data-i18n="id">Beranda</span></a>
+<a href="#services" data-navlink><span data-i18n="en">Services</span><span data-i18n="id">Layanan</span></a>
+<a href="#skill" data-navlink><span data-i18n="en">Skills</span><span data-i18n="id">Keahlian</span></a>
+<a href="#project" data-navlink><span data-i18n="en">Projects</span><span data-i18n="id">Proyek</span></a>
+<a href="#contact" data-navlink><span data-i18n="en">Contact</span><span data-i18n="id">Kontak</span></a>
+</div>
+<div class="navright">
+<span class="status-pill"><span class="dot"></span><span data-i18n="en">Open</span><span data-i18n="id">Terbuka</span></span>
+<div class="lang-toggle">
+<button type="button" data-setlang="en">EN</button>
+<button type="button" data-setlang="id">ID</button>
+</div>
+<a href="#contact" class="btn"><span data-i18n="en">Hire Me</span><span data-i18n="id">Rekrut Saya</span></a>
+</div>
+<button class="navmenu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+<span></span><span></span><span></span>
+</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+<div class="mobile-menu-inner">
+<div class="navlinks-mobile">
+<a href="#home" data-navlink><span data-i18n="en">Home</span><span data-i18n="id">Beranda</span></a>
+<a href="#services" data-navlink><span data-i18n="en">Services</span><span data-i18n="id">Layanan</span></a>
+<a href="#skill" data-navlink><span data-i18n="en">Skills</span><span data-i18n="id">Keahlian</span></a>
+<a href="#project" data-navlink><span data-i18n="en">Projects</span><span data-i18n="id">Proyek</span></a>
+<a href="#contact" data-navlink><span data-i18n="en">Contact</span><span data-i18n="id">Kontak</span></a>
+</div>
+<div class="mobile-controls">
+<div class="lang-toggle">
+<button type="button" data-setlang="en">EN</button>
+<button type="button" data-setlang="id">ID</button>
+</div>
+<a href="#contact" class="btn"><span data-i18n="en">Hire Me</span><span data-i18n="id">Rekrut Saya</span></a>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="wrap">
+<div class="hero-top">
+<div class="hero-copy">
+<h1 class="headline">
+<span data-i18n="en">AI Automation<br><span class="accent">for Efficiency.</span></span>
+<span data-i18n="id">Otomatisasi AI<br><span class="accent">untuk Efisiensi.</span></span>
+</h1>
+<p class="lede hero-description">
+<span data-i18n="en">I'm Muhammad Aslambik. I'm ready to build AI-powered workflows that eliminate repetitive tasks and help your business work smarter.</span>
+<span data-i18n="id">Saya Muhammad Aslambik. Saya siap membangun alur kerja otomatis berbasis Kecerdasan Buatan (AI) yang menghilangkan pekerjaan berulang dan membantu bisnis Anda bekerja lebih cerdas.</span>
+</p>
+<div class="hero-cta">
+<a href="#project" class="btn"><span data-i18n="en">See how it works ↓</span><span data-i18n="id">Lihat cara kerjanya ↓</span></a>
+<a href="#contact" class="btn btn-ghost"><span data-i18n="en">Get in touch</span><span data-i18n="id">Hubungi saya</span></a>
+</div>
+</div>
+<div class="hero-photo">
+<div class="hero-photo-glow"></div>
+<img src="foto-profil-transparan-tajam.png" alt="Muhammad Aslambik" loading="lazy">
+<span class="hero-photo-badge">Muhammad Aslambik</span>
+</div>
+</div>
+<div class="flow-card">
+<div class="flow-topbar">
+<span><span data-i18n="en">AI Automation Simulation Example</span><span data-i18n="id">Contoh Simulasi Otomatisasi AI</span></span>
+<span class="live flow-live-label"><span class="dot"></span><span data-i18n="en">WORKFLOW LIVE — 7 nodes · running</span><span data-i18n="id">WORKFLOW AKTIF — 7 node · berjalan</span></span>
+</div>
+<div class="flow-canvas">
+<svg viewBox="0 0 1120 210" xmlns="http://www.w3.org/2000/svg" aria-label="Live CV screening workflow">
+<defs>
+  <filter id="workflowGlow" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="4" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="packetGlow" x="-300%" y="-300%" width="600%" height="600%">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <marker id="arrowMain" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 Z" fill="#5EEAD4"/>
+  </marker>
+  <marker id="arrowPass" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 Z" fill="#FFB454"/>
+  </marker>
+  <marker id="arrowReject" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 Z" fill="#F0876B"/>
+  </marker>
+</defs>
+
+<!-- Main workflow: Form → File Size Validation → Duplicate Check → Extract CV → AI Agent -->
+<path id="path-form-validation" class="flow-path flow-path-main" d="M110 80 H160" marker-end="url(#arrowMain)"/>
+<path id="path-validation-duplicate" class="flow-path flow-path-main" d="M310 80 H360" marker-end="url(#arrowMain)"/>
+<path id="path-duplicate-extract" class="flow-path flow-path-main" d="M510 80 H560" marker-end="url(#arrowMain)"/>
+<path id="path-extract-ai" class="flow-path flow-path-main" d="M710 80 H760" marker-end="url(#arrowMain)"/>
+
+<!-- Branches -->
+<path id="path-pass" class="flow-path flow-path-pass" d="M860 80 C900 80 900 55 940 55" marker-end="url(#arrowPass)"/>
+<path id="path-reject" class="flow-path flow-path-reject" d="M860 80 C900 80 900 125 940 125" marker-end="url(#arrowReject)"/>
+
+<!-- Soft glow behind every active route -->
+<path class="flow-path-glow" stroke="#5EEAD4" d="M110 80 H160"/>
+<path class="flow-path-glow" stroke="#5EEAD4" d="M310 80 H360"/>
+<path class="flow-path-glow" stroke="#5EEAD4" d="M510 80 H560"/>
+<path class="flow-path-glow" stroke="#5EEAD4" d="M710 80 H760"/>
+<path class="flow-path-glow" stroke="#FFB454" d="M860 80 C900 80 900 55 940 55"/>
+<path class="flow-path-glow" stroke="#F0876B" d="M860 80 C900 80 900 125 940 125"/>
+
+<!-- Animated trails make each workflow connection look active -->
+<path class="flow-packet-trail main" d="M110 80 H160"/>
+<path class="flow-packet-trail main" d="M310 80 H360"/>
+<path class="flow-packet-trail main" d="M510 80 H560"/>
+<path class="flow-packet-trail main" d="M710 80 H760"/>
+<path class="flow-packet-trail pass" d="M860 80 C900 80 900 55 940 55"/>
+<path class="flow-packet-trail reject" d="M860 80 C900 80 900 125 940 125"/>
+
+<!-- Moving data packets -->
+<circle class="flow-packet flow-packet-main" r="4">
+  <animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#path-form-validation"/></animateMotion>
+</circle>
+<circle class="flow-packet flow-packet-main" r="4">
+  <animateMotion dur="1.1s" repeatCount="indefinite" begin="-.55s"><mpath href="#path-form-validation"/></animateMotion>
+</circle>
+
+<circle class="flow-packet flow-packet-main" r="4">
+  <animateMotion dur="1.1s" repeatCount="indefinite" begin="-.2s"><mpath href="#path-validation-duplicate"/></animateMotion>
+</circle>
+<circle class="flow-packet flow-packet-main" r="4">
+  <animateMotion dur="1.1s" repeatCount="indefinite" begin="-.75s"><mpath href="#path-validation-duplicate"/></animateMotion>
+</circle>
+
+<circle class="flow-packet flow-packet-main" r="4">
+  <animateMotion dur="1.1s" repeatCount="indefinite" begin="-.4s"><mpath href="#path-duplicate-extract"/></animateMotion>
+</circle>
+<circle class="flow-packet flow-packet-main" r="4">
+  <animateMotion dur="1.1s" repeatCount="indefinite" begin="-.95s"><mpath href="#path-duplicate-extract"/></animateMotion>
+</circle>
+
+<circle class="flow-packet flow-packet-main" r="4">
+  <animateMotion dur="1.1s" repeatCount="indefinite" begin="-.65s"><mpath href="#path-extract-ai"/></animateMotion>
+</circle>
+<circle class="flow-packet flow-packet-main" r="4">
+  <animateMotion dur="1.1s" repeatCount="indefinite" begin="-.1s"><mpath href="#path-extract-ai"/></animateMotion>
+</circle>
+
+<circle class="flow-packet flow-packet-pass" r="4">
+  <animateMotion dur="1.25s" repeatCount="indefinite" begin="-.35s"><mpath href="#path-pass"/></animateMotion>
+</circle>
+<circle class="flow-packet flow-packet-reject" r="4">
+  <animateMotion dur="1.25s" repeatCount="indefinite" begin="-.9s"><mpath href="#path-reject"/></animateMotion>
+</circle>
+
+<!-- Nodes -->
+<g class="flow-node running">
+  <rect x="10" y="50" width="100" height="60" rx="8" fill="#181C22" stroke="#242931"/>
+  <circle class="flow-check" cx="60" cy="50" r="4" fill="#5EEAD4"/>
+  <text x="60" y="75" text-anchor="middle" class="flow-node-title" data-lang-en="Form" data-lang-id="Form">Form</text>
+  <text x="60" y="95" text-anchor="middle" class="flow-node-label" data-lang-en="submission" data-lang-id="pengiriman">submission</text>
+</g>
+
+<g class="flow-node running">
+  <rect x="160" y="50" width="150" height="60" rx="8" fill="#181C22" stroke="#242931"/>
+  <circle class="flow-check" cx="235" cy="50" r="4" fill="#5EEAD4"/>
+  <text x="235" y="75" text-anchor="middle" class="flow-node-title" data-lang-en="File Size Validation" data-lang-id="Validasi Ukuran File">File Size Validation</text>
+  <text x="235" y="95" text-anchor="middle" class="flow-node-label" data-lang-en="size check" data-lang-id="cek ukuran">size check</text>
+</g>
+
+<g class="flow-node running">
+  <rect x="360" y="50" width="150" height="60" rx="8" fill="#181C22" stroke="#242931"/>
+  <circle class="flow-check" cx="435" cy="50" r="4" fill="#5EEAD4"/>
+  <text x="435" y="75" text-anchor="middle" class="flow-node-title" data-lang-en="Duplicate Check" data-lang-id="Cek Duplikat">Duplicate Check</text>
+  <text x="435" y="95" text-anchor="middle" class="flow-node-label" data-lang-en="existing file?" data-lang-id="file sudah ada?">existing file?</text>
+</g>
+
+<g class="flow-node running">
+  <rect x="560" y="50" width="150" height="60" rx="8" fill="#181C22" stroke="#242931"/>
+  <circle class="flow-check" cx="635" cy="50" r="4" fill="#5EEAD4"/>
+  <text x="635" y="75" text-anchor="middle" class="flow-node-title" data-lang-en="Extract CV" data-lang-id="Ekstrak CV">Extract CV</text>
+  <text x="635" y="95" text-anchor="middle" class="flow-node-label" data-lang-en="drive → parse" data-lang-id="drive → parse">drive → parse</text>
+</g>
+
+<g class="flow-node running">
+  <rect x="760" y="50" width="100" height="60" rx="8" fill="#181C22" stroke="#242931"/>
+  <circle class="flow-check" cx="810" cy="50" r="4" fill="#5EEAD4"/>
+  <text x="810" y="75" text-anchor="middle" class="flow-node-title" data-lang-en="AI Agent" data-lang-id="AI Agent">AI Agent</text>
+  <text x="810" y="95" text-anchor="middle" class="flow-node-label" data-lang-en="scoring + JSON" data-lang-id="penilaian + JSON">scoring + JSON</text>
+</g>
+
+<g class="flow-node output-pass running">
+  <rect x="940" y="25" width="150" height="60" rx="8" fill="#181C22" stroke="#FFB454"/>
+  <circle class="flow-check" cx="1015" cy="25" r="4" fill="#FFB454"/>
+  <text x="1015" y="50" text-anchor="middle" class="flow-node-title" fill="#FFB454" data-lang-en="Passed" data-lang-id="Lolos">Passed</text>
+  <text x="1015" y="70" text-anchor="middle" class="flow-node-label" data-lang-en="email + sheet" data-lang-id="email + sheet">email + sheet</text>
+</g>
+
+<g class="flow-node output-reject running">
+  <rect x="940" y="95" width="150" height="60" rx="8" fill="#181C22" stroke="#F0876B"/>
+  <circle class="flow-check" cx="1015" cy="95" r="4" fill="#F0876B"/>
+  <text x="1015" y="120" text-anchor="middle" class="flow-node-title" fill="#F0876B" data-lang-en="Rejected" data-lang-id="Tidak Lolos">Rejected</text>
+  <text x="1015" y="140" text-anchor="middle" class="flow-node-label" data-lang-en="email + sheet" data-lang-id="email + sheet">email + sheet</text>
+</g>
+</svg>
+</div><div class="mobile-swipe-hint" aria-hidden="true">
+  <span class="swipe-side-icon" aria-hidden="true">←</span>
+  <span class="swipe-text" data-i18n="en">Swipe</span>
+  <span class="swipe-text" data-i18n="id">Geser</span>
+  <span class="swipe-side-icon" aria-hidden="true">→</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="wrap">
+<h2 class="sec-title">
+<span data-i18n="en">Services</span>
+<span data-i18n="id">Layanan</span>
+</h2>
+<p class="sec-sub">
+<span data-i18n="en">Three ways I can help turn your manual process into an automated one.</span>
+<span data-i18n="id">Tiga cara saya bisa membantu mengubah proses manual anda jadi otomatis.</span>
+</p>
+<div class="service-grid">
+<div class="service-card">
+<div class="icon-box ai-consulting-icon">
+<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="aiGradient" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8B5CF6"/>
+<stop offset="0.5" stop-color="#EC4899"/>
+<stop offset="1" stop-color="#F59E0B"/>
+</linearGradient>
+</defs>
+<path d="M24 5.5c-3.6 0-6.5 2.9-6.5 6.5v2.1c-4.2.8-7.3 4.5-7.3 8.9v3c0 4.4 3.1 8.1 7.3 8.9v1.6c0 3.6 2.9 6.5 6.5 6.5s6.5-2.9 6.5-6.5v-1.6c4.2-.8 7.3-4.5 7.3-8.9v-3c0-4.4-3.1-8.1-7.3-8.9V12c0-3.6-2.9-6.5-6.5-6.5Z" fill="url(#aiGradient)" opacity=".18" stroke="url(#aiGradient)" stroke-width="2.2"/>
+<path d="M17 20.5h.01M31 20.5h.01M17 29h14M20 34c2.2 1.5 5.8 1.5 8 0" stroke="url(#aiGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 2.5v4M24 41.5v4M6.5 24h4M37.5 24h4M11.6 11.6l2.8 2.8M33.6 33.6l2.8 2.8M36.4 11.6l-2.8 2.8M14.4 33.6l-2.8 2.8" stroke="url(#aiGradient)" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</div>
+<h3><span data-i18n="en">AI Automation Consulting</span><span data-i18n="id">Konsultasi Otomatisasi AI</span></h3>
+<p><span data-i18n="en">Analyze your business process and design an automation that saves time and cost.</span><span data-i18n="id">Menganalisis proses bisnis anda dan merancang otomatisasi yang menghemat waktu dan biaya.</span></p>
+</div>
+<div class="service-card">
+<div class="icon-box n8n-icon-box">
+<img class="n8n-logo" src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png" alt="n8n logo">
+</div>
+<h3><span data-i18n="en">n8n Implementation</span><span data-i18n="id">Implementasi n8n</span></h3>
+<p><span data-i18n="en">Build end-to-end workflow automation using n8n, from setup to deployment.</span><span data-i18n="id">Membangun automasi workflow end-to-end menggunakan n8n, dari setup sampai deployment.</span></p>
+</div>
+<div class="service-card">
+<div class="icon-box mentoring-icon">
+<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="mentorGradient" x1="5" y1="6" x2="43" y2="43" gradientUnits="userSpaceOnUse">
+<stop stop-color="#06B6D4"/>
+<stop offset="0.52" stop-color="#3B82F6"/>
+<stop offset="1" stop-color="#8B5CF6"/>
+</linearGradient>
+</defs>
+<path d="M7 15.5 24 7l17 8.5-17 8.5L7 15.5Z" fill="url(#mentorGradient)" opacity=".2" stroke="url(#mentorGradient)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M14 19v10.2c0 2.7 4.5 5.3 10 5.3s10-2.6 10-5.3V19" stroke="url(#mentorGradient)" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="24" cy="17" r="3.3" fill="url(#mentorGradient)"/>
+<path d="M18.5 40.5c.8-3.8 2.7-5.7 5.5-5.7s4.7 1.9 5.5 5.7" stroke="url(#mentorGradient)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M41 17v8" stroke="url(#mentorGradient)" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="41" cy="28.5" r="1.3" fill="url(#mentorGradient)"/>
+</svg>
+</div>
+<h3><span data-i18n="en">Private Mentoring</span><span data-i18n="id">Mentoring Privat</span></h3>
+<p><span data-i18n="en">Learn AI automation hands-on using your own real business case.</span><span data-i18n="id">Belajar automasi AI secara langsung menggunakan studi kasus bisnis anda sendiri.</span></p>
+</div>
+
+<!-- SERVICE MESSAGE CTA — same concept as the Projects message card -->
+<article class="featured-card cta-card service-message-card">
+  <div class="cta-card-text">
+    <div class="featured-tags cta-tags-row"><span class="tag">Custom</span><div class="cta-icon"><span>✦</span></div></div>
+    <h3><span data-i18n="en">Send a Message About Your Needs</span><span data-i18n="id">Kirim Pesan Sesuai Kebutuhan Anda</span></h3>
+    <p><span data-i18n="en">Not sure which service fits your needs? Send me a message and let's discuss the right automation solution together.</span><span data-i18n="id">Belum yakin layanan mana yang sesuai? Kirim pesan dan mari diskusikan solusi otomatisasi yang tepat untuk kebutuhan Anda.</span></p>
+  </div>
+  <button type="button" class="btn service-open-btn" data-service="">
+    <span data-i18n="en">Send Message</span><span data-i18n="id">Kirim Pesan</span>
+  </button>
+</article>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skill">
+<div class="wrap">
+<h2 class="sec-title">
+<span data-i18n="en">Skills</span>
+<span data-i18n="id">Keahlian</span>
+</h2>
+<p class="sec-sub">
+<span data-i18n="en">I can help build the system and customize the way it looks to people.</span>
+<span data-i18n="id">Saya dapat membantu membangun sistemnya dan sekaligus menyesuaikan tampilan yang dilihat orang.</span>
+</p>
+
+<div class="skill-grid">
+
+<!-- 01 — AUTOMATION & AI -->
+<div class="skill-card skill-card-automation">
+  <div class="num">01</div>
+  <h3><span data-i18n="en">Automation</span><span data-i18n="id">Otomatisasi</span></h3>
+  <p>
+    <span data-i18n="en">Designing and running end-to-end automated systems.</span>
+    <span data-i18n="id">Merancang dan menjalankan sistem otomatis end-to-end.</span>
+  </p>
+
+  <!-- Featured row: n8n + Error Handling -->
+  <div class="skill-featured-logos">
+    <span class="tag">
+      <img src="https://cdn.simpleicons.org/n8n/EA4B71" alt="n8n logo" title="n8n">
+      n8n
+    </span>
+    <span class="tag">
+      <svg class="error-handling-logo" viewBox="0 0 40 40" role="img" aria-label="Error Handling" title="Error Handling">
+        <defs>
+          <linearGradient id="errorGradientNew" x1="4" y1="36" x2="36" y2="4" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FF4D6D"/>
+            <stop offset="0.5" stop-color="#FF9F1C"/>
+            <stop offset="1" stop-color="#FFD166"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#errorGradientNew)"/>
+        <path d="M20 10.5v11.5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="20" cy="28.5" r="2" fill="#fff"/>
+        <path d="M11 14.5a11 11 0 0 1 18 0M9 25.5a13 13 0 0 0 22 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+      </svg>
+      Error Handling
+    </span>
+  </div>
+
+  <!-- Moving row: requested core automation skills -->
+  <div class="skill-marquee skill-marquee-core" aria-label="Automation and AI skills">
+    <div class="skill-marquee-track">
+      <div class="skill-marquee-set">
+        <span class="tag"><img src="https://cdn.simpleicons.org/n8n/EA4B71" alt="n8n logo">n8n</span>
+        <span class="tag"><img src="assets/img/img-180a2c1999.png" alt="REST API logo" title="REST API">REST API</span>
+        <span class="tag"><svg class="webhook-original-logo" viewBox="0 0 40 40" role="img" aria-label="Webhook" title="Webhook"><line x1="20" y1="12.5" x2="14.3" y2="24.5" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><line x1="14" y1="27" x2="26" y2="27" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 11.5c4.2 1 6.3 5.2 5.2 9.6" fill="none" stroke="#EA4B71" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="10.5" r="4" fill="#fff" stroke="#EA4B71" stroke-width="2.6"/><circle cx="13" cy="27" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.6"/><circle cx="27" cy="27" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.6"/></svg>Webhook</span>
+        <span class="tag"><img src="assets/img/img-6df32e2a39.png" alt="AI LLM logo" title="AI/LLM">AI/LLM</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="CRM logo">CRM</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="Database logo">SQL Database</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/elastic/00BFB3" alt="Logging logo">Logging</span>
+        <span class="tag skill-python-js"><span class="skill-dual-logo"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python logo"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript logo"></span>Python/JavaScript</span>
+        <span class="tag"><span class="skill-dual-logo"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker logo"><img src="assets/img/img-5491093119.jpg" alt="VPS logo" title="VPS"></span>Docker/VPS</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/readthedocs/8B5CF6" alt="Documentation logo">Dokumentasi</span>
+      </div>
+      <div class="skill-marquee-set" aria-hidden="true">
+        <span class="tag"><img src="https://cdn.simpleicons.org/n8n/EA4B71" alt="n8n logo">n8n</span>
+        <span class="tag"><img src="assets/img/img-180a2c1999.png" alt="REST API logo" title="REST API">REST API</span>
+        <span class="tag"><svg class="webhook-original-logo" viewBox="0 0 40 40" role="img" aria-label="Webhook" title="Webhook"><line x1="20" y1="12.5" x2="14.3" y2="24.5" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><line x1="14" y1="27" x2="26" y2="27" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 11.5c4.2 1 6.3 5.2 5.2 9.6" fill="none" stroke="#EA4B71" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="10.5" r="4" fill="#fff" stroke="#EA4B71" stroke-width="2.6"/><circle cx="13" cy="27" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.6"/><circle cx="27" cy="27" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.6"/></svg>Webhook</span>
+        <span class="tag"><img src="assets/img/img-6df32e2a39.png" alt="AI LLM logo" title="AI/LLM">AI/LLM</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="CRM logo">CRM</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="Database logo">SQL Database</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/elastic/00BFB3" alt="Logging logo">Logging</span>
+        <span class="tag skill-python-js"><span class="skill-dual-logo"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python logo"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript logo"></span>Python/JavaScript</span>
+        <span class="tag"><span class="skill-dual-logo"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker logo"><img src="assets/img/img-5491093119.jpg" alt="VPS logo" title="VPS"></span>Docker/VPS</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/readthedocs/8B5CF6" alt="Documentation logo">Dokumentasi</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 — DESIGN & CONTENT -->
+<div class="skill-card skill-card-design">
+  <div class="num">02</div>
+  <h3><span data-i18n="en">Design &amp; Content</span><span data-i18n="id">Desain &amp; Konten</span></h3>
+  <p>
+    <span data-i18n="en">Handling the side people directly see and use.</span>
+    <span data-i18n="id">Menyiapkan sisi yang dilihat dan digunakan langsung oleh orang.</span>
+  </p>
+  <div class="skill-design-marquee" aria-label="Design and content skills">
+    <div class="skill-design-track">
+      <div class="skill-design-set">
+        <span class="tag">
+          <svg class="canva-original-logo" viewBox="0 0 64 64" role="img" aria-label="Canva logo" title="Canva">
+            <defs>
+              <linearGradient id="canvaGradientNew" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#00C4CC"/><stop offset="0.5" stop-color="#7B2CFF"/><stop offset="1" stop-color="#8B3DFF"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="url(#canvaGradientNew)"/>
+            <path d="M42.5 27.2c-2.1-3.5-5.8-5.5-10.2-5.5-7 0-12.6 4.6-12.6 10.7 0 6.2 5.5 10.7 12.6 10.7 4.4 0 8.1-2 10.2-5.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>Canva
+        </span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress logo">WordPress</span>
+        <span class="tag github-skill-tag"><img src="https://cdn.simpleicons.org/github/24292F" alt="GitHub logo">GitHub</span>
+      </div>
+      <div class="skill-design-set" aria-hidden="true">
+        <span class="tag">
+          <svg class="canva-original-logo" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="canvaGradientClone" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#00C4CC"/><stop offset="0.5" stop-color="#7B2CFF"/><stop offset="1" stop-color="#8B3DFF"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="url(#canvaGradientClone)"/>
+            <path d="M42.5 27.2c-2.1-3.5-5.8-5.5-10.2-5.5-7 0-12.6 4.6-12.6 10.7 0 6.2 5.5 10.7 12.6 10.7 4.4 0 8.1-2 10.2-5.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>Canva
+        </span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress logo">WordPress</span>
+        <span class="tag github-skill-tag"><img src="https://cdn.simpleicons.org/github/24292F" alt="GitHub logo">GitHub</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 — TOOLS & INTEGRATIONS: moved out of the Automation marquee -->
+<div class="skill-card skill-card-integrations">
+  <div class="num">03</div>
+  <h3>
+    <span data-i18n="en">Tools &amp; Integrations</span>
+    <span data-i18n="id">Alat &amp; Integrasi</span>
+  </h3>
+  <p>
+    <span data-i18n="en">Platforms and integrations used to connect, deploy, and operate automation systems.</span>
+    <span data-i18n="id">Platform dan integrasi yang digunakan untuk menghubungkan, menjalankan, dan mengoperasikan sistem otomatisasi.</span>
+  </p>
+  <div class="integration-marquee" aria-label="Tools and integrations">
+    <div class="integration-track">
+      <div class="integration-set">
+        <span class="tag"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker logo">Docker</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp logo">WhatsApp</span>
+        <span class="tag"><img src="https://fonnte.com/wp-content/uploads/2023/03/Logo-Fonnte-1536x368.png" alt="Fonnte logo" title="Fonnte">Fonnte</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram logo">Telegram</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/tailscale/4C9EEB" alt="Tailscale logo">Tailscale</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube logo">YouTube API</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="Google Sheets logo">Google Sheets API</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/googledrive/4285F4" alt="Google Drive logo">Google Drive API</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail logo">Gmail API</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/google/4285F4" alt="Google logo">Google Workspace</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="Google Gemini logo">Google Gemini AI</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/anthropic/D97757" alt="Claude AI logo">Claude AI</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/openai/10A37F" alt="ChatGPT logo">ChatGPT</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/deepseek/4D6BFE" alt="DeepSeek logo">DeepSeek AI</span>
+      </div>
+      <div class="integration-set" aria-hidden="true">
+        <span class="tag"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker logo">Docker</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp logo">WhatsApp</span>
+        <span class="tag"><img src="https://fonnte.com/wp-content/uploads/2023/03/Logo-Fonnte-1536x368.png" alt="Fonnte logo" title="Fonnte">Fonnte</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram logo">Telegram</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/tailscale/4C9EEB" alt="Tailscale logo">Tailscale</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube logo">YouTube API</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="Google Sheets logo">Google Sheets API</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/googledrive/4285F4" alt="Google Drive logo">Google Drive API</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail logo">Gmail API</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/google/4285F4" alt="Google logo">Google Workspace</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="Google Gemini logo">Google Gemini AI</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/anthropic/D97757" alt="Claude AI logo">Claude AI</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/openai/10A37F" alt="ChatGPT logo">ChatGPT</span>
+        <span class="tag"><img src="https://cdn.simpleicons.org/deepseek/4D6BFE" alt="DeepSeek logo">DeepSeek AI</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+<div class="wrap">
+<div class="featured-projects">
+<h2 class="featured-projects-title"><span data-i18n="en">Projects</span><span data-i18n="id">Proyek</span></h2>
+<div class="featured-grid">
+
+<article class="featured-card cv-card reveal-project">
+  <div class="featured-visual cv" aria-hidden="true">
+    <svg viewBox="0 0 420 220" role="presentation">
+      <defs>
+        <linearGradient id="cvPanel" x1="0" x2="1"><stop stop-color="#121B20"/><stop offset="1" stop-color="#0C1115"/></linearGradient>
+        <linearGradient id="cvBar" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#2F7D70"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient>
+      </defs>
+      <path class="gridline" d="M0 180H420M0 140H420M0 100H420M0 60H420M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220"/>
+      <rect x="24" y="26" width="372" height="166" rx="10" fill="url(#cvPanel)" stroke="#2A333C"/>
+      <rect x="24" y="26" width="372" height="28" rx="10" fill="#151E24"/>
+      <circle cx="42" cy="40" r="4" fill="#5EEAD4"/><circle cx="56" cy="40" r="4" fill="#2F7D70"/><circle cx="70" cy="40" r="4" fill="#5B6169"/>
+      <text x="88" y="43" class="tiny" data-lang-en="AI RECRUITMENT DASHBOARD" data-lang-id="DASBOR REKRUTMEN AI">AI RECRUITMENT DASHBOARD</text>
+      <rect x="42" y="70" width="96" height="104" rx="7" class="soft"/>
+      <circle cx="90" cy="96" r="19" fill="rgba(94,234,212,.12)" stroke="#5EEAD4"/>
+      <path d="M90 85v12l9 5" stroke="#5EEAD4" stroke-width="2" fill="none"/>
+      <text x="57" y="132" class="label" data-lang-en="CVs PROCESSED" data-lang-id="CV DIPROSES">CVs PROCESSED</text><text x="57" y="153" class="title">500+</text>
+      <text x="57" y="168" class="tiny" data-lang-en="AUTO-SCORING ACTIVE" data-lang-id="PENILAIAN OTOMATIS AKTIF">AUTO-SCORING ACTIVE</text>
+      <rect x="156" y="70" width="220" height="104" rx="7" fill="#10161B" stroke="#2A333C"/>
+      <text x="174" y="90" class="label" data-lang-en="CANDIDATE SCORE" data-lang-id="SKOR KANDIDAT">CANDIDATE SCORE</text>
+      <path d="M174 152V111H190V152H204V94H220V152H234V121H250V152H264V82H280V152H294V104H310V152H324V74H340V152H354V116H370V152" fill="none" stroke="url(#cvBar)" stroke-width="7" stroke-linecap="round" class="glow"/>
+      <path d="M174 158H360" class="mutedline"/>
+      <circle cx="345" cy="86" r="17" fill="#122522" stroke="#5EEAD4"/><path d="m337 86 6 6 11-13" fill="none" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="311" y="120" class="tiny" data-lang-en="92% MATCH" data-lang-id="92% COCOK">92% MATCH</text>
+    </svg>
+  </div>
+  <div class="featured-tags"><span class="tag">n8n</span><span class="tag">AI</span><span class="tag">Google Sheets</span></div>
+  <h3><span data-i18n="en">AI CV Screening System</span><span data-i18n="id">Sistem Screening CV Berbasis AI</span></h3>
+  <p><span data-i18n="en">Automated screening for 500+ CVs using AI. Saves 90% of recruitment processing time.</span><span data-i18n="id">Screening 500+ CV secara otomatis menggunakan AI. Menghemat hingga 90% waktu proses rekrutmen.</span></p>
+  <button class="project-open" type="button"><span><span data-i18n="en">View CV Screening Details</span><span data-i18n="id">Lihat Detail CV Screening</span></span><span class="arrow">→</span></button>
+<button class="video-watch-btn" type="button" data-video-target="cv"><svg class="youtube-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+  <path d="M10 9 L16 12 L10 15 Z"></path>
+</svg><span data-i18n="en">Watch Video</span><span data-i18n="id">Tonton Video</span></button>
+<button class="project-workflow-btn" type="button" data-workflow-target="cv">
+  <img class="project-workflow-icon n8n-logo" src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png" alt="n8n logo">
+  <span data-i18n="en">Workflow Example</span><span data-i18n="id">Contoh Alur Kerja</span>
+</button>
+
+</article>
+
+<article class="featured-card docs-card reveal-project">
+  <div class="featured-visual docs" aria-hidden="true">
+    <svg viewBox="0 0 420 220" role="presentation">
+      <path class="gridline" d="M0 170H420M0 130H420M0 90H420M0 50H420M70 0V220M140 0V220M210 0V220M280 0V220M350 0V220"/>
+      <path d="M86 82 210 38l124 44-124 44z" fill="rgba(94,234,212,.05)" stroke="rgba(94,234,212,.28)"/>
+      <path d="M86 82v44l124 44v-44zm248 0v44l-124 44v-44z" fill="rgba(94,234,212,.035)" stroke="rgba(94,234,212,.22)"/>
+      <g class="glow">
+        <rect x="166" y="62" width="88" height="112" rx="7" fill="#121A1E" stroke="#5EEAD4"/>
+        <path d="M184 86h52M184 102h52M184 118h38M184 142h52M184 158h30" stroke="rgba(94,234,212,.58)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="274" cy="90" r="12" fill="#122522" stroke="#5EEAD4"/><path d="m268 90 4 4 7-8" fill="none" stroke="#5EEAD4" stroke-width="2.4"/>
+        <circle cx="146" cy="126" r="12" fill="#122522" stroke="#5EEAD4"/><path d="m140 126 4 4 7-8" fill="none" stroke="#5EEAD4" stroke-width="2.4"/>
+      </g>
+      <path d="M118 126h18M254 90h8" stroke="#5EEAD4" stroke-dasharray="4 5"/>
+      <rect x="48" y="34" width="104" height="34" rx="17" fill="rgba(94,234,212,.08)" stroke="rgba(94,234,212,.25)"/>
+      <text x="69" y="55" class="label" data-lang-en="SORT" data-lang-id="URUTKAN">SORT</text><text x="99" y="55" class="tiny">→ AI</text>
+      <rect x="268" y="150" width="104" height="34" rx="17" fill="rgba(94,234,212,.08)" stroke="rgba(94,234,212,.25)"/>
+      <text x="286" y="171" class="label" data-lang-en="SUMMARY" data-lang-id="RINGKASAN">SUMMARY</text>
+      <text x="144" y="199" class="tiny" data-lang-en="CLASSIFY • EXTRACT • SUMMARIZE" data-lang-id="KLASIFIKASI • EKSTRAK • RINGKAS">CLASSIFY • EXTRACT • SUMMARIZE</text>
+    </svg>
+  </div>
+  <div class="featured-tags"><span class="tag">n8n</span><span class="tag">AI</span><span class="tag">Google Drive</span></div>
+  <h3><span data-i18n="en">Document Sorting &amp; Summarize</span><span data-i18n="id">Pengurutan &amp; Ringkasan Dokumen</span></h3>
+  <p><span data-i18n="en">Automatically sort, classify, and summarize incoming documents using AI.</span><span data-i18n="id">Mengurutkan, mengklasifikasikan, dan merangkum dokumen masuk secara otomatis menggunakan AI.</span></p>
+  <button class="project-open" type="button"><span><span data-i18n="en">View Document Automation Details</span><span data-i18n="id">Lihat Detail Otomatisasi Dokumen</span></span><span class="arrow">→</span></button>
+<button class="video-watch-btn" type="button" data-video-target="document"><svg class="youtube-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+  <path d="M10 9 L16 12 L10 15 Z"></path>
+</svg><span data-i18n="en">Watch Video</span><span data-i18n="id">Tonton Video</span></button>
+<button class="project-workflow-btn" type="button" data-workflow-target="document">
+  <img class="project-workflow-icon n8n-logo" src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png" alt="n8n logo">
+  <span data-i18n="en">Workflow Example</span><span data-i18n="id">Contoh Alur Kerja</span>
+</button>
+
+</article>
+
+<article class="featured-card chat-card reveal-project">
+  <div class="featured-visual chat" aria-hidden="true">
+    <svg viewBox="0 0 420 220" role="presentation">
+      <path class="gridline" d="M0 180H420M0 140H420M0 100H420M0 60H420M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220"/>
+      <g transform="rotate(10 210 110)">
+        <rect x="128" y="22" width="164" height="184" rx="20" fill="#0A0F13" stroke="#3A4850" stroke-width="2"/>
+        <rect x="141" y="43" width="138" height="145" rx="12" fill="#11191E"/>
+        <rect x="188" y="30" width="44" height="5" rx="2.5" fill="#303A42"/>
+        <circle cx="210" cy="196" r="4" fill="#303A42"/>
+        <rect x="154" y="62" width="72" height="22" rx="10" fill="rgba(94,234,212,.12)" stroke="rgba(94,234,212,.26)"/>
+        <rect x="177" y="92" width="84" height="24" rx="10" fill="rgba(94,234,212,.18)" stroke="rgba(94,234,212,.38)"/>
+        <rect x="153" y="124" width="98" height="24" rx="10" fill="rgba(94,234,212,.09)" stroke="rgba(94,234,212,.24)"/>
+        <text x="163" y="77" class="tiny" data-lang-en="Hello, how can I help?" data-lang-id="Halo, ada yang bisa saya bantu?">Hello, how can I help?</text>
+        <text x="188" y="108" class="tiny" data-lang-en="AI response" data-lang-id="Balasan AI">AI response</text>
+        <text x="163" y="140" class="tiny" data-lang-en="Smart &amp; contextual" data-lang-id="Pintar &amp; kontekstual">Smart &amp; contextual</text>
+      </g>
+      <g class="glow">
+        <circle cx="85" cy="74" r="23" fill="#122522" stroke="#5EEAD4"/>
+        <path d="M76 74h18M85 65v18" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M109 82c18 9 27 18 37 32" fill="none" stroke="#5EEAD4" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <circle cx="336" cy="154" r="23" fill="#122522" stroke="#5EEAD4"/>
+        <path d="M326 154h20M336 144v20" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <text x="43" y="121" class="label" data-lang-en="MESSAGE" data-lang-id="PESAN">MESSAGE</text>
+      <text x="305" y="194" class="label" data-lang-en="AI AGENT" data-lang-id="AGEN AI">AI AGENT</text>
+    </svg>
+  </div>
+  <div class="featured-tags"><span class="tag">n8n</span><span class="tag">AI</span><span class="tag">Fonnte</span></div>
+  <h3><span data-i18n="en">WhatsApp AI Chatbot</span><span data-i18n="id">Chatbot AI WhatsApp</span></h3>
+  <p><span data-i18n="en">Auto-reply WhatsApp chatbot integrated with AI for smart, contextual responses.</span><span data-i18n="id">Chatbot WhatsApp auto-reply terintegrasi AI untuk memberikan respons cerdas dan kontekstual.</span></p>
+  <button class="project-open" type="button"><span><span data-i18n="en">View WhatsApp Chatbot Details</span><span data-i18n="id">Lihat Detail Chatbot WhatsApp</span></span><span class="arrow">→</span></button>
+<button class="video-watch-btn" type="button" data-video-target="whatsapp"><svg class="youtube-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+  <path d="M10 9 L16 12 L10 15 Z"></path>
+</svg><span data-i18n="en">Watch Video</span><span data-i18n="id">Tonton Video</span></button>
+<button class="project-workflow-btn" type="button" data-workflow-target="whatsapp">
+  <img class="project-workflow-icon n8n-logo" src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png" alt="n8n logo">
+  <span data-i18n="en">Workflow Example</span><span data-i18n="id">Contoh Alur Kerja</span>
+</button>
+
+</article>
+
+<article class="featured-card reveal-project">
+  <div class="featured-visual" aria-hidden="true">
+    <svg viewBox="0 0 420 220" role="presentation">
+      <defs>
+        <linearGradient id="msPanel" x1="0" x2="1"><stop stop-color="#121B20"/><stop offset="1" stop-color="#0C1115"/></linearGradient>
+      </defs>
+      <path class="gridline" d="M0 180H420M0 140H420M0 100H420M0 60H420M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220"/>
+      <rect x="24" y="26" width="372" height="166" rx="10" fill="url(#msPanel)" stroke="#2A333C"/>
+      <rect x="24" y="26" width="372" height="28" rx="10" fill="#151E24"/>
+      <circle cx="42" cy="40" r="4" fill="#5EEAD4"/><circle cx="56" cy="40" r="4" fill="#2F7D70"/><circle cx="70" cy="40" r="4" fill="#5B6169"/>
+      <text x="88" y="43" class="tiny">memorisejarah.eu.org</text>
+      <rect x="42" y="64" width="336" height="48" rx="7" fill="rgba(94,234,212,.06)" stroke="#2A333C"/>
+      <text x="56" y="82" class="label" data-lang-en="FEATURED ARTICLE" data-lang-id="ARTIKEL PILIHAN">FEATURED ARTICLE</text>
+      <path d="M56 96h170" stroke="rgba(94,234,212,.58)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="300" y="78" width="62" height="20" rx="10" fill="rgba(94,234,212,.08)" stroke="#5EEAD4"/>
+      <text x="314" y="92" class="tiny" data-lang-en="READ" data-lang-id="BACA">READ</text>
+      <rect x="42" y="122" width="104" height="56" rx="7" class="soft"/>
+      <rect x="158" y="122" width="104" height="56" rx="7" class="soft"/>
+      <rect x="274" y="122" width="104" height="56" rx="7" class="soft"/>
+      <path d="M54 138h60M54 150h80M54 162h46M170 138h60M170 150h80M170 162h46M286 138h60M286 150h80M286 162h46" stroke="rgba(94,234,212,.4)" stroke-width="4" stroke-linecap="round"/>
+      <text x="96" y="206" class="tiny">NEXT.JS • POSTGRES • CLOUDFLARE</text>
+    </svg>
+  </div>
+  <div class="featured-tags"><span class="tag">Next.js</span><span class="tag">Postgres</span><span class="tag">Cloudflare</span></div>
+  <h3><span data-i18n="en">Memori Sejarah: History Website + CMS</span><span data-i18n="id">Memori Sejarah: Situs Sejarah + CMS</span></h3>
+  <p><span data-i18n="en">An Indonesian history publishing site with a custom-built CMS: rich-text editor, categories, draft/publish status, and a featured-article hero. Runs entirely on free tiers.</span><span data-i18n="id">Situs artikel sejarah berbahasa Indonesia dengan CMS buatan sendiri: editor teks, kategori, status draf/terbit, dan hero artikel pilihan. Berjalan sepenuhnya di layanan gratis.</span></p>
+  <div class="ms-actions">
+    <a class="primary" href="https://memorisejarah.eu.org" target="_blank" rel="noopener noreferrer"><span data-i18n="en">Visit Website</span><span data-i18n="id">Kunjungi Situs</span> →</a>
+    <a href="https://github.com/muhammadaslambik/memorisejarah" target="_blank" rel="noopener noreferrer"><span data-i18n="en">View on GitHub</span><span data-i18n="id">Lihat di GitHub</span> →</a>
+  </div>
+  </article>
+
+<article class="featured-card cta-card reveal-project project-message-card">
+  <div class="cta-card-text">
+    <div class="featured-tags cta-tags-row"><span class="tag">Custom</span><div class="cta-icon"><span>✦</span></div></div>
+    <h3><span data-i18n="en">Submit Your Project According to Your Needs</span><span data-i18n="id">Sampaikan Proyek Sesuai Kebutuhan Anda</span></h3>
+    <p><span data-i18n="en">Have a different project in mind? Let's discuss it and find the right automation solution together.</span><span data-i18n="id">Punya proyek lain yang ingin dikerjakan? Mari diskusikan dan temukan solusi otomatisasi yang tepat.</span></p>
+  </div>
+  <button type="button" class="btn service-open-btn" data-service=""><span data-i18n="en">Send Message</span><span data-i18n="id">Kirim Pesan</span></button>
+</article>
+
+</div>
+</div>
+<div class="project-live-bar reveal-project" id="project-live-bar" style="--live-color:#39e58c">
+  <div class="project-live-info"><span class="project-live-dot"></span><div><strong id="project-live-title">AI CV Screening System</strong><span id="project-live-text">Automation flow ready • 500+ CV capacity</span></div></div>
+  <div class="project-progress" aria-hidden="true"><i id="project-live-progress"></i></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="wrap">
+<div class="contact-layout">
+<div class="contact-left">
+<h2 class="sec-title">
+<span data-i18n="en">Let's Work Together</span>
+<span data-i18n="id">Mari Bekerja Sama</span>
+</h2>
+<p class="sec-sub">
+<span data-i18n="en">Got a process you want to automate? Or want to learn how to do it yourself. Let's talk about your project.</span>
+<span data-i18n="id">Ada proses yang ingin diotomatisasi? Atau mau belajar cara buatnya sendiri. Mari bicarakan project anda.</span>
+</p>
+<div class="contact-info">
+<a href="mailto:job.muhammadaslambik@gmail.com" class="email">
+<svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5zm2 .2V6l7 5.2L19 6v-.3a.5.5 0 0 0-.5-.5h-13a.5.5 0 0 0-.5.5M19 8.5l-6.4 4.8a1 1 0 0 1-1.2 0L5 8.5v10a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5z"/></svg>
+<span>job.muhammadaslambik@gmail.com</span>
+</a>
+<div class="social-list">
+<a href="https://github.com/muhammadaslambik" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.74.08-.74 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.92 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.53.12-3.19 0 0 1-.32 3.3 1.23A11.4 11.4 0 0 1 12 6.8c1.02 0 2.05.14 3.01.4 2.29-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.89.12 3.19.77.84 1.23 1.91 1.23 3.22 0 4.6-2.8 5.61-5.47 5.91.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5"/></svg></a>
+<a href="https://www.linkedin.com/in/muhammadaslambik/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="linkedin-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="10" x2="8" y2="17"/><circle cx="8" cy="7" r="1"/><path d="M12 17v-4a3 3 0 0 1 6 0v4"/><line x1="12" y1="13" x2="12" y2="10"/></svg></a>
+<a href="https://www.instagram.com/muhammad_aslambik" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2m0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg></a>
+</div>
+</div>
+</div>
+<div class="contact-form-card">
+<form id="contact-form" action="https://api.staticforms.dev/submit" method="POST">
+<input type="hidden" name="apiKey" value="sf_6b4ccbd6e3f0d3b43ee471de">
+<input type="text" name="honeypot" tabindex="-1" autocomplete="off" style="display:none">
+<input type="hidden" name="subject" value="New message from muhammadaslambik.github.io">
+<input type="hidden" name="from_name" value="Muhammad Aslambik Portfolio">
+<input type="checkbox" name="botcheck" style="display:none">
+<div class="field">
+<label for="contact-service">
+<span data-i18n="en">Service</span><span data-i18n="id">Layanan</span>
+</label>
+<select id="contact-service" name="service" class="service-select" required>
+<option value="" selected disabled data-en="Select Your Service Need" data-id="Pilih Layanan Kebutuhan Anda">Select Your Service Need</option>
+<option class="contact-service-option" value="ai-automation-project" data-en="AI Automation Project" data-id="Proyek Membangun Otomatisasi AI">AI Automation Project</option>
+<option class="contact-service-option" value="website-project" data-en="Simple Website Development Project" data-id="Proyek Membangun Situs Website Sederhana">Simple Website Development Project</option>
+<option class="contact-service-option" value="n8n-template" data-en="n8n Workflow Template Purchase" data-id="Pembelian Template Workflow n8n">n8n Workflow Template Purchase</option>
+<option class="contact-service-option" value="error-handling" data-en="Error Handling Service" data-id="Jasa Penanganan Kesalahan">Error Handling Service</option>
+<option class="contact-service-option" value="maintenance" data-en="System Maintenance Service" data-id="Jasa Pemeliharaan Sistem">System Maintenance Service</option>
+<option class="contact-service-option" value="other" data-en="Other" data-id="Lainnya">Other</option>
+</select>
+</div>
+<div class="field">
+<label for="contact-name"><span data-i18n="en">Name</span><span data-i18n="id">Nama</span></label>
+<input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your Name" data-placeholder-en="Your Name" data-placeholder-id="Nama Anda" required>
+</div>
+<div class="field">
+<label for="contact-phone">
+<span data-i18n="en">Phone Number</span><span data-i18n="id">Nomor Telepon</span>
+</label>
+<input id="contact-phone" name="phone" type="tel" autocomplete="tel"
+placeholder="Your Phone Number" data-placeholder-en="Your Phone Number" data-placeholder-id="Nomor Telepon Anda" required>
+</div>
+<div class="field">
+<label for="contact-email">Email</label>
+<input id="contact-email" name="email" type="email" autocomplete="email" placeholder="your@email.com" data-placeholder-en="your@email.com" data-placeholder-id="anda@email.com" required>
+</div>
+<div class="field">
+<label for="contact-message"><span data-i18n="en">Message</span><span data-i18n="id">Pesan</span></label>
+<textarea id="contact-message" name="message" placeholder="How can I help you?" data-placeholder-en="How can I help you?" data-placeholder-id="Bagaimana saya bisa membantu Anda?" required></textarea>
+</div>
+<button type="submit" class="btn" id="contact-submit">
+<span data-i18n="en">Send Message</span><span data-i18n="id">Kirim Pesan</span>
+</button>
+<p id="contact-status" role="status" aria-live="polite" style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px;"></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CV SCREENING CASE STUDY MODAL -->
+<div class="cv-case-modal" id="cv-case-modal" aria-hidden="true">
+  <div class="cv-case-card" role="dialog" aria-modal="true" aria-labelledby="cv-case-title">
+    <div class="cv-case-ambient" aria-hidden="true">
+      <span class="cv-case-orb one"></span><span class="cv-case-orb two"></span><span class="cv-case-orb three"></span>
+    </div>
+    <button type="button" class="cv-case-close" id="cv-case-close" aria-label="Close project details">×</button>
+
+    <div class="cv-case-header">
+      <span class="cv-case-kicker"><i></i><span data-i18n="en">AI AUTOMATION CASE STUDY</span><span data-i18n="id">STUDI KASUS OTOMATISASI AI</span></span>
+      <h2 id="cv-case-title"><span data-i18n="en">AI CV Screening Automation</span><span data-i18n="id">Otomatisasi Screening CV Berbasis AI</span></h2>
+      <p><span data-i18n="en">A complete recruitment screening workflow designed to replace repetitive administrative work with an automated, AI-powered process.</span><span data-i18n="id">Alur kerja screening rekrutmen lengkap yang dirancang untuk menggantikan pekerjaan administratif berulang dengan proses otomatis berbasis AI.</span></p>
+    </div>
+
+    <div class="cv-case-flow cv-workflow-marquee" aria-label="Automation flow">
+  <div class="cv-workflow-track">
+    <div class="cv-workflow-set">
+      <span class="cv-flow-node"><b>01</b><span data-i18n="en">CV Submission</span><span data-i18n="id">Kirim CV</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>02</b><span data-i18n="en">File Size Validation</span><span data-i18n="id">Validasi Ukuran File</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>03</b><span data-i18n="en">Duplicate Check</span><span data-i18n="id">Cek Duplikat</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>04</b><span data-i18n="en">Upload &amp; Download in Google Drive</span><span data-i18n="id">Upload &amp; Download di Google Drive</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>05</b><span data-i18n="en">AI Evaluation &amp; Decision</span><span data-i18n="id">Evaluasi &amp; Keputusan AI</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>06</b><span data-i18n="en">Data Logging in Sheet</span><span data-i18n="id">Pendataan di Sheet</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>07</b><span data-i18n="en">Send Results to Applicant Email</span><span data-i18n="id">Kirim Hasilnya ke Email Pendaftar</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>08</b><span data-i18n="en">Everything Runs Automatically</span><span data-i18n="id">Semuanya Berjalan Otomatis</span></span>
+    </div>
+    <div class="cv-workflow-set" aria-hidden="true">
+      <span class="cv-flow-node"><b>01</b><span data-i18n="en">CV Submission</span><span data-i18n="id">Kirim CV</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>02</b><span data-i18n="en">File Size Validation</span><span data-i18n="id">Validasi Ukuran File</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>03</b><span data-i18n="en">Duplicate Check</span><span data-i18n="id">Cek Duplikat</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>04</b><span data-i18n="en">Upload &amp; Download in Google Drive</span><span data-i18n="id">Upload &amp; Download di Google Drive</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>05</b><span data-i18n="en">AI Evaluation &amp; Decision</span><span data-i18n="id">Evaluasi &amp; Keputusan AI</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>06</b><span data-i18n="en">Data Logging in Sheet</span><span data-i18n="id">Pendataan di Sheet</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>07</b><span data-i18n="en">Send Results to Applicant Email</span><span data-i18n="id">Kirim Hasilnya ke Email Pendaftar</span></span><span class="cv-flow-arrow">→</span>
+      <span class="cv-flow-node"><b>08</b><span data-i18n="en">Everything Runs Automatically</span><span data-i18n="id">Semuanya Berjalan Otomatis</span></span>
+    </div>
+  </div>
+</div>
+
+    <div class="cv-case-sections">
+      <article class="cv-case-section problem">
+        <div class="cv-case-section-heading">
+        <div class="cv-case-icon">⌛</div>
+        <h3><span data-i18n="en">The Problem</span><span data-i18n="id">Masalahnya</span></h3>
+        </div>
+        <ul class="cv-case-list">
+          <li><span data-i18n="en">Recruiters spend valuable time downloading CVs one by one.</span><span data-i18n="id">Perekrut menghabiskan waktu untuk mengunduh CV satu per satu.</span></li>
+          <li><span data-i18n="en">CVs must be reviewed manually, results recorded in Google Sheets, and emails sent individually to candidates.</span><span data-i18n="id">CV harus dibaca manual, hasilnya dicatat di Google Sheets, lalu email dikirim satu per satu kepada kandidat.</span></li>
+          <li><span data-i18n="en">Repetitive administrative work may require multiple people to handle the process.</span><span data-i18n="id">Pekerjaan administratif yang berulang dapat membutuhkan beberapa tenaga manusia.</span></li>
+          <li><span data-i18n="en">The repeated process slows recruitment and makes consistent evaluation harder to maintain.</span><span data-i18n="id">Proses berulang memperlambat perekrutan dan menyulitkan menjaga konsistensi evaluasi.</span></li>
+        </ul>
+      </article>
+
+      <article class="cv-case-section solution">
+        <div class="cv-case-section-heading">
+        <div class="cv-case-icon">💡</div>
+        <h3><span data-i18n="en">The Solution</span><span data-i18n="id">Solusinya</span></h3>
+        </div>
+        <ul class="cv-case-list">
+          <li><span data-i18n="en">Collects CV submissions through an online form.</span><span data-i18n="id">Mengumpulkan kiriman CV melalui formulir online.</span></li>
+          <li><span data-i18n="en">Validates file size and detects duplicate applications automatically.</span><span data-i18n="id">Memvalidasi ukuran file dan mengecek duplikat secara otomatis.</span></li>
+          <li><span data-i18n="en">Stores PDF CVs in Google Drive and extracts their text automatically.</span><span data-i18n="id">Menyimpan CV PDF di Google Drive dan menarik teksnya secara otomatis.</span></li>
+          <li><span data-i18n="en">Uses Google Gemini AI to evaluate each CV against predefined job requirements.</span><span data-i18n="id">Menggunakan Google Gemini AI untuk menilai CV berdasarkan kriteria posisi yang telah ditetapkan.</span></li>
+          <li><span data-i18n="en">Records screening results in Google Sheets and sends acceptance or rejection emails automatically.</span><span data-i18n="id">Mencatat hasil screening di Google Sheets dan mengirim email penerimaan atau penolakan secara otomatis.</span></li>
+        </ul>
+      </article>
+
+      <article class="cv-case-section result">
+        <div class="cv-case-section-heading">
+        <div class="cv-case-icon">🚀</div>
+        <h3><span data-i18n="en">The Result</span><span data-i18n="id">Hasilnya</span></h3>
+        </div>
+        <ul class="cv-case-list">
+          <li><span data-i18n="en">Significantly reduces repetitive manual screening work.</span><span data-i18n="id">Memangkas pekerjaan penyaringan manual yang berulang secara drastis.</span></li>
+          <li><span data-i18n="en">Provides more consistent candidate evaluations with AI assistance.</span><span data-i18n="id">Memberikan penilaian kandidat yang lebih konsisten dengan dukungan AI.</span></li>
+          <li><span data-i18n="en">Automatically responds to candidates by email.</span><span data-i18n="id">Memberikan respons email otomatis kepada setiap pelamar.</span></li>
+          <li><span data-i18n="en">Keeps recruitment data organized in Google Sheets.</span><span data-i18n="id">Membuat seluruh data rekrutmen lebih terorganisir di Google Sheets.</span></li>
+          <li><span data-i18n="en">The system runs automatically, allowing recruiters to focus on interviews and decision-making instead of manual administrative tasks.</span><span data-i18n="id">Sistem berjalan otomatis, sehingga perekrut dapat fokus pada tahap wawancara dan pengambilan keputusan daripada urusan administrasi manual.</span></li>
+        </ul>
+        <div class="cv-case-result-note"><strong><span data-i18n="en">Efficiency note:</span><span data-i18n="id">Catatan efisiensi:</span></strong> <span data-i18n="en">No unverified percentage is claimed here. Actual efficiency can be measured after a manual-vs-automated benchmark.</span><span data-i18n="id">Tidak ada persentase yang belum terverifikasi yang diklaim di sini. Efisiensi aktual dapat diukur melalui benchmark proses manual dibandingkan otomatis.</span></div>
+      </article>
+    </div>
+
+    <div class="cv-case-actions" aria-label="Case study actions">
+      <button type="button" class="cv-case-action video" data-video-target="cv">
+        <svg class="cv-action-icon youtube" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+          <path d="M10 9 L16 12 L10 15 Z"></path>
+        </svg>
+        <span data-i18n="en">Watch Video</span><span data-i18n="id">Tonton Video</span>
+      </button>
+
+      <button type="button" class="cv-case-action workflow" id="cv-example-workflow">
+        <img class="cv-action-icon n8n-bright-logo" src="https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png" alt="n8n logo">
+        <span data-i18n="en">Workflow Example</span><span data-i18n="id">Contoh Alur Kerja</span>
+      </button>
+    </div>
+
+    <div class="cv-case-footer">
+      <div class="cv-case-stack"><span>n8n</span><span>Google Gemini</span><span>Google Drive</span><span>Google Sheets</span><span>Gmail</span></div>
+      <div class="cv-case-footer-note"><span data-i18n="en">End-to-end recruitment automation</span><span data-i18n="id">Otomatisasi rekrutmen end-to-end</span></div>
+    </div>
+
+    
+  </div>
+</div>
+
+<!-- SERVICE MESSAGE MODAL -->
+<div class="service-modal" id="service-message-modal" aria-hidden="true">
+  <div class="service-modal-card" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+    <div class="service-modal-head">
+      <h2 class="service-modal-title" id="service-modal-title">
+        <span data-i18n="en">Send Message</span>
+        <span data-i18n="id">Kirim Pesan</span>
+      </h2>
+      <button type="button" class="service-modal-close" id="service-modal-close" aria-label="Close">×</button>
+    </div>
+
+    <form id="service-contact-form" action="https://api.staticforms.dev/submit" method="POST">
+      <input type="hidden" name="apiKey" value="sf_6b4ccbd6e3f0d3b43ee471de">
+      <input type="text" name="honeypot" tabindex="-1" autocomplete="off" style="display:none">
+      <input type="hidden" name="subject" id="service-form-subject" value="New service inquiry from muhammadaslambik.github.io">
+      <input type="hidden" name="from_name" value="Muhammad Aslambik Portfolio">
+      <input type="checkbox" name="botcheck" style="display:none">
+
+      <div class="field">
+        <label for="service-choice">
+          <span data-i18n="en">Service</span>
+          <span data-i18n="id">Layanan</span>
+        </label>
+        <select id="service-choice" name="service" class="service-select" required>
+          <option value="" selected disabled data-en="Select Your Service Need" data-id="Pilih Layanan Kebutuhan Anda">Select Your Service Need</option>
+          <option class="service-option" value="ai-automation-project" data-en="AI Automation Project" data-id="Proyek Membangun Otomatisasi AI">AI Automation Project</option>
+          <option class="service-option" value="website-project" data-en="Simple Website Development Project" data-id="Proyek Membangun Situs Website Sederhana">Simple Website Development Project</option>
+          <option class="service-option" value="n8n-template" data-en="n8n Workflow Template Purchase" data-id="Pembelian Template Workflow n8n">n8n Workflow Template Purchase</option>
+          <option class="service-option" value="error-handling" data-en="Error Handling Service" data-id="Jasa Penanganan Kesalahan">Error Handling Service</option>
+          <option class="service-option" value="maintenance" data-en="System Maintenance Service" data-id="Jasa Pemeliharaan Sistem">System Maintenance Service</option>
+          <option class="service-option" value="other" data-en="Other" data-id="Lainnya">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="service-name">
+          <span data-i18n="en">Name</span><span data-i18n="id">Nama</span>
+        </label>
+        <input id="service-name" name="name" type="text" autocomplete="name"
+          placeholder="Your Name" data-placeholder-en="Your Name" data-placeholder-id="Nama Anda" required>
+      </div>
+
+      <div class="field">
+        <label for="service-phone">
+          <span data-i18n="en">Phone Number</span><span data-i18n="id">Nomor Telepon</span>
+        </label>
+        <input id="service-phone" name="phone" type="tel" autocomplete="tel"
+          placeholder="Your Phone Number" data-placeholder-en="Your Phone Number" data-placeholder-id="Nomor Telepon Anda" required>
+      </div>
+
+      <div class="field">
+        <label for="service-email">Email</label>
+        <input id="service-email" name="email" type="email" autocomplete="email"
+          placeholder="your@email.com" data-placeholder-en="your@email.com" data-placeholder-id="anda@email.com" required>
+      </div>
+
+      <div class="field">
+        <label for="service-message">
+          <span data-i18n="en">Message</span><span data-i18n="id">Pesan</span>
+        </label>
+        <textarea id="service-message" name="message"
+          placeholder="How can I help you?" data-placeholder-en="How can I help you?"
+          data-placeholder-id="Bagaimana saya bisa membantu Anda?" required></textarea>
+      </div>
+
+      <button type="submit" class="btn" id="service-contact-submit">
+        <span data-i18n="en">Send Message</span><span data-i18n="id">Kirim Pesan</span>
+      </button>
+      <p id="service-contact-status" role="status" aria-live="polite"
+        style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px;"></p>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>muhammadaslambik.github.io</p>
+<p><span data-i18n="en">Built with plain HTML — hosted on GitHub Pages.</span><span data-i18n="id">Dibangun dengan HTML murni — hosted di GitHub Pages.</span></p>
+</div>
+</footer>
+
+<script src="js/script-1.js"></script>
+<script src="js/script-2.js"></script>
+<script src="js/script-3.js"></script>
+<script src="js/script-4.js"></script>
+</body>
+</html>
