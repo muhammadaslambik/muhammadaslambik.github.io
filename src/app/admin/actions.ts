@@ -8,6 +8,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { projects } from "@/lib/db/schema";
 import { verifySession, SESSION_COOKIE } from "@/lib/auth";
+import { triggerRebuild } from "@/lib/publish";
 
 async function requireAdmin() {
   const session = await verifySession((await cookies()).get(SESSION_COOKIE)?.value);
@@ -78,6 +79,7 @@ export async function saveProject(formData: FormData) {
   }
 
   revalidatePath("/");
+  await triggerRebuild();
   revalidatePath("/admin");
   redirect("/admin");
 }
@@ -89,6 +91,7 @@ export async function deleteProject(formData: FormData) {
     await db.delete(projects).where(eq(projects.id, id));
   }
   revalidatePath("/");
+  await triggerRebuild();
   revalidatePath("/admin");
   redirect("/admin");
 }

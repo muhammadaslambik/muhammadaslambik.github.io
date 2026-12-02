@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { meta } from "@/legacy/meta";
 
-export const metadata: Metadata = { title: meta.title, description: meta.description };
+export const metadata: Metadata = { title: meta.title, description: meta.description, robots: { index: false, follow: false } };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
