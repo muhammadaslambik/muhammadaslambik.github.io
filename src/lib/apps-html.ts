@@ -15,7 +15,7 @@ function button(href: string, en: string, id: string) {
 function card(p: Project) {
   const live = web(p.liveUrl);
   const repo = web(p.repoUrl);
-  const tags = [...(p.status === "in-progress" ? ["In progress"] : []), ...p.tags];
+  const tags = [...(p.status === "in-progress" ? ["In progress"] : []), ...p.tags.slice(0, 4)];
   const impact = p.impactEn || p.impactId;
   return (
     `<article class="featured-card">` +
