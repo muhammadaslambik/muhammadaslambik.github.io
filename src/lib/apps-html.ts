@@ -27,13 +27,13 @@ function button(href: string, text: { en: string; id: string }) {
   return `<a class="project-open" style="text-decoration:none" href="${e(href)}" target="_blank" rel="noopener noreferrer"><span>${bi(text.en, text.id)}</span><span class="arrow">→</span></a>`;
 }
 
-function card(p: ProjectRow, visit: { en: string; id: string }, source: { en: string; id: string }) {
+function card(p: ProjectRow, visit: { en: string; id: string }, source: { en: string; id: string }, edit: boolean) {
   const live = web(p.liveUrl);
   const repo = web(p.repoUrl);
   const tags = [...(p.status === "in-progress" ? ["In progress"] : []), ...p.tags.slice(0, 4)];
   const impact = p.impactEn || p.impactId;
   return (
-    `<article class="featured-card">` +
+    `<article class="featured-card"${edit ? ` data-cms-project="${p.id}"` : ""}>` +
     (p.thumbnailUrl
       ? `<div class="featured-visual"><img src="${e(p.thumbnailUrl)}" alt="${e(p.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>`
       : "") +
@@ -47,7 +47,7 @@ function card(p: ProjectRow, visit: { en: string; id: string }, source: { en: st
   );
 }
 
-export function renderApps(items: ProjectRow[], settings?: SettingsMap) {
+export function renderApps(items: ProjectRow[], settings?: SettingsMap, edit = false) {
   if (items.length === 0) return "";
   const title = label(settings, "apps.title");
   const visit = label(settings, "apps.visit");
@@ -55,7 +55,7 @@ export function renderApps(items: ProjectRow[], settings?: SettingsMap) {
   return (
     `<section id="apps"><div class="wrap"><div class="featured-projects">` +
     `<h2 class="featured-projects-title">${bi(title.en, title.id)}</h2>` +
-    `<div class="featured-grid">${items.map((p) => card(p, visit, source)).join("")}</div>` +
+    `<div class="featured-grid">${items.map((p) => card(p, visit, source, edit)).join("")}</div>` +
     `</div></div></section>`
   );
 }

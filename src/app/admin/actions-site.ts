@@ -9,6 +9,7 @@ import { requireAdmin } from "../../lib/session";
 import { triggerRebuild } from "../../lib/publish";
 import { cleanHeadExtra, cleanInline, isSafeUrl } from "../../lib/sanitize";
 import { pages } from "../../generated/site-template";
+import type { Slot } from "../../lib/site-types";
 
 const str = (v: FormDataEntryValue | null) => (typeof v === "string" ? v : "");
 const flash: (back: string, key: "ok" | "error", value: string) => never = (back, key, value) =>
@@ -225,4 +226,77 @@ export async function changePassword(formData: FormData) {
   const hash = await hashPassword(next);
   await db.update(admins).set({ passwordHash: hash }).where(eq(admins.id, adminId));
   flash(back, "ok", "Password diperbarui");
+}
+
+// ---------- simpan dari editor langsung (pratinjau) ----------
+
+export type InlineChange = { key: string; field: "en" | "id" | "v"; value: string };
+
+export async function saveInline(changes: InlineChange[]): Promise<{ ok: boolean; message: string }> {
+  await requireAdmin();
+  if (!Array.isArray(changes) || changes.length === 0) return { ok: false, message: "Tidak ada perubahan." };
+  if (changes.length > 400) return { ok: false, message: "Terlalu banyak perubahan sekaligus." };
+
+  const index = new Map<string, { pageId: string; slot: Slot }>();
+  for (const [pageId, page] of Object.entries(pages)) {
+    for (const [key, slot] of Object.entries(page.slots)) index.set(key, { pageId, slot });
+  }
+
+  const keys = [...new Set(changes.map((c) => String(c.key)))];
+  for (const k of keys) {
+    if (!index.has(k)) return { ok: false, message: `Isian tidak dikenal: ${k}` };
+  }
+
+  const existing: Array<typeof siteContent.$inferSelect> = await db
+    .select()
+    .from(siteContent)
+    .where(inArray(siteContent.key, keys));
+  const byKey = new Map(existing.map((r) => [r.key, r] as const));
+
+  const rows: Array<typeof siteContent.$inferInsert> = [];
+  for (const key of keys) {
+    const entry = index.get(key);
+    if (!entry) continue;
+    const { pageId, slot } = entry;
+    const cur = byKey.get(key);
+    let en: string | null = cur ? cur.valueEn : slot.en;
+    let id: string | null = cur ? cur.valueId : slot.id;
+
+    for (const c of changes) {
+      if (c.key !== key || typeof c.value !== "string") continue;
+      if (slot.kind === "t" && (c.field === "en" || c.field === "id")) {
+        const checked = cleanInline(c.value);
+        if (!checked.ok) return { ok: false, message: `${key}: ${checked.error}` };
+        const prev = c.field === "en" ? en : id;
+        const next = checked.value === "" && prev === null ? null : checked.value;
+        if (c.field === "en") en = next;
+        else id = next;
+      } else if (slot.kind === "a" && c.field === "v") {
+        if (!isSafeUrl(c.value)) return { ok: false, message: `${key}: tautan tidak valid atau tidak aman.` };
+        en = c.value.trim();
+        id = null;
+      }
+    }
+
+    const curEn = cur ? cur.valueEn : slot.en;
+    const curId = cur ? cur.valueId : slot.id;
+    if (en === curEn && id === curId) continue;
+    rows.push({ key, page: pageId, section: slot.section, kind: slot.kind, ord: slot.ord, valueEn: en, valueId: id, hint: slot.hint });
+  }
+
+  if (rows.length === 0) return { ok: true, message: "Tidak ada perubahan yang perlu disimpan." };
+
+  try {
+    await db
+      .insert(siteContent)
+      .values(rows)
+      .onConflictDoUpdate({
+        target: siteContent.key,
+        set: { valueEn: sql`excluded.value_en`, valueId: sql`excluded.value_id`, updatedAt: sql`now()` },
+      });
+  } catch {
+    return { ok: false, message: "Gagal menyimpan ke database." };
+  }
+  await triggerRebuild();
+  return { ok: true, message: `${rows.length} isian disimpan. Situs publik diperbarui dalam 1–3 menit.` };
 }

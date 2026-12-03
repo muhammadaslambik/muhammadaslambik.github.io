@@ -66,6 +66,9 @@ export default function Shell({ email, children }: { email: string; children: Re
 
   const initial = (email.trim()[0] ?? "A").toUpperCase();
 
+  // Editor pratinjau memakai layar penuh dengan bilah atasnya sendiri
+  if (pathname.startsWith("/admin/pratinjau")) return <>{children}</>;
+
   return (
     <div className={`adm-app${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`}>
       <aside className="adm-side">
