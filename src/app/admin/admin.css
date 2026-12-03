@@ -798,3 +798,6 @@ a.adm-row:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.adm-side .adm-side-close{display:none}
+@media (max-width:1023px){.adm-side .adm-side-close{display:inline-grid}}
