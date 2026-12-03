@@ -13,7 +13,9 @@
     "build:legacy": "node scripts/build-legacy.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "build:static": "tsx scripts/build-static.ts"
+    "build:static": "tsx scripts/build-static.ts",
+    "extract": "node scripts/extract-content.mjs",
+    "db:seed-content": "tsx scripts/seed-content.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

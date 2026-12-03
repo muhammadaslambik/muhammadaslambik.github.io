@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
-import { db } from "@/lib/db";
-import { projects } from "@/lib/db/schema";
-import { deleteProject } from "@/app/admin/actions";
+import { db } from "../../../../lib/db";
+import { projects } from "../../../../lib/db/schema";
+import { deleteProject } from "../../actions";
 import ProjectForm from "../ProjectForm";
+import { PageHead } from "../../../../components/admin/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -23,17 +24,20 @@ export default async function EditProject({
   if (!project) notFound();
 
   return (
-    <main className="mx-auto max-w-3xl p-6 text-neutral-100">
-      <h1 className="mb-6 text-2xl font-semibold">Edit: {project.title}</h1>
+    <>
+      <PageHead title={project.title} sub={`Slug: ${project.slug}`} />
       <ProjectForm project={project} error={error} />
 
-      <form action={deleteProject} className="mt-10 border-t border-neutral-800 pt-6">
+      <form action={deleteProject} className="adm-card adm-form" style={{ marginTop: 20 }}>
         <input type="hidden" name="id" value={project.id} />
-        <label className="mb-3 flex items-center gap-2 text-sm text-neutral-300">
+        <h2>Hapus proyek</h2>
+        <label className="adm-check">
           <input type="checkbox" required /> Saya yakin ingin menghapus proyek ini
         </label>
-        <button className="rounded-md border border-red-900 px-4 py-2 text-red-400">Hapus proyek</button>
+        <div>
+          <button className="adm-btn adm-btn-danger" type="submit">Hapus proyek</button>
+        </div>
       </form>
-    </main>
+    </>
   );
 }

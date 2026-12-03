@@ -1,0 +1,228 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { eq, inArray, sql } from "drizzle-orm";
+import { db } from "../../lib/db";
+import { admins, menuItems, settings, siteContent } from "../../lib/db/schema";
+import { hashPassword, verifyPassword } from "../../lib/auth";
+import { requireAdmin } from "../../lib/session";
+import { triggerRebuild } from "../../lib/publish";
+import { cleanHeadExtra, cleanInline, isSafeUrl } from "../../lib/sanitize";
+import { pages } from "../../generated/site-template";
+
+const str = (v: FormDataEntryValue | null) => (typeof v === "string" ? v : "");
+const flash: (back: string, key: "ok" | "error", value: string) => never = (back, key, value) =>
+  redirect(`${back}?${key}=${encodeURIComponent(value)}`);
+
+// ---------- teks & tautan halaman ----------
+
+export async function saveSection(formData: FormData) {
+  await requireAdmin();
+  const pageId = str(formData.get("page"));
+  const sectionId = str(formData.get("section"));
+  const page = pages[pageId];
+  if (!page) redirect("/admin/halaman");
+  const back = `/admin/halaman/${pageId}/${sectionId}`;
+
+  const slots = Object.entries(page.slots).filter(([, s]) => s.section === sectionId);
+  let existing: Array<typeof siteContent.$inferSelect> = [];
+  if (slots.length) {
+    existing = await db.select().from(siteContent).where(inArray(siteContent.key, slots.map(([k]) => k)));
+  }
+  const byKey = new Map(existing.map((r) => [r.key, r] as const));
+
+  const rows: Array<typeof siteContent.$inferInsert> = [];
+  let problem: string | null = null;
+
+  for (const [key, slot] of slots) {
+    const cur = byKey.get(key);
+    const curEn = cur ? cur.valueEn : slot.en;
+    const curId = cur ? cur.valueId : slot.id;
+    let en: string | null;
+    let id: string | null;
+
+    if (slot.kind === "t") {
+      const pick = (raw: string, current: string | null): string | null => {
+        const v = raw.replace(/\r\n/g, "\n");
+        if (current === null && v.trim() === "") return null;
+        if (current !== null && v.trim() === current.trim()) return current;
+        const checked = cleanInline(v);
+        if (!checked.ok) {
+          problem = problem ?? checked.error;
+          return current;
+        }
+        return checked.value;
+      };
+      en = pick(str(formData.get(`en__${key}`)), curEn);
+      id = pick(str(formData.get(`id__${key}`)), curId);
+    } else {
+      const v = str(formData.get(`v__${key}`)).trim();
+      if (!isSafeUrl(v)) {
+        problem = problem ?? "Tautan tidak valid atau tidak aman.";
+        en = curEn;
+      } else {
+        en = v;
+      }
+      id = null;
+    }
+
+    if (en === curEn && id === curId) continue;
+    rows.push({ key, page: pageId, section: sectionId, kind: slot.kind, ord: slot.ord, valueEn: en, valueId: id, hint: slot.hint });
+  }
+
+  if (problem) flash(back, "error", problem);
+
+  if (rows.length) {
+    let failed = false;
+    try {
+      await db
+        .insert(siteContent)
+        .values(rows)
+        .onConflictDoUpdate({
+          target: siteContent.key,
+          set: { valueEn: sql`excluded.value_en`, valueId: sql`excluded.value_id`, updatedAt: sql`now()` },
+        });
+    } catch {
+      failed = true;
+    }
+    if (failed) flash(back, "error", "Gagal menyimpan ke database.");
+    await triggerRebuild();
+  }
+  flash(back, "ok", rows.length ? `${rows.length} perubahan disimpan` : "Tidak ada perubahan");
+}
+
+// ---------- menu navigasi ----------
+
+export async function saveMenu(formData: FormData) {
+  await requireAdmin();
+  const menu = str(formData.get("menu")) || "header";
+  const back = "/admin/menu";
+  const n = Math.min(Number(formData.get("n")) || 0, 60);
+
+  const current = await db.select().from(menuItems).where(eq(menuItems.menu, menu));
+  const attrsDefault = current[0]?.attrs ?? "";
+
+  let problem: string | null = null;
+  const ops: Array<() => Promise<unknown>> = [];
+
+  for (let i = 0; i < n; i++) {
+    const id = Number(formData.get(`m${i}_id`)) || 0;
+    const del = formData.get(`m${i}_del`) === "on";
+    const labelEn = str(formData.get(`m${i}_labelEn`)).trim();
+    const labelId = str(formData.get(`m${i}_labelId`)).trim() || labelEn;
+    const href = str(formData.get(`m${i}_href`)).trim();
+    const newTab = formData.get(`m${i}_newTab`) === "on";
+    const visible = formData.get(`m${i}_visible`) === "on";
+    const sortOrder = Number(formData.get(`m${i}_order`));
+    const order = Number.isFinite(sortOrder) ? Math.trunc(sortOrder) : i;
+
+    if (id && del) {
+      ops.push(() => db.delete(menuItems).where(eq(menuItems.id, id)));
+      continue;
+    }
+    if (!id && !labelEn && !href) continue;
+    if (!labelEn || !href) {
+      problem = problem ?? `Baris ${i + 1}: label dan tautan wajib diisi.`;
+      continue;
+    }
+    if (!isSafeUrl(href)) {
+      problem = problem ?? `Baris ${i + 1}: tautan tidak valid.`;
+      continue;
+    }
+    if (id) {
+      ops.push(() =>
+        db.update(menuItems).set({ labelEn, labelId, href, newTab, visible, sortOrder: order }).where(eq(menuItems.id, id)),
+      );
+    } else {
+      ops.push(() =>
+        db.insert(menuItems).values({ menu, labelEn, labelId, href, attrs: attrsDefault, newTab, visible, sortOrder: order }),
+      );
+    }
+  }
+
+  if (problem) flash(back, "error", problem);
+  let failed = false;
+  try {
+    for (const op of ops) await op();
+  } catch {
+    failed = true;
+  }
+  if (failed) flash(back, "error", "Gagal menyimpan menu.");
+  await triggerRebuild();
+  flash(back, "ok", "Menu disimpan");
+}
+
+// ---------- pengaturan situs ----------
+
+const SINGLE_KEYS = ["seo.title", "seo.description", "seo.siteName", "seo.jobTitle", "seo.url", "seo.image", "seo.altNames", "seo.sameAs"];
+const PAIR_KEYS = ["apps.title", "apps.visit", "apps.source"];
+
+export async function saveSettings(formData: FormData) {
+  await requireAdmin();
+  const back = "/admin/pengaturan";
+  const rows: Array<{ key: string; valueEn: string | null; valueId: string | null }> = [];
+
+  for (const key of SINGLE_KEYS) {
+    const v = str(formData.get(key)).replace(/\r\n/g, "\n").trim();
+    if ((key === "seo.url" || key === "seo.image") && v && !/^https?:\/\//i.test(v)) {
+      flash(back, "error", `${key}: harus diawali http:// atau https://`);
+    }
+    if (key === "seo.sameAs") {
+      const bad = v.split("\n").map((l) => l.trim()).filter(Boolean).find((l) => !/^https?:\/\//i.test(l));
+      if (bad) flash(back, "error", "Setiap tautan profil harus diawali http:// atau https://");
+    }
+    rows.push({ key, valueEn: v, valueId: null });
+  }
+
+  const extra = cleanHeadExtra(str(formData.get("head.extra")));
+  if (!extra.ok) flash(back, "error", extra.error);
+  else rows.push({ key: "head.extra", valueEn: extra.value, valueId: null });
+
+  for (const key of PAIR_KEYS) {
+    rows.push({ key, valueEn: str(formData.get(`${key}__en`)).trim(), valueId: str(formData.get(`${key}__id`)).trim() });
+  }
+
+  let failed = false;
+  try {
+    await db
+      .insert(settings)
+      .values(rows)
+      .onConflictDoUpdate({
+        target: settings.key,
+        set: { valueEn: sql`excluded.value_en`, valueId: sql`excluded.value_id` },
+      });
+  } catch {
+    failed = true;
+  }
+  if (failed) flash(back, "error", "Gagal menyimpan pengaturan.");
+  await triggerRebuild();
+  flash(back, "ok", "Pengaturan disimpan");
+}
+
+// ---------- penerbitan & akun ----------
+
+export async function publishNow() {
+  await requireAdmin();
+  const status = await triggerRebuild();
+  redirect(`/admin/penerbitan?r=${status ?? "none"}`);
+}
+
+export async function changePassword(formData: FormData) {
+  const session = await requireAdmin();
+  const back = "/admin/akun";
+  const current = str(formData.get("current"));
+  const next = str(formData.get("next"));
+  const again = str(formData.get("again"));
+
+  if (next.length < 12) flash(back, "error", "Password baru minimal 12 karakter.");
+  if (next !== again) flash(back, "error", "Konfirmasi password tidak cocok.");
+
+  const adminId = Number(session.sub);
+  const [admin] = await db.select().from(admins).where(eq(admins.id, adminId)).limit(1);
+  if (!admin || !(await verifyPassword(current, admin.passwordHash))) {
+    flash(back, "error", "Password saat ini salah.");
+  }
+  const hash = await hashPassword(next);
+  await db.update(admins).set({ passwordHash: hash }).where(eq(admins.id, adminId));
+  flash(back, "ok", "Password diperbarui");
+}

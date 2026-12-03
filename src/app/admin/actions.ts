@@ -1,19 +1,12 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "@/lib/db";
-import { projects } from "@/lib/db/schema";
-import { verifySession, SESSION_COOKIE } from "@/lib/auth";
-import { triggerRebuild } from "@/lib/publish";
-
-async function requireAdmin() {
-  const session = await verifySession((await cookies()).get(SESSION_COOKIE)?.value);
-  if (!session) redirect("/admin/login");
-}
+import { db } from "../../lib/db";
+import { projects } from "../../lib/db/schema";
+import { requireAdmin } from "../../lib/session";
+import { triggerRebuild } from "../../lib/publish";
 
 const text = z.string().trim().transform((v) => v || null);
 const webUrl = z
@@ -78,10 +71,8 @@ export async function saveProject(formData: FormData) {
     redirect(`${back}?error=${encodeURIComponent("Gagal menyimpan. Slug mungkin sudah dipakai.")}`);
   }
 
-  revalidatePath("/");
   await triggerRebuild();
-  revalidatePath("/admin");
-  redirect("/admin");
+  redirect("/admin/projects?ok=1");
 }
 
 export async function deleteProject(formData: FormData) {
@@ -90,8 +81,6 @@ export async function deleteProject(formData: FormData) {
   if (Number.isInteger(id) && id > 0) {
     await db.delete(projects).where(eq(projects.id, id));
   }
-  revalidatePath("/");
   await triggerRebuild();
-  revalidatePath("/admin");
-  redirect("/admin");
+  redirect("/admin/projects?ok=1");
 }

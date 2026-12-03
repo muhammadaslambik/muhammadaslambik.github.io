@@ -53,3 +53,29 @@ export const admins = pgTable("admins", {
   passwordHash: text("password_hash").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+// Teks dan tautan halaman publik (satu baris per "slot" hasil ekstraksi template)
+export const siteContent = pgTable("site_content", {
+  key: text("key").primaryKey(),
+  page: text("page").notNull(),
+  section: text("section").notNull(),
+  kind: text("kind").notNull(),
+  ord: integer("ord").notNull().default(0),
+  valueEn: text("value_en"),
+  valueId: text("value_id"),
+  hint: text("hint").notNull().default(""),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// Menu navigasi yang bisa ditambah, dihapus, dan diurutkan
+export const menuItems = pgTable("menu_items", {
+  id: serial("id").primaryKey(),
+  menu: text("menu").notNull(),
+  labelEn: text("label_en").notNull(),
+  labelId: text("label_id").notNull(),
+  href: text("href").notNull(),
+  attrs: text("attrs").notNull().default(""),
+  newTab: boolean("new_tab").notNull().default(false),
+  visible: boolean("visible").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+});

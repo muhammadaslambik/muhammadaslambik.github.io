@@ -1,4 +1,5 @@
 import ProjectForm from "../ProjectForm";
+import { PageHead } from "../../../../components/admin/ui";
 
 export default async function NewProject({
   searchParams,
@@ -7,9 +8,9 @@ export default async function NewProject({
 }) {
   const { error } = await searchParams;
   return (
-    <main className="mx-auto max-w-3xl p-6 text-neutral-100">
-      <h1 className="mb-6 text-2xl font-semibold">Proyek baru</h1>
+    <>
+      <PageHead title="Proyek baru" />
       <ProjectForm error={error} />
-    </main>
+    </>
   );
 }

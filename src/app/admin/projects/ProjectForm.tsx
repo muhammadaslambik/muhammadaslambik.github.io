@@ -1,114 +1,105 @@
 import Link from "next/link";
-import { saveProject } from "@/app/admin/actions";
-import type { projects } from "@/lib/db/schema";
-
-type Project = typeof projects.$inferSelect;
-
-const input =
-  "w-full rounded-md border border-neutral-700 bg-neutral-950 px-3 py-2 text-neutral-100";
+import { saveProject } from "../actions";
+import type { ProjectRow } from "../../../lib/site-types";
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
-    <label className="block space-y-1">
-      <span className="text-sm text-neutral-300">{label}</span>
+    <label className="adm-field">
+      <span>{label}</span>
       {children}
-      {hint && <span className="block text-xs text-neutral-500">{hint}</span>}
+      {hint ? <span className="adm-hint">{hint}</span> : null}
     </label>
   );
 }
 
-export default function ProjectForm({ project, error }: { project?: Project; error?: string }) {
+export default function ProjectForm({ project, error }: { project?: ProjectRow; error?: string }) {
   return (
-    <form action={saveProject} className="space-y-5">
-      {project && <input type="hidden" name="id" value={project.id} />}
-      {error && (
-        <p className="rounded-md border border-red-900 bg-red-950 p-3 text-sm text-red-300">{error}</p>
-      )}
+    <form action={saveProject} className="adm-form adm-card">
+      {project ? <input type="hidden" name="id" value={project.id} /> : null}
+      {error ? <p className="adm-flash adm-flash-bad" role="alert">{error}</p> : null}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="adm-fields-2">
         <Field label="Judul">
-          <input name="title" required defaultValue={project?.title} className={input} />
+          <input className="adm-input" name="title" required defaultValue={project?.title} />
         </Field>
         <Field label="Slug" hint="Huruf kecil dan tanda hubung, contoh: mab-music">
-          <input name="slug" required defaultValue={project?.slug} className={input} />
+          <input className="adm-input" name="slug" required defaultValue={project?.slug} />
         </Field>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="adm-fields-2">
         <Field label="Tagline (English)">
-          <input name="taglineEn" required defaultValue={project?.taglineEn} className={input} />
+          <input className="adm-input" name="taglineEn" required defaultValue={project?.taglineEn} />
         </Field>
         <Field label="Tagline (Indonesia)">
-          <input name="taglineId" required defaultValue={project?.taglineId} className={input} />
+          <input className="adm-input" name="taglineId" required defaultValue={project?.taglineId} />
         </Field>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="adm-fields-2">
         <Field label="Deskripsi (English)">
-          <textarea name="descriptionEn" rows={4} defaultValue={project?.descriptionEn ?? ""} className={input} />
+          <textarea className="adm-textarea" name="descriptionEn" rows={4} defaultValue={project?.descriptionEn ?? ""} />
         </Field>
         <Field label="Deskripsi (Indonesia)">
-          <textarea name="descriptionId" rows={4} defaultValue={project?.descriptionId ?? ""} className={input} />
+          <textarea className="adm-textarea" name="descriptionId" rows={4} defaultValue={project?.descriptionId ?? ""} />
         </Field>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="adm-fields-2">
         <Field label="Dampak (English)" hint="Satu kalimat hasil terukur">
-          <input name="impactEn" defaultValue={project?.impactEn ?? ""} className={input} />
+          <input className="adm-input" name="impactEn" defaultValue={project?.impactEn ?? ""} />
         </Field>
         <Field label="Dampak (Indonesia)">
-          <input name="impactId" defaultValue={project?.impactId ?? ""} className={input} />
+          <input className="adm-input" name="impactId" defaultValue={project?.impactId ?? ""} />
         </Field>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="adm-fields-2">
         <Field label="Kategori" hint="Contoh: Web App, Automation, Tool">
-          <input name="category" defaultValue={project?.category ?? ""} className={input} />
+          <input className="adm-input" name="category" defaultValue={project?.category ?? ""} />
         </Field>
-        <Field label="Tag teknologi" hint="Pisahkan dengan koma">
-          <input name="tags" defaultValue={(project?.tags ?? []).join(", ")} className={input} />
+        <Field label="Tag teknologi" hint="Pisahkan dengan koma. Maksimal 4 tag pertama tampil di kartu.">
+          <input className="adm-input" name="tags" defaultValue={(project?.tags ?? []).join(", ")} />
         </Field>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="adm-fields-2">
         <Field label="URL live">
-          <input name="liveUrl" defaultValue={project?.liveUrl ?? ""} placeholder="https://" className={input} />
+          <input className="adm-input" name="liveUrl" defaultValue={project?.liveUrl ?? ""} placeholder="https://" />
         </Field>
         <Field label="URL source code">
-          <input name="repoUrl" defaultValue={project?.repoUrl ?? ""} placeholder="https://github.com/..." className={input} />
+          <input className="adm-input" name="repoUrl" defaultValue={project?.repoUrl ?? ""} placeholder="https://github.com/..." />
         </Field>
       </div>
 
-      <Field label="URL thumbnail" hint="Alamat gambar, atau path seperti /images/proyek.png">
-        <input name="thumbnailUrl" defaultValue={project?.thumbnailUrl ?? ""} className={input} />
+      <Field label="URL thumbnail" hint="Alamat gambar, atau path seperti /images/proyek.png (file ditaruh di public/images)">
+        <input className="adm-input" name="thumbnailUrl" defaultValue={project?.thumbnailUrl ?? ""} />
       </Field>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="adm-fields-2">
         <Field label="Status">
-          <select name="status" defaultValue={project?.status ?? "live"} className={input}>
+          <select className="adm-select" name="status" defaultValue={project?.status ?? "live"}>
             <option value="live">Live</option>
             <option value="in-progress">Dalam pengembangan</option>
           </select>
         </Field>
-        <Field label="Urutan" hint="Angka kecil tampil lebih dulu">
-          <input name="sortOrder" type="number" defaultValue={project?.sortOrder ?? 0} className={input} />
+        <Field label="Urutan" hint="Angka kecil tampil lebih dulu (proyek Unggulan selalu paling atas)">
+          <input className="adm-input" name="sortOrder" type="number" defaultValue={project?.sortOrder ?? 0} />
         </Field>
       </div>
 
-      <div className="flex gap-6 text-sm text-neutral-200">
-        <label className="flex items-center gap-2">
-          <input type="checkbox" name="published" defaultChecked={project?.published ?? false} /> Terbitkan
+      <div className="adm-checks">
+        <label className="adm-check">
+          <input type="checkbox" name="published" defaultChecked={project?.published ?? false} /> Tayangkan di situs
         </label>
-        <label className="flex items-center gap-2">
+        <label className="adm-check">
           <input type="checkbox" name="featured" defaultChecked={project?.featured ?? false} /> Unggulan
         </label>
       </div>
 
-      <div className="flex gap-3">
-        <button className="rounded-md bg-teal-400 px-4 py-2 font-medium text-neutral-950">Simpan</button>
-        <Link href="/admin" className="rounded-md border border-neutral-700 px-4 py-2 text-neutral-200">
-          Batal
-        </Link>
+      <div className="adm-actions">
+        <button className="adm-btn adm-btn-gold" type="submit">Simpan</button>
+        <Link href="/admin/projects" className="adm-btn adm-btn-ghost">Batal</Link>
       </div>
     </form>
   );

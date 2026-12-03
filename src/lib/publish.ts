@@ -1,8 +1,9 @@
 // Memicu workflow "Deploy Pages" agar situs statis di github.io diperbarui.
-// Kegagalan di sini tidak boleh membatalkan penyimpanan di admin.
-export async function triggerRebuild() {
+// Mengembalikan kode status GitHub (204 = berhasil), atau null bila token belum
+// dipasang / permintaan gagal. Kegagalan tidak boleh membatalkan penyimpanan di admin.
+export async function triggerRebuild(): Promise<number | null> {
   const token = process.env.GITHUB_DISPATCH_TOKEN;
-  if (!token) return;
+  if (!token) return null;
   try {
     const res = await fetch(
       "https://api.github.com/repos/muhammadaslambik/muhammadaslambik.github.io/actions/workflows/pages.yml/dispatches",
@@ -20,7 +21,9 @@ export async function triggerRebuild() {
       },
     );
     console.log("rebuild-status", res.status);
+    return res.status;
   } catch {
     console.error("rebuild-trigger-failed");
+    return null;
   }
 }
