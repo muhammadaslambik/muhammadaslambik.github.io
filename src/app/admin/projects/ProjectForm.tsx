@@ -13,6 +13,8 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 }
 
 export default function ProjectForm({ project, error }: { project?: ProjectRow; error?: string }) {
+  const locked = (project as unknown as { translationLocked?: boolean } | undefined)?.translationLocked ?? false;
+
   return (
     <form action={saveProject} className="adm-form adm-card">
       {project ? <input type="hidden" name="id" value={project.id} /> : null}
@@ -27,12 +29,17 @@ export default function ProjectForm({ project, error }: { project?: ProjectRow; 
         </Field>
       </div>
 
+      <p className="adm-hint">
+        Isi satu bahasa saja, bahasa lainnya diterjemahkan otomatis saat disimpan. Kosongkan satu kolom untuk menerjemahkan ulang.
+        Centang &quot;Kunci terjemahan&quot; di bawah bila Anda ingin menjaga terjemahan manual.
+      </p>
+
       <div className="adm-fields-2">
         <Field label="Tagline (English)">
-          <input className="adm-input" name="taglineEn" required defaultValue={project?.taglineEn} />
+          <input className="adm-input" name="taglineEn" defaultValue={project?.taglineEn} />
         </Field>
         <Field label="Tagline (Indonesia)">
-          <input className="adm-input" name="taglineId" required defaultValue={project?.taglineId} />
+          <input className="adm-input" name="taglineId" defaultValue={project?.taglineId} />
         </Field>
       </div>
 
@@ -89,11 +96,15 @@ export default function ProjectForm({ project, error }: { project?: ProjectRow; 
       </div>
 
       <div className="adm-checks">
+        <input type="hidden" name="lockPresent" value="1" />
         <label className="adm-check">
           <input type="checkbox" name="published" defaultChecked={project?.published ?? false} /> Tayangkan di situs
         </label>
         <label className="adm-check">
           <input type="checkbox" name="featured" defaultChecked={project?.featured ?? false} /> Unggulan
+        </label>
+        <label className="adm-check">
+          <input type="checkbox" name="translationLocked" defaultChecked={locked} /> Kunci terjemahan
         </label>
       </div>
 

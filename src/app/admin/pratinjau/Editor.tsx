@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { saveInline, type InlineChange } from "../actions-site";
+import LockToggle from "../LockToggle";
 import { CUSTOM_ID, DEVICES, deviceById } from "../../../lib/devices";
 
 type PageInfo = { id: string; label: string; sections: Array<{ id: string; label: string }> };
@@ -355,6 +356,8 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
                     />
                   </label>
                   <p className="ed-help">HTML sederhana seperti &lt;br&gt; boleh dipakai.</p>
+                  <LockToggle key={sel.text.key} slotKey={sel.text.key} className="ed-btn" />
+                  <p className="ed-help">Terkunci: terjemahan tidak ditimpa otomatis saat bahasa lain diedit.</p>
                 </section>
               ) : null}
 

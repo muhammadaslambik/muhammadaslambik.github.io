@@ -8,12 +8,45 @@ import { hashPassword, verifyPassword } from "../../lib/auth";
 import { requireAdmin } from "../../lib/session";
 import { triggerRebuild } from "../../lib/publish";
 import { cleanHeadExtra, cleanInline, isSafeUrl } from "../../lib/sanitize";
+import { translateText } from "../../lib/translate";
 import { pages } from "../../generated/site-template";
 import type { Slot } from "../../lib/site-types";
 
 const str = (v: FormDataEntryValue | null) => (typeof v === "string" ? v : "");
 const flash: (back: string, key: "ok" | "error", value: string) => never = (back, key, value) =>
   redirect(`${back}?${key}=${encodeURIComponent(value)}`);
+
+/**
+ * Terjemahan otomatis. Aturan:
+ * - terkunci: tidak ada yang diubah otomatis;
+ * - hanya satu bahasa berubah: bahasa lawan diterjemahkan;
+ * - kedua bahasa berubah sekaligus: dianggap terjemahan manual, tidak ditimpa, dan isian dikunci (autoLock).
+ */
+async function autoFill(
+  en: string | null,
+  id: string | null,
+  curEn: string | null,
+  curId: string | null,
+  locked: boolean,
+): Promise<{ en: string | null; id: string | null; translated: boolean; skipped: boolean; autoLock: boolean }> {
+  const none = { en, id, translated: false, skipped: false, autoLock: false };
+  if (locked) return none;
+  const enChanged = en !== curEn;
+  const idChanged = id !== curId;
+  if (enChanged && idChanged) return { ...none, autoLock: true };
+  if (!enChanged && !idChanged) return none;
+
+  const [from, to, src] = enChanged ? (["en", "id", en] as const) : (["id", "en", id] as const);
+  if (src === null || src.trim() === "") return none;
+
+  const t = await translateText(src, from, to);
+  if (t === null) return { ...none, skipped: true };
+  const checked = cleanInline(t);
+  if (!checked.ok) return { ...none, skipped: true };
+  return enChanged
+    ? { ...none, id: checked.value, translated: true }
+    : { ...none, en: checked.value, translated: true };
+}
 
 // ---------- teks & tautan halaman ----------
 
@@ -34,6 +67,8 @@ export async function saveSection(formData: FormData) {
 
   const rows: Array<typeof siteContent.$inferInsert> = [];
   let problem: string | null = null;
+  let translatedCount = 0;
+  let skippedCount = 0;
 
   for (const [key, slot] of slots) {
     const cur = byKey.get(key);
@@ -41,6 +76,7 @@ export async function saveSection(formData: FormData) {
     const curId = cur ? cur.valueId : slot.id;
     let en: string | null;
     let id: string | null;
+    let lockNext = cur?.translationLocked ?? false;
 
     if (slot.kind === "t") {
       const pick = (raw: string, current: string | null): string | null => {
@@ -56,6 +92,14 @@ export async function saveSection(formData: FormData) {
       };
       en = pick(str(formData.get(`en__${key}`)), curEn);
       id = pick(str(formData.get(`id__${key}`)), curId);
+      if (!problem) {
+        const f = await autoFill(en, id, curEn, curId, lockNext);
+        en = f.en;
+        id = f.id;
+        if (f.translated) translatedCount++;
+        if (f.skipped) skippedCount++;
+        if (f.autoLock) lockNext = true;
+      }
     } else {
       const v = str(formData.get(`v__${key}`)).trim();
       if (!isSafeUrl(v)) {
@@ -68,7 +112,7 @@ export async function saveSection(formData: FormData) {
     }
 
     if (en === curEn && id === curId) continue;
-    rows.push({ key, page: pageId, section: sectionId, kind: slot.kind, ord: slot.ord, valueEn: en, valueId: id, hint: slot.hint });
+    rows.push({ key, page: pageId, section: sectionId, kind: slot.kind, ord: slot.ord, valueEn: en, valueId: id, hint: slot.hint, translationLocked: lockNext });
   }
 
   if (problem) flash(back, "error", problem);
@@ -81,7 +125,12 @@ export async function saveSection(formData: FormData) {
         .values(rows)
         .onConflictDoUpdate({
           target: siteContent.key,
-          set: { valueEn: sql`excluded.value_en`, valueId: sql`excluded.value_id`, updatedAt: sql`now()` },
+          set: {
+            valueEn: sql`excluded.value_en`,
+            valueId: sql`excluded.value_id`,
+            translationLocked: sql`excluded.translation_locked`,
+            updatedAt: sql`now()`,
+          },
         });
     } catch {
       failed = true;
@@ -89,7 +138,10 @@ export async function saveSection(formData: FormData) {
     if (failed) flash(back, "error", "Gagal menyimpan ke database.");
     await triggerRebuild();
   }
-  flash(back, "ok", rows.length ? `${rows.length} perubahan disimpan` : "Tidak ada perubahan");
+  const extra =
+    (translatedCount ? ` (${translatedCount} diterjemahkan otomatis)` : "") +
+    (skippedCount ? ` (${skippedCount} gagal diterjemahkan, isi manual)` : "");
+  flash(back, "ok", rows.length ? `${rows.length} perubahan disimpan${extra}` : "Tidak ada perubahan");
 }
 
 // ---------- menu navigasi ----------
@@ -254,13 +306,19 @@ export async function saveInline(changes: InlineChange[]): Promise<{ ok: boolean
   const byKey = new Map(existing.map((r) => [r.key, r] as const));
 
   const rows: Array<typeof siteContent.$inferInsert> = [];
+  let translatedCount = 0;
+  let skippedCount = 0;
+
   for (const key of keys) {
     const entry = index.get(key);
     if (!entry) continue;
     const { pageId, slot } = entry;
     const cur = byKey.get(key);
-    let en: string | null = cur ? cur.valueEn : slot.en;
-    let id: string | null = cur ? cur.valueId : slot.id;
+    const curEn = cur ? cur.valueEn : slot.en;
+    const curId = cur ? cur.valueId : slot.id;
+    let en: string | null = curEn;
+    let id: string | null = curId;
+    let lockNext = cur?.translationLocked ?? false;
 
     for (const c of changes) {
       if (c.key !== key || typeof c.value !== "string") continue;
@@ -278,10 +336,17 @@ export async function saveInline(changes: InlineChange[]): Promise<{ ok: boolean
       }
     }
 
-    const curEn = cur ? cur.valueEn : slot.en;
-    const curId = cur ? cur.valueId : slot.id;
+    if (slot.kind === "t") {
+      const f = await autoFill(en, id, curEn, curId, lockNext);
+      en = f.en;
+      id = f.id;
+      if (f.translated) translatedCount++;
+      if (f.skipped) skippedCount++;
+      if (f.autoLock) lockNext = true;
+    }
+
     if (en === curEn && id === curId) continue;
-    rows.push({ key, page: pageId, section: slot.section, kind: slot.kind, ord: slot.ord, valueEn: en, valueId: id, hint: slot.hint });
+    rows.push({ key, page: pageId, section: slot.section, kind: slot.kind, ord: slot.ord, valueEn: en, valueId: id, hint: slot.hint, translationLocked: lockNext });
   }
 
   if (rows.length === 0) return { ok: true, message: "Tidak ada perubahan yang perlu disimpan." };
@@ -292,11 +357,61 @@ export async function saveInline(changes: InlineChange[]): Promise<{ ok: boolean
       .values(rows)
       .onConflictDoUpdate({
         target: siteContent.key,
-        set: { valueEn: sql`excluded.value_en`, valueId: sql`excluded.value_id`, updatedAt: sql`now()` },
+        set: {
+            valueEn: sql`excluded.value_en`,
+            valueId: sql`excluded.value_id`,
+            translationLocked: sql`excluded.translation_locked`,
+            updatedAt: sql`now()`,
+          },
       });
   } catch {
     return { ok: false, message: "Gagal menyimpan ke database." };
   }
   await triggerRebuild();
-  return { ok: true, message: `${rows.length} isian disimpan. Situs publik diperbarui dalam 1–3 menit.` };
+  const note =
+    (translatedCount ? ` ${translatedCount} diterjemahkan otomatis.` : "") +
+    (skippedCount ? ` ${skippedCount} gagal diterjemahkan, isi manual.` : "");
+  return { ok: true, message: `${rows.length} isian disimpan.${note} Situs publik diperbarui dalam 1-3 menit.` };
+}
+
+// ---------- kunci terjemahan per isian ----------
+
+export async function setTranslationLock(key: string, locked: boolean): Promise<{ ok: boolean; locked: boolean }> {
+  await requireAdmin();
+  let found: { pageId: string; slot: Slot } | null = null;
+  for (const [pageId, page] of Object.entries(pages)) {
+    const slot = page.slots[key];
+    if (slot) {
+      found = { pageId, slot };
+      break;
+    }
+  }
+  if (!found || found.slot.kind !== "t") return { ok: false, locked: !locked };
+  const { pageId, slot } = found;
+  try {
+    const [cur] = await db.select().from(siteContent).where(eq(siteContent.key, key)).limit(1);
+    await db
+      .insert(siteContent)
+      .values({
+        key,
+        page: pageId,
+        section: slot.section,
+        kind: slot.kind,
+        ord: slot.ord,
+        valueEn: cur ? cur.valueEn : slot.en,
+        valueId: cur ? cur.valueId : slot.id,
+        hint: slot.hint,
+        translationLocked: !!locked,
+      })
+      .onConflictDoUpdate({ target: siteContent.key, set: { translationLocked: !!locked } });
+  } catch {
+    return { ok: false, locked: !locked };
+  }
+  return { ok: true, locked: !!locked };
+}
+
+export async function getTranslationLock(key: string): Promise<boolean> {
+  await requireAdmin();
+  const [row] = await db.select().from(siteContent).where(eq(siteContent.key, String(key))).limit(1);
+  return !!row?.translationLocked;
 }

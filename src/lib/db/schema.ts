@@ -18,6 +18,7 @@ export const projects = pgTable("projects", {
   status: text("status").notNull().default("live"),
   featured: boolean("featured").notNull().default(false),
   published: boolean("published").notNull().default(true),
+  translationLocked: boolean("translation_locked").notNull().default(false),
   sortOrder: integer("sort_order").notNull().default(0),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -64,6 +65,7 @@ export const siteContent = pgTable("site_content", {
   valueEn: text("value_en"),
   valueId: text("value_id"),
   hint: text("hint").notNull().default(""),
+  translationLocked: boolean("translation_locked").notNull().default(false),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
