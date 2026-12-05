@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { eq, inArray, sql } from "drizzle-orm";
+import { asc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "../../lib/db";
 import { admins, menuItems, settings, siteContent } from "../../lib/db/schema";
 import { hashPassword, verifyPassword } from "../../lib/auth";
@@ -414,4 +414,65 @@ export async function getTranslationLock(key: string): Promise<boolean> {
   await requireAdmin();
   const [row] = await db.select().from(siteContent).where(eq(siteContent.key, String(key))).limit(1);
   return !!row?.translationLocked;
+}
+
+// ---------- edit menu dari panel pratinjau ----------
+
+export type MenuEdit = { id: number; labelEn: string; labelId: string; href: string; visible: boolean; newTab: boolean };
+
+export async function listMenuItems(menu: string = "header"): Promise<MenuEdit[]> {
+  await requireAdmin();
+  const rows = await db.select().from(menuItems).where(eq(menuItems.menu, menu)).orderBy(asc(menuItems.sortOrder), asc(menuItems.id));
+  return rows.map((r) => ({ id: r.id, labelEn: r.labelEn, labelId: r.labelId, href: r.href, visible: r.visible, newTab: r.newTab }));
+}
+
+export async function saveMenuEdits(items: MenuEdit[]): Promise<{ ok: boolean; message: string }> {
+  await requireAdmin();
+  if (!Array.isArray(items) || items.length === 0 || items.length > 60) return { ok: false, message: "Data menu tidak valid." };
+
+  const ids = items.map((i) => Number(i.id));
+  if (ids.some((n) => !Number.isInteger(n) || n <= 0)) return { ok: false, message: "Data menu tidak valid." };
+  const current = await db.select().from(menuItems).where(inArray(menuItems.id, ids));
+  const byId = new Map(current.map((r) => [r.id, r] as const));
+
+  const updates: Array<{ id: number; set: { labelEn: string; labelId: string; href: string; visible: boolean; newTab: boolean } }> = [];
+  let translated = 0;
+
+  for (const [n, it] of items.entries()) {
+    const cur = byId.get(Number(it.id));
+    if (!cur) return { ok: false, message: `Baris ${n + 1}: item menu tidak ditemukan.` };
+    const labelEn = String(it.labelEn ?? "").trim();
+    let labelId = String(it.labelId ?? "").trim();
+    const href = String(it.href ?? "").trim();
+    if (!labelEn || !href) return { ok: false, message: `Baris ${n + 1}: label dan tautan wajib diisi.` };
+    if (/[<>]/.test(labelEn) || /[<>]/.test(labelId)) return { ok: false, message: `Baris ${n + 1}: label tidak boleh berisi tanda < atau >.` };
+    if (!isSafeUrl(href)) return { ok: false, message: `Baris ${n + 1}: tautan tidak valid atau tidak aman.` };
+
+    // Label EN berubah, ID tidak diubah (atau kosong): terjemahkan otomatis.
+    if (labelEn !== cur.labelEn && (labelId === cur.labelId || labelId === "")) {
+      const t = await translateText(labelEn, "en", "id");
+      if (t && t.trim() && !/[<>]/.test(t)) {
+        labelId = t.trim();
+        translated++;
+      } else if (labelId === "") {
+        labelId = labelEn;
+      }
+    } else if (labelId === "") {
+      labelId = labelEn;
+    }
+
+    const visible = !!it.visible;
+    const newTab = !!it.newTab;
+    if (labelEn === cur.labelEn && labelId === cur.labelId && href === cur.href && visible === cur.visible && newTab === cur.newTab) continue;
+    updates.push({ id: cur.id, set: { labelEn, labelId, href, visible, newTab } });
+  }
+
+  if (updates.length === 0) return { ok: true, message: "Tidak ada perubahan menu." };
+  try {
+    for (const u of updates) await db.update(menuItems).set(u.set).where(eq(menuItems.id, u.id));
+  } catch {
+    return { ok: false, message: "Gagal menyimpan menu." };
+  }
+  await triggerRebuild();
+  return { ok: true, message: `Menu disimpan (${updates.length} item${translated ? `, ${translated} diterjemahkan otomatis` : ""}). Situs publik diperbarui dalam 1-3 menit.` };
 }

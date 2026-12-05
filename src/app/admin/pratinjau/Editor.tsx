@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { saveInline, type InlineChange } from "../actions-site";
 import LockToggle from "../LockToggle";
+import MenuPanel from "./MenuPanel";
+import { htmlToPlain, plainToHtml } from "../../../lib/rich-text-lite";
 import { CUSTOM_ID, DEVICES, deviceById } from "../../../lib/devices";
 
 type PageInfo = { id: string; label: string; sections: Array<{ id: string; label: string }> };
@@ -328,6 +330,7 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
                 alamatnya. Klik kartu proyek untuk membuka formulirnya. Pindah ke EN atau ID di bilah atas untuk mengedit bahasa lain.
               </p>
               <p className="ed-help">Perubahan baru tersimpan setelah Anda menekan <strong>Simpan</strong>.</p>
+              <p className="ed-help"><strong>Alt + klik</strong> menjalankan tombol seperti biasa saat mode Edit. Mode <strong>Lihat</strong>: situs bisa diklik, menu bisa dibuka-tutup, tautan luar terbuka di tab baru, dan formulir tidak benar-benar terkirim.</p>
             </div>
           ) : (
             <div className="ed-panel">
@@ -339,23 +342,23 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
                     <span>English</span>
                     <textarea
                       rows={4}
-                      value={textVal(sel.text.key, "en", sel.text.en) ?? ""}
+                      value={htmlToPlain(textVal(sel.text.key, "en", sel.text.en) ?? "")}
                       disabled={sel.text.en === null}
                       placeholder={sel.text.en === null ? "(tidak ada versi bahasa ini)" : ""}
-                      onChange={(e) => editText(sel.text!.key, "en", e.target.value)}
+                      onChange={(e) => editText(sel.text!.key, "en", plainToHtml(e.target.value))}
                     />
                   </label>
                   <label>
                     <span>Indonesia</span>
                     <textarea
                       rows={4}
-                      value={textVal(sel.text.key, "id", sel.text.id) ?? ""}
+                      value={htmlToPlain(textVal(sel.text.key, "id", sel.text.id) ?? "")}
                       disabled={sel.text.id === null}
                       placeholder={sel.text.id === null ? "(tidak ada versi bahasa ini)" : ""}
-                      onChange={(e) => editText(sel.text!.key, "id", e.target.value)}
+                      onChange={(e) => editText(sel.text!.key, "id", plainToHtml(e.target.value))}
                     />
                   </label>
-                  <p className="ed-help">HTML sederhana seperti &lt;br&gt; boleh dipakai.</p>
+                  <p className="ed-help">Enter = baris baru. Format: {"{{aksen}}"}, **tebal**, __miring__.</p>
                   <LockToggle key={sel.text.key} slotKey={sel.text.key} className="ed-btn" />
                   <p className="ed-help">Terkunci: terjemahan tidak ditimpa otomatis saat bahasa lain diedit.</p>
                 </section>
@@ -387,7 +390,7 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
               {sel.menu ? (
                 <section className="ed-group">
                   <h3>Menu navigasi</h3>
-                  <p className="ed-help">Item menu diatur di halaman Menu.</p>
+                  <MenuPanel onSaved={(msg) => { setToast({ ok: true, text: msg }); if (count === 0) setFrameKey((k) => k + 1); }} />
                   <a className="ed-btn ed-btn-gold" href="/admin/menu" target="_blank" rel="noopener noreferrer">Atur menu ↗</a>
                 </section>
               ) : null}

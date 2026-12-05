@@ -8,6 +8,56 @@
   var current = null;
   var selected = null;
 
+  // ---- mode Lihat & pengaman pratinjau ----
+  var realFetch = window.fetch;
+  if (realFetch) {
+    window.fetch = function (input) {
+      var url = typeof input === "string" ? input : input && input.url ? input.url : "";
+      if (/staticforms\.dev/i.test(url)) {
+        return Promise.resolve(
+          new Response(JSON.stringify({ success: true, message: "Pratinjau: formulir tidak dikirim." }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" }
+          })
+        );
+      }
+      return realFetch.apply(this, arguments);
+    };
+  }
+
+  function chromeToggle(t) {
+    return !!(t.closest && t.closest(".navmenu-toggle"));
+  }
+
+  function viewClick(e) {
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    var a = t.closest("a[href]");
+    if (!a) return;
+    var raw = a.getAttribute("href") || "";
+    if (raw.charAt(0) === "#") {
+      e.preventDefault();
+      var id = raw.slice(1);
+      try { id = decodeURIComponent(id); } catch (err) {}
+      if (!id) { window.scrollTo(0, 0); return; }
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (/^(mailto:|tel:)/i.test(raw)) return;
+    e.preventDefault();
+    if (!/^javascript:/i.test(raw)) window.open(a.href, "_blank", "noopener");
+  }
+
+  document.addEventListener(
+    "submit",
+    function (e) {
+      if (!editing) e.preventDefault();
+    },
+    true
+  );
+
+
   var style = document.createElement("style");
   style.textContent = [
     "html.cms-on [data-cms-key]{cursor:text}",
@@ -123,10 +173,13 @@
   document.addEventListener(
     "click",
     function (e) {
-      if (!editing) return;
+      if (!editing) {
+        viewClick(e);
+        return;
+      }
       var t = e.target;
       if (!(t instanceof Element)) return;
-      if (passthrough(t)) return;
+      if (e.altKey || chromeToggle(t) || passthrough(t)) return;
       if (current && current.contains(t)) {
         e.preventDefault();
         e.stopImmediatePropagation();
