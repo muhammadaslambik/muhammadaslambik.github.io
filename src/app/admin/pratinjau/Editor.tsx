@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { saveInline, type InlineChange } from "../actions-site";
 import LockToggle from "../LockToggle";
 import MenuPanel from "./MenuPanel";
-import { htmlToPlain, plainToHtml } from "../../../lib/rich-text-lite";
+import RichField from "./RichField";
 import { CUSTOM_ID, DEVICES, deviceById } from "../../../lib/devices";
 
 type PageInfo = { id: string; label: string; sections: Array<{ id: string; label: string }> };
@@ -340,25 +340,13 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
                   <code className="ed-key">{sel.text.key}</code>
                   <label>
                     <span>English</span>
-                    <textarea
-                      rows={4}
-                      value={htmlToPlain(textVal(sel.text.key, "en", sel.text.en) ?? "")}
-                      disabled={sel.text.en === null}
-                      placeholder={sel.text.en === null ? "(tidak ada versi bahasa ini)" : ""}
-                      onChange={(e) => editText(sel.text!.key, "en", plainToHtml(e.target.value))}
-                    />
+                    <RichField key={`${sel.text.key}-en`} value={textVal(sel.text.key, "en", sel.text.en) ?? ""} disabled={sel.text.en === null} onChange={(html) => editText(sel.text!.key, "en", html)} />
                   </label>
                   <label>
                     <span>Indonesia</span>
-                    <textarea
-                      rows={4}
-                      value={htmlToPlain(textVal(sel.text.key, "id", sel.text.id) ?? "")}
-                      disabled={sel.text.id === null}
-                      placeholder={sel.text.id === null ? "(tidak ada versi bahasa ini)" : ""}
-                      onChange={(e) => editText(sel.text!.key, "id", plainToHtml(e.target.value))}
-                    />
+                    <RichField key={`${sel.text.key}-id`} value={textVal(sel.text.key, "id", sel.text.id) ?? ""} disabled={sel.text.id === null} onChange={(html) => editText(sel.text!.key, "id", html)} />
                   </label>
-                  <p className="ed-help">Enter = baris baru. Format: {"{{aksen}}"}, **tebal**, __miring__.</p>
+                  <p className="ed-help">Pilih teks lalu klik B, I, atau Aksen. Enter = baris baru.</p>
                   <LockToggle key={sel.text.key} slotKey={sel.text.key} className="ed-btn" />
                   <p className="ed-help">Terkunci: terjemahan tidak ditimpa otomatis saat bahasa lain diedit.</p>
                 </section>
