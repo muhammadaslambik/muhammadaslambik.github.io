@@ -6,6 +6,7 @@ import { saveInline, type InlineChange } from "../actions-site";
 import LockToggle from "../LockToggle";
 import MenuPanel from "./MenuPanel";
 import RichField from "./RichField";
+import Preview from "./Preview";
 import { CUSTOM_ID, DEVICES, deviceById } from "../../../lib/devices";
 
 type PageInfo = { id: string; label: string; sections: Array<{ id: string; label: string }> };
@@ -199,7 +200,7 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
 
         <div className="ed-seg" role="group" aria-label="Mode">
           <button type="button" className={mode === "edit" ? "is-on" : ""} onClick={() => setMode("edit")}>Edit</button>
-          <button type="button" className={mode === "view" ? "is-on" : ""} onClick={() => setMode("view")}>Lihat</button>
+          <button type="button" className={mode === "view" ? "is-on" : ""} onClick={() => setMode("view")}>Tinjau</button>
         </div>
 
         <div className="ed-seg" role="group" aria-label="Bahasa">
@@ -207,7 +208,7 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
           <button type="button" className={lang === "id" ? "is-on" : ""} onClick={() => { setLang("id"); post({ type: "lang", lang: "id" }); }}>ID</button>
         </div>
 
-        <select className="ed-select" value={deviceId} onChange={(e) => { setDeviceId(e.target.value); setRotated(false); }} aria-label="Perangkat">
+        <select className="ed-select" value={deviceId} onChange={(e) => { setDeviceId(e.target.value); setRotated(false); }} aria-label="Perangkat" style={mode === "view" ? { display: "none" } : undefined}>
           {(["Desktop", "Tablet", "Ponsel"] as const).map((g) => (
             <optgroup key={g} label={g}>
               {DEVICES.filter((d) => d.group === g).map((d) => (
@@ -218,7 +219,7 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
           <option value={CUSTOM_ID}>Ukuran kustom…</option>
         </select>
 
-        {!fill ? (
+        {!fill && mode !== "view" ? (
           <>
             <input
               className="ed-num"
@@ -270,7 +271,7 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
       ) : null}
 
       <div className="ed-body">
-        <div ref={canvasRef} className={`ed-canvas${fill ? " is-fill" : ""}`}>
+        <div ref={canvasRef} className={`ed-canvas${fill ? " is-fill" : ""}`} style={mode === "view" ? { display: "none" } : undefined}>
           {pages.length === 0 ? (
             <p className="ed-empty">Belum ada template. Jalankan <code>npm run extract</code> lalu <code>npm run db:seed-content</code>.</p>
           ) : (
@@ -292,7 +293,8 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
           )}
         </div>
 
-        <aside className="ed-side">
+        {mode === "view" ? <Preview src={frameSrc} lang={lang} pending={count} reloadKey={frameKey} /> : null}
+        <aside className="ed-side" style={mode === "view" ? { display: "none" } : undefined}>
           <div className="ed-tabs" role="tablist">
             <button type="button" role="tab" className={tab === "isian" ? "is-on" : ""} onClick={() => setTab("isian")}>Isian</button>
             <button type="button" role="tab" className={tab === "struktur" ? "is-on" : ""} onClick={() => setTab("struktur")}>Struktur</button>
@@ -330,7 +332,7 @@ export default function Editor({ pages }: { pages: PageInfo[] }) {
                 alamatnya. Klik kartu proyek untuk membuka formulirnya. Pindah ke EN atau ID di bilah atas untuk mengedit bahasa lain.
               </p>
               <p className="ed-help">Perubahan baru tersimpan setelah Anda menekan <strong>Simpan</strong>.</p>
-              <p className="ed-help"><strong>Alt + klik</strong> menjalankan tombol seperti biasa saat mode Edit. Mode <strong>Lihat</strong>: situs bisa diklik, menu bisa dibuka-tutup, tautan luar terbuka di tab baru, dan formulir tidak benar-benar terkirim.</p>
+              <p className="ed-help"><strong>Alt + klik</strong> menjalankan tombol seperti biasa saat mode Edit. Mode <strong>Tinjau</strong>: situs bisa diklik, menu bisa dibuka-tutup, tautan luar terbuka di tab baru, dan formulir tidak benar-benar terkirim.</p>
             </div>
           ) : (
             <div className="ed-panel">
