@@ -79,5 +79,7 @@ export const menuItems = pgTable("menu_items", {
   attrs: text("attrs").notNull().default(""),
   newTab: boolean("new_tab").notNull().default(false),
   visible: boolean("visible").notNull().default(true),
+  variant: text("variant").notNull().default("link"),
+  parentId: integer("parent_id"),
   sortOrder: integer("sort_order").notNull().default(0),
 });

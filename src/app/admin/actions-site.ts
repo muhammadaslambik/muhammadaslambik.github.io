@@ -418,29 +418,72 @@ export async function getTranslationLock(key: string): Promise<boolean> {
 
 // ---------- edit menu dari panel pratinjau ----------
 
-export type MenuEdit = { id: number; labelEn: string; labelId: string; href: string; visible: boolean; newTab: boolean };
+export type MenuEdit = {
+  id: number; // > 0: item yang sudah ada; <= 0: item baru
+  labelEn: string;
+  labelId: string;
+  href: string;
+  visible: boolean;
+  newTab: boolean;
+  variant: string; // link | button | ghost
+  parentId: number | null; // submenu dari item lain (satu tingkat)
+  del?: boolean;
+};
+
+const VARIANTS = new Set(["link", "button", "ghost"]);
 
 export async function listMenuItems(menu: string = "header"): Promise<MenuEdit[]> {
   await requireAdmin();
   const rows = await db.select().from(menuItems).where(eq(menuItems.menu, menu)).orderBy(asc(menuItems.sortOrder), asc(menuItems.id));
-  return rows.map((r) => ({ id: r.id, labelEn: r.labelEn, labelId: r.labelId, href: r.href, visible: r.visible, newTab: r.newTab }));
+  return rows.map((r) => ({
+    id: r.id,
+    labelEn: r.labelEn,
+    labelId: r.labelId,
+    href: r.href,
+    visible: r.visible,
+    newTab: r.newTab,
+    variant: r.variant,
+    parentId: r.parentId,
+  }));
 }
 
-export async function saveMenuEdits(items: MenuEdit[]): Promise<{ ok: boolean; message: string }> {
+// Urutan item = urutan di dalam array. Item dengan id <= 0 dibuat baru; item `del` dihapus.
+export async function saveMenuEdits(items: MenuEdit[], menu: string = "header"): Promise<{ ok: boolean; message: string }> {
   await requireAdmin();
-  if (!Array.isArray(items) || items.length === 0 || items.length > 60) return { ok: false, message: "Data menu tidak valid." };
+  const invalid = { ok: false, message: "Data menu tidak valid." };
+  if (!Array.isArray(items) || items.length > 60) return invalid;
+  if (menu !== "header" && menu !== "footer") return invalid;
 
-  const ids = items.map((i) => Number(i.id));
-  if (ids.some((n) => !Number.isInteger(n) || n <= 0)) return { ok: false, message: "Data menu tidak valid." };
-  const current = await db.select().from(menuItems).where(inArray(menuItems.id, ids));
-  const byId = new Map(current.map((r) => [r.id, r] as const));
+  const rowsNow = await db.select().from(menuItems).where(eq(menuItems.menu, menu));
+  const byId = new Map(rowsNow.map((r) => [r.id, r] as const));
+  const attrsDefault = menu === "header" ? (rowsNow[0]?.attrs ?? "") : "";
 
-  const updates: Array<{ id: number; set: { labelEn: string; labelId: string; href: string; visible: boolean; newTab: boolean } }> = [];
+  const alive = new Map<number, MenuEdit>();
+  for (const it of items) {
+    const id = Number(it.id);
+    if (Number.isInteger(id) && id > 0 && !it.del) alive.set(id, it);
+  }
+
+  const deletes: number[] = [];
+  const updates: Array<{
+    id: number;
+    set: { labelEn: string; labelId: string; href: string; visible: boolean; newTab: boolean; variant: string; parentId: number | null; sortOrder: number };
+  }> = [];
+  const inserts: Array<typeof menuItems.$inferInsert> = [];
   let translated = 0;
+  let order = 0;
 
   for (const [n, it] of items.entries()) {
-    const cur = byId.get(Number(it.id));
-    if (!cur) return { ok: false, message: `Baris ${n + 1}: item menu tidak ditemukan.` };
+    const id = Number(it.id);
+    if (!Number.isInteger(id)) return invalid;
+    const cur = id > 0 ? byId.get(id) : undefined;
+    if (id > 0 && !cur) return { ok: false, message: `Baris ${n + 1}: item menu tidak ditemukan.` };
+
+    if (it.del) {
+      if (cur) deletes.push(cur.id);
+      continue;
+    }
+
     const labelEn = String(it.labelEn ?? "").trim();
     let labelId = String(it.labelId ?? "").trim();
     const href = String(it.href ?? "").trim();
@@ -448,8 +491,24 @@ export async function saveMenuEdits(items: MenuEdit[]): Promise<{ ok: boolean; m
     if (/[<>]/.test(labelEn) || /[<>]/.test(labelId)) return { ok: false, message: `Baris ${n + 1}: label tidak boleh berisi tanda < atau >.` };
     if (!isSafeUrl(href)) return { ok: false, message: `Baris ${n + 1}: tautan tidak valid atau tidak aman.` };
 
-    // Label EN berubah, ID tidak diubah (atau kosong): terjemahkan otomatis.
-    if (labelEn !== cur.labelEn && (labelId === cur.labelId || labelId === "")) {
+    const variant = VARIANTS.has(String(it.variant)) ? String(it.variant) : "link";
+
+    // Submenu: hanya di menu header, satu tingkat. Induk yang dihapus -> item naik ke tingkat atas.
+    let parentId: number | null = it.parentId == null ? null : Number(it.parentId);
+    if (menu !== "header") parentId = null;
+    if (parentId !== null) {
+      if (!Number.isInteger(parentId) || parentId <= 0 || !alive.has(parentId)) parentId = null;
+      else if (parentId === id) return { ok: false, message: `Baris ${n + 1}: item tidak bisa menjadi submenu dirinya sendiri.` };
+      else if (alive.get(parentId)?.parentId != null) return { ok: false, message: `Baris ${n + 1}: submenu hanya satu tingkat.` };
+      else if (id > 0 && [...alive.values()].some((o) => o.parentId === id)) {
+        return { ok: false, message: `Baris ${n + 1}: item yang punya submenu tidak bisa menjadi submenu.` };
+      }
+    }
+
+    // Label EN baru/berubah dan ID tidak diubah (atau kosong): terjemahkan otomatis.
+    const enChanged = !cur || labelEn !== cur.labelEn;
+    const idUntouched = cur ? labelId === cur.labelId : labelId === "";
+    if (enChanged && (idUntouched || labelId === "")) {
       const t = await translateText(labelEn, "en", "id");
       if (t && t.trim() && !/[<>]/.test(t)) {
         labelId = t.trim();
@@ -463,16 +522,34 @@ export async function saveMenuEdits(items: MenuEdit[]): Promise<{ ok: boolean; m
 
     const visible = !!it.visible;
     const newTab = !!it.newTab;
-    if (labelEn === cur.labelEn && labelId === cur.labelId && href === cur.href && visible === cur.visible && newTab === cur.newTab) continue;
-    updates.push({ id: cur.id, set: { labelEn, labelId, href, visible, newTab } });
+    const sortOrder = order++;
+
+    if (cur) {
+      const same =
+        labelEn === cur.labelEn && labelId === cur.labelId && href === cur.href && visible === cur.visible &&
+        newTab === cur.newTab && variant === cur.variant && parentId === cur.parentId && sortOrder === cur.sortOrder;
+      if (same) continue;
+      updates.push({ id: cur.id, set: { labelEn, labelId, href, visible, newTab, variant, parentId, sortOrder } });
+    } else {
+      inserts.push({ menu, labelEn, labelId, href, attrs: attrsDefault, newTab, visible, variant, parentId, sortOrder });
+    }
   }
 
-  if (updates.length === 0) return { ok: true, message: "Tidak ada perubahan menu." };
+  if (!deletes.length && !updates.length && !inserts.length) return { ok: true, message: "Tidak ada perubahan menu." };
+
   try {
+    if (deletes.length) await db.delete(menuItems).where(inArray(menuItems.id, deletes));
     for (const u of updates) await db.update(menuItems).set(u.set).where(eq(menuItems.id, u.id));
+    if (inserts.length) await db.insert(menuItems).values(inserts);
   } catch {
     return { ok: false, message: "Gagal menyimpan menu." };
   }
   await triggerRebuild();
-  return { ok: true, message: `Menu disimpan (${updates.length} item${translated ? `, ${translated} diterjemahkan otomatis` : ""}). Situs publik diperbarui dalam 1-3 menit.` };
+  const parts = [
+    updates.length ? `${updates.length} diubah` : "",
+    inserts.length ? `${inserts.length} baru` : "",
+    deletes.length ? `${deletes.length} dihapus` : "",
+    translated ? `${translated} diterjemahkan otomatis` : "",
+  ].filter(Boolean);
+  return { ok: true, message: `Menu disimpan (${parts.join(", ")}). Situs publik diperbarui dalam 1-3 menit.` };
 }

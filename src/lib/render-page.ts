@@ -28,14 +28,66 @@ function bilingualEdit(key: string, en: string | null, id: string | null): strin
   );
 }
 
+const VARIANT_ATTRS: Record<string, string> = {
+  button: ' class="btn"',
+  ghost: ' class="btn btn-ghost"',
+};
+
+const MENU_CSS = `<style id="cms-menu-css">
+.navdrop{position:relative;display:inline-flex;align-items:center}
+.navdrop>a[data-navdrop]::after{content:"";display:inline-block;margin-left:6px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.7}
+.navdrop-menu{display:none;position:absolute;top:100%;left:0;min-width:190px;padding:8px;flex-direction:column;gap:2px;background:rgba(12,16,20,.97);border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:80}
+.navdrop:hover>.navdrop-menu,.navdrop:focus-within>.navdrop-menu{display:flex}
+.navdrop-menu a{display:block;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.navdrop-menu a:hover{background:rgba(255,255,255,.07)}
+.navlinks-mobile .navdrop,.mobile-menu .navdrop{display:block}
+.navlinks-mobile .navdrop-menu,.mobile-menu .navdrop-menu{display:flex;position:static;min-width:0;padding:0 0 0 14px;background:none;border:0;box-shadow:none}
+.footer-menu{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-family:var(--mono,monospace);font-size:12px}
+.footer-menu a{color:var(--muted,#9aa3ad);text-decoration:none}
+.footer-menu a:hover{color:inherit}
+</style>`;
+
+function menuLink(m: MenuRow, edit: boolean, menuName: string, drop = false): string {
+  const attrs = (m.variant ? VARIANT_ATTRS[m.variant] : undefined) ?? m.attrs;
+  return `<a${attrs}${drop ? " data-navdrop" : ""} href="${escAttr(m.href)}"${m.newTab ? ' target="_blank" rel="noopener noreferrer"' : ""}${edit ? ` data-cms-menu="${menuName}"` : ""}>${bilingual(m.labelEn, m.labelId)}</a>`;
+}
+
 function renderMenu(items: MenuRow[], edit: boolean): string {
-  return items
-    .map(
-      (m) =>
-        `<a${m.attrs} href="${escAttr(m.href)}"${m.newTab ? ' target="_blank" rel="noopener noreferrer"' : ""}${edit ? ' data-cms-menu="header"' : ""}>${bilingual(m.labelEn, m.labelId)}</a>`,
-    )
+  const ids = new Set(items.map((m) => m.id).filter((v): v is number => typeof v === "number"));
+  const kids = new Map<number, MenuRow[]>();
+  const tops: MenuRow[] = [];
+  for (const m of items) {
+    if (m.parentId != null && ids.has(m.parentId)) {
+      const list = kids.get(m.parentId) ?? [];
+      list.push(m);
+      kids.set(m.parentId, list);
+    } else {
+      tops.push(m);
+    }
+  }
+  return tops
+    .map((m) => {
+      const sub = m.id != null ? kids.get(m.id) : undefined;
+      if (!sub || sub.length === 0) return menuLink(m, edit, "header");
+      return `<div class="navdrop">${menuLink(m, edit, "header", true)}<div class="navdrop-menu">${sub.map((c) => menuLink(c, edit, "header")).join("")}</div></div>`;
+    })
     .join("");
 }
+
+function renderFooterMenu(items: MenuRow[], edit: boolean): string {
+  if (items.length === 0) return "";
+  return `<nav class="footer-menu" aria-label="Footer">${items
+    .map((m) => menuLink({ ...m, attrs: "", variant: undefined }, edit, "footer"))
+    .join("")}</nav>`;
+}
+
+function injectFooterMenu(html: string, nav: string): string {
+  if (!nav) return html;
+  const re = /<\/div>(\s*)<\/footer>/i;
+  if (re.test(html)) return html.replace(re, (_m: string, ws: string) => `${nav}</div>${ws}</footer>`);
+  return html.replace(/<\/footer>/i, () => `${nav}</footer>`);
+}
+
 
 // Beri tahu penyunting elemen mana yang memuat slot tautan/gambar: data-cms-a="href=KEY|src=KEY"
 function markAttrSlots(tpl: string): string {
@@ -85,8 +137,10 @@ export function renderPage(page: PageTemplate, data: SiteData, opts: RenderOptio
   const editScript = edit ? `<script src="/cms-edit.js"></script>\n` : "";
 
   let html =
-    `<!DOCTYPE html>\n<html${page.htmlAttrs}>\n<head>${baseTag}${fill(page.head)}</head>\n` +
+    `<!DOCTYPE html>\n<html${page.htmlAttrs}>\n<head>${baseTag}${fill(page.head)}${MENU_CSS}</head>\n` +
     `<body${page.bodyAttrs}>${fill(bodyTpl)}${editScript}</body>\n</html>\n`;
+
+  if (page.id === "index") html = injectFooterMenu(html, renderFooterMenu(data.menus["footer"] ?? [], edit));
 
   if (page.rootAssets) {
     html = html

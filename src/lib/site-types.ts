@@ -38,6 +38,9 @@ export type PageTemplate = {
 export type ContentValue = { valueEn: string | null; valueId: string | null };
 
 export type MenuRow = {
+  id?: number;
+  parentId?: number | null;
+  variant?: string;
   labelEn: string;
   labelId: string;
   href: string;

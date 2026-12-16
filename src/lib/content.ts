@@ -22,10 +22,11 @@ export async function loadSiteData(): Promise<SiteData> {
   // Nama menu hanya dicatat bila ada barisnya (walau semua disembunyikan),
   // supaya menu kosong yang disengaja tidak digantikan nilai bawaan.
   const menus: Record<string, MenuRow[]> = {};
+  const hiddenIds = new Set(m.filter((r) => !r.visible).map((r) => r.id));
   for (const r of m) {
     const list = (menus[r.menu] ??= []);
-    if (r.visible) {
-      list.push({ labelEn: r.labelEn, labelId: r.labelId, href: r.href, attrs: r.attrs, newTab: r.newTab });
+    if (r.visible && !(r.parentId != null && hiddenIds.has(r.parentId))) {
+      list.push({ id: r.id, parentId: r.parentId, variant: r.variant, labelEn: r.labelEn, labelId: r.labelId, href: r.href, attrs: r.attrs, newTab: r.newTab });
     }
   }
 

@@ -15,6 +15,7 @@ const GROUPS: Array<{ title: string; items: NavItem[] }> = [
       { href: "/admin/projects", label: "Proyek", icon: "briefcase" },
       { href: "/admin/halaman", label: "Halaman & Teks", icon: "pages" },
       { href: "/admin/menu", label: "Menu & Navigasi", icon: "menu" },
+      { href: "/admin/pratinjau", label: "Pratinjau & Editor", icon: "external" },
     ],
   },
   {
