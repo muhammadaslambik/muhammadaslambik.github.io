@@ -104,3 +104,10 @@ footer p{font-family:var(--display);}
 @media(max-width:860px){.skill-grid{grid-template-columns:minmax(0,1fr);}}
 .service-grid .service-message-card,.service-message-card{animation:none !important;border-color:rgba(167,139,250,.5) !important;
  box-shadow:0 0 34px rgba(124,92,255,.22) !important;}
+
+/* BARIS JABATAN DI HERO (slot CMS: index.home.role) */
+.hero-role{margin:-6px 0 18px;max-width:760px;font-family:var(--display);font-weight:700;line-height:1.45;
+ font-size:clamp(14px,1.55vw,18px);color:#d8dbf2;letter-spacing:.005em;}
+.hero-role::before{content:"";display:inline-block;width:26px;height:2px;margin-right:10px;vertical-align:middle;border-radius:2px;
+ background:linear-gradient(90deg,#7c5cff,#38bdf8);}
+@media(max-width:600px){.hero-role{font-size:13px;}.hero-role::before{width:18px;margin-right:8px;}}

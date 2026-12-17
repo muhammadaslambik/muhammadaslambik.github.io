@@ -21,6 +21,7 @@ const SECTION_LABELS = {
   main: "Isi halaman",
   header: "Header & Navigasi",
   home: "Hero (Beranda)",
+  about: "Tentang",
   services: "Layanan",
   skill: "Skill",
   project: "Proyek",
@@ -271,8 +272,17 @@ function processPage(def) {
       menus.header = nav.items;
     }
     const contactAt = body.search(/<section\b[^>]*\bid="contact"/);
-    if (contactAt >= 0) body = body.slice(0, contactAt) + "{{apps}}\n" + body.slice(contactAt);
+    if (contactAt >= 0 && !body.includes("<!--no-apps-->")) body = body.slice(0, contactAt) + "{{apps}}\n" + body.slice(contactAt);
   }
+
+    // Slot bernama: <!--slot:nama|teks EN|teks ID--> menjadi {{t:<halaman>.<bagian>.nama}}
+  // tanpa menggeser penomoran slot lain.
+  body = body.replace(/<!--slot:([a-z][\w-]*)\|([\s\S]*?)\|([\s\S]*?)-->/g, (all, name, en, id, offset) => {
+    const sec = sectionAt(computeMarkers(body), offset);
+    const key = `${def.id}.${sec}.${name}`;
+    slots[key] = { section: sec, kind: "t", ord: 0, en: en.trim(), id: id.trim(), hint: "" };
+    return `{{t:${key}}}`;
+  });
 
   const totalSpans = (body.match(/<span\b[^>]*\bdata-i18n=/g) ?? []).length;
   body = extractText(body, def.id, slots, counters);

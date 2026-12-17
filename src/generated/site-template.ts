@@ -8,8 +8,8 @@ export const pages: Record<string, PageTemplate> = {
   "out": "index.html",
   "htmlAttrs": " lang=\"en\" data-lang=\"en\"",
   "bodyAttrs": "",
-  "head": "\r\n<meta charset=\"UTF-8\">\r\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\r\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\r\n<link href=\"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap\" rel=\"stylesheet\">\r\n<link rel=\"stylesheet\" href=\"css/styles.css\">\r\n<link rel=\"stylesheet\" href=\"css/redesign.css\">\n{{seo}}\n",
-  "body": "\r\n<header>\r\n<nav class=\"wrap\">\r\n<div class=\"brand\"><span class=\"mark\">MA</span> Muhammad Aslambik</div>\r\n<div class=\"navlinks\">{{menu:header}}</div>\r\n<div class=\"navright\">\r\n<span class=\"status-pill\"><span class=\"dot\"></span>{{t:index.header.t1}}</span>\r\n<div class=\"lang-toggle\">\r\n<button type=\"button\" data-setlang=\"en\">EN</button>\r\n<button type=\"button\" data-setlang=\"id\">ID</button>\r\n</div>\r\n<a href=\"{{a:index.header.a1}}\" class=\"btn\">{{t:index.header.t2}}</a>\r\n</div>\r\n<button class=\"navmenu-toggle\" type=\"button\" aria-label=\"Open navigation menu\" aria-expanded=\"false\" aria-controls=\"mobile-menu\">\r\n<span></span><span></span><span></span>\r\n</button>\r\n</nav>\r\n<div class=\"mobile-menu\" id=\"mobile-menu\">\r\n<div class=\"mobile-menu-inner\">\r\n<div class=\"navlinks-mobile\">\r\n<a href=\"{{a:index.header.a2}}\" data-navlink>{{t:index.header.t3}}</a>\r\n<a href=\"{{a:index.header.a3}}\" data-navlink>{{t:index.header.t4}}</a>\r\n<a href=\"{{a:index.header.a4}}\" data-navlink>{{t:index.header.t5}}</a>\r\n<a href=\"{{a:index.header.a5}}\" data-navlink>{{t:index.header.t6}}</a>\r\n<a href=\"{{a:index.header.a6}}\" data-navlink>{{t:index.header.t7}}</a>\r\n</div>\r\n<div class=\"mobile-controls\">\r\n<div class=\"lang-toggle\">\r\n<button type=\"button\" data-setlang=\"en\">EN</button>\r\n<button type=\"button\" data-setlang=\"id\">ID</button>\r\n</div>\r\n<a href=\"{{a:index.header.a7}}\" class=\"btn\">{{t:index.header.t8}}</a>\r\n</div>\r\n</div>\r\n</div>\r\n</header>\r\n\r\n<main>\r\n<!-- HERO -->\r\n<section class=\"hero\" id=\"home\">\r\n<div class=\"wrap\">\r\n<div class=\"hero-top\">\r\n<div class=\"hero-copy\">\r\n<h1 class=\"headline\">\r\n{{t:index.home.t1}}\r\n</h1>\r\n<p class=\"lede hero-description\">\r\n{{t:index.home.t2}}\r\n</p>\r\n<div class=\"hero-cta\">\r\n<a href=\"{{a:index.home.a1}}\" class=\"btn\">{{t:index.home.t3}}</a>\r\n<a href=\"{{a:index.home.a2}}\" class=\"btn btn-ghost\">{{t:index.home.t4}}</a>\r\n</div>\r\n</div>\r\n<div class=\"hero-photo\">\r\n<div class=\"hero-photo-glow\"></div>\r\n<img src=\"{{a:index.home.a3}}\" alt=\"Muhammad Aslambik\" loading=\"lazy\">\r\n<span class=\"hero-photo-badge\">Muhammad Aslambik</span>\r\n</div>\r\n</div>\r\n<div class=\"flow-card\">\r\n<div class=\"flow-topbar\">\r\n<span>{{t:index.home.t5}}</span>\r\n<span class=\"live flow-live-label\"><span class=\"dot\"></span>{{t:index.home.t6}}</span>\r\n</div>\r\n<div class=\"flow-canvas\">\r\n<svg viewBox=\"0 0 1120 210\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Live CV screening workflow\">\r\n<defs>\r\n  <filter id=\"workflowGlow\" x=\"-80%\" y=\"-80%\" width=\"260%\" height=\"260%\">\r\n    <feGaussianBlur stdDeviation=\"4\" result=\"blur\"/>\r\n    <feMerge><feMergeNode in=\"blur\"/><feMergeNode in=\"SourceGraphic\"/></feMerge>\r\n  </filter>\r\n  <filter id=\"nodeGlow\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\">\r\n    <feGaussianBlur stdDeviation=\"2\" result=\"blur\"/>\r\n    <feMerge><feMergeNode in=\"blur\"/><feMergeNode in=\"SourceGraphic\"/></feMerge>\r\n  </filter>\r\n  <filter id=\"packetGlow\" x=\"-300%\" y=\"-300%\" width=\"600%\" height=\"600%\">\r\n    <feGaussianBlur stdDeviation=\"3\" result=\"blur\"/>\r\n    <feMerge><feMergeNode in=\"blur\"/><feMergeNode in=\"SourceGraphic\"/></feMerge>\r\n  </filter>\r\n\r\n  <marker id=\"arrowMain\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\">\r\n    <path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#5EEAD4\"/>\r\n  </marker>\r\n  <marker id=\"arrowPass\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\">\r\n    <path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#FFB454\"/>\r\n  </marker>\r\n  <marker id=\"arrowReject\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\">\r\n    <path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#F0876B\"/>\r\n  </marker>\r\n</defs>\r\n\r\n<!-- Main workflow: Form → File Size Validation → Duplicate Check → Extract CV → AI Agent -->\r\n<path id=\"path-form-validation\" class=\"flow-path flow-path-main\" d=\"M110 80 H160\" marker-end=\"url(#arrowMain)\"/>\r\n<path id=\"path-validation-duplicate\" class=\"flow-path flow-path-main\" d=\"M310 80 H360\" marker-end=\"url(#arrowMain)\"/>\r\n<path id=\"path-duplicate-extract\" class=\"flow-path flow-path-main\" d=\"M510 80 H560\" marker-end=\"url(#arrowMain)\"/>\r\n<path id=\"path-extract-ai\" class=\"flow-path flow-path-main\" d=\"M710 80 H760\" marker-end=\"url(#arrowMain)\"/>\r\n\r\n<!-- Branches -->\r\n<path id=\"path-pass\" class=\"flow-path flow-path-pass\" d=\"M860 80 C900 80 900 55 940 55\" marker-end=\"url(#arrowPass)\"/>\r\n<path id=\"path-reject\" class=\"flow-path flow-path-reject\" d=\"M860 80 C900 80 900 125 940 125\" marker-end=\"url(#arrowReject)\"/>\r\n\r\n<!-- Soft glow behind every active route -->\r\n<path class=\"flow-path-glow\" stroke=\"#5EEAD4\" d=\"M110 80 H160\"/>\r\n<path class=\"flow-path-glow\" stroke=\"#5EEAD4\" d=\"M310 80 H360\"/>\r\n<path class=\"flow-path-glow\" stroke=\"#5EEAD4\" d=\"M510 80 H560\"/>\r\n<path class=\"flow-path-glow\" stroke=\"#5EEAD4\" d=\"M710 80 H760\"/>\r\n<path class=\"flow-path-glow\" stroke=\"#FFB454\" d=\"M860 80 C900 80 900 55 940 55\"/>\r\n<path class=\"flow-path-glow\" stroke=\"#F0876B\" d=\"M860 80 C900 80 900 125 940 125\"/>\r\n\r\n<!-- Animated trails make each workflow connection look active -->\r\n<path class=\"flow-packet-trail main\" d=\"M110 80 H160\"/>\r\n<path class=\"flow-packet-trail main\" d=\"M310 80 H360\"/>\r\n<path class=\"flow-packet-trail main\" d=\"M510 80 H560\"/>\r\n<path class=\"flow-packet-trail main\" d=\"M710 80 H760\"/>\r\n<path class=\"flow-packet-trail pass\" d=\"M860 80 C900 80 900 55 940 55\"/>\r\n<path class=\"flow-packet-trail reject\" d=\"M860 80 C900 80 900 125 940 125\"/>\r\n\r\n<!-- Moving data packets -->\r\n<circle class=\"flow-packet flow-packet-main\" r=\"4\">\r\n  <animateMotion dur=\"1.1s\" repeatCount=\"indefinite\"><mpath href=\"#path-form-validation\"/></animateMotion>\r\n</circle>\r\n<circle class=\"flow-packet flow-packet-main\" r=\"4\">\r\n  <animateMotion dur=\"1.1s\" repeatCount=\"indefinite\" begin=\"-.55s\"><mpath href=\"#path-form-validation\"/></animateMotion>\r\n</circle>\r\n\r\n<circle class=\"flow-packet flow-packet-main\" r=\"4\">\r\n  <animateMotion dur=\"1.1s\" repeatCount=\"indefinite\" begin=\"-.2s\"><mpath href=\"#path-validation-duplicate\"/></animateMotion>\r\n</circle>\r\n<circle class=\"flow-packet flow-packet-main\" r=\"4\">\r\n  <animateMotion dur=\"1.1s\" repeatCount=\"indefinite\" begin=\"-.75s\"><mpath href=\"#path-validation-duplicate\"/></animateMotion>\r\n</circle>\r\n\r\n<circle class=\"flow-packet flow-packet-main\" r=\"4\">\r\n  <animateMotion dur=\"1.1s\" repeatCount=\"indefinite\" begin=\"-.4s\"><mpath href=\"#path-duplicate-extract\"/></animateMotion>\r\n</circle>\r\n<circle class=\"flow-packet flow-packet-main\" r=\"4\">\r\n  <animateMotion dur=\"1.1s\" repeatCount=\"indefinite\" begin=\"-.95s\"><mpath href=\"#path-duplicate-extract\"/></animateMotion>\r\n</circle>\r\n\r\n<circle class=\"flow-packet flow-packet-main\" r=\"4\">\r\n  <animateMotion dur=\"1.1s\" repeatCount=\"indefinite\" begin=\"-.65s\"><mpath href=\"#path-extract-ai\"/></animateMotion>\r\n</circle>\r\n<circle class=\"flow-packet flow-packet-main\" r=\"4\">\r\n  <animateMotion dur=\"1.1s\" repeatCount=\"indefinite\" begin=\"-.1s\"><mpath href=\"#path-extract-ai\"/></animateMotion>\r\n</circle>\r\n\r\n<circle class=\"flow-packet flow-packet-pass\" r=\"4\">\r\n  <animateMotion dur=\"1.25s\" repeatCount=\"indefinite\" begin=\"-.35s\"><mpath href=\"#path-pass\"/></animateMotion>\r\n</circle>\r\n<circle class=\"flow-packet flow-packet-reject\" r=\"4\">\r\n  <animateMotion dur=\"1.25s\" repeatCount=\"indefinite\" begin=\"-.9s\"><mpath href=\"#path-reject\"/></animateMotion>\r\n</circle>\r\n\r\n<!-- Nodes -->\r\n<g class=\"flow-node running\">\r\n  <rect x=\"10\" y=\"50\" width=\"100\" height=\"60\" rx=\"8\" fill=\"#181C22\" stroke=\"#242931\"/>\r\n  <circle class=\"flow-check\" cx=\"60\" cy=\"50\" r=\"4\" fill=\"#5EEAD4\"/>\r\n  <text x=\"60\" y=\"75\" text-anchor=\"middle\" class=\"flow-node-title\" data-lang-en=\"Form\" data-lang-id=\"Form\">Form</text>\r\n  <text x=\"60\" y=\"95\" text-anchor=\"middle\" class=\"flow-node-label\" data-lang-en=\"submission\" data-lang-id=\"pengiriman\">submission</text>\r\n</g>\r\n\r\n<g class=\"flow-node running\">\r\n  <rect x=\"160\" y=\"50\" width=\"150\" height=\"60\" rx=\"8\" fill=\"#181C22\" stroke=\"#242931\"/>\r\n  <circle class=\"flow-check\" cx=\"235\" cy=\"50\" r=\"4\" fill=\"#5EEAD4\"/>\r\n  <text x=\"235\" y=\"75\" text-anchor=\"middle\" class=\"flow-node-title\" data-lang-en=\"File Size Validation\" data-lang-id=\"Validasi Ukuran File\">File Size Validation</text>\r\n  <text x=\"235\" y=\"95\" text-anchor=\"middle\" class=\"flow-node-label\" data-lang-en=\"size check\" data-lang-id=\"cek ukuran\">size check</text>\r\n</g>\r\n\r\n<g class=\"flow-node running\">\r\n  <rect x=\"360\" y=\"50\" width=\"150\" height=\"60\" rx=\"8\" fill=\"#181C22\" stroke=\"#242931\"/>\r\n  <circle class=\"flow-check\" cx=\"435\" cy=\"50\" r=\"4\" fill=\"#5EEAD4\"/>\r\n  <text x=\"435\" y=\"75\" text-anchor=\"middle\" class=\"flow-node-title\" data-lang-en=\"Duplicate Check\" data-lang-id=\"Cek Duplikat\">Duplicate Check</text>\r\n  <text x=\"435\" y=\"95\" text-anchor=\"middle\" class=\"flow-node-label\" data-lang-en=\"existing file?\" data-lang-id=\"file sudah ada?\">existing file?</text>\r\n</g>\r\n\r\n<g class=\"flow-node running\">\r\n  <rect x=\"560\" y=\"50\" width=\"150\" height=\"60\" rx=\"8\" fill=\"#181C22\" stroke=\"#242931\"/>\r\n  <circle class=\"flow-check\" cx=\"635\" cy=\"50\" r=\"4\" fill=\"#5EEAD4\"/>\r\n  <text x=\"635\" y=\"75\" text-anchor=\"middle\" class=\"flow-node-title\" data-lang-en=\"Extract CV\" data-lang-id=\"Ekstrak CV\">Extract CV</text>\r\n  <text x=\"635\" y=\"95\" text-anchor=\"middle\" class=\"flow-node-label\" data-lang-en=\"drive → parse\" data-lang-id=\"drive → parse\">drive → parse</text>\r\n</g>\r\n\r\n<g class=\"flow-node running\">\r\n  <rect x=\"760\" y=\"50\" width=\"100\" height=\"60\" rx=\"8\" fill=\"#181C22\" stroke=\"#242931\"/>\r\n  <circle class=\"flow-check\" cx=\"810\" cy=\"50\" r=\"4\" fill=\"#5EEAD4\"/>\r\n  <text x=\"810\" y=\"75\" text-anchor=\"middle\" class=\"flow-node-title\" data-lang-en=\"AI Agent\" data-lang-id=\"AI Agent\">AI Agent</text>\r\n  <text x=\"810\" y=\"95\" text-anchor=\"middle\" class=\"flow-node-label\" data-lang-en=\"scoring + JSON\" data-lang-id=\"penilaian + JSON\">scoring + JSON</text>\r\n</g>\r\n\r\n<g class=\"flow-node output-pass running\">\r\n  <rect x=\"940\" y=\"25\" width=\"150\" height=\"60\" rx=\"8\" fill=\"#181C22\" stroke=\"#FFB454\"/>\r\n  <circle class=\"flow-check\" cx=\"1015\" cy=\"25\" r=\"4\" fill=\"#FFB454\"/>\r\n  <text x=\"1015\" y=\"50\" text-anchor=\"middle\" class=\"flow-node-title\" fill=\"#FFB454\" data-lang-en=\"Passed\" data-lang-id=\"Lolos\">Passed</text>\r\n  <text x=\"1015\" y=\"70\" text-anchor=\"middle\" class=\"flow-node-label\" data-lang-en=\"email + sheet\" data-lang-id=\"email + sheet\">email + sheet</text>\r\n</g>\r\n\r\n<g class=\"flow-node output-reject running\">\r\n  <rect x=\"940\" y=\"95\" width=\"150\" height=\"60\" rx=\"8\" fill=\"#181C22\" stroke=\"#F0876B\"/>\r\n  <circle class=\"flow-check\" cx=\"1015\" cy=\"95\" r=\"4\" fill=\"#F0876B\"/>\r\n  <text x=\"1015\" y=\"120\" text-anchor=\"middle\" class=\"flow-node-title\" fill=\"#F0876B\" data-lang-en=\"Rejected\" data-lang-id=\"Tidak Lolos\">Rejected</text>\r\n  <text x=\"1015\" y=\"140\" text-anchor=\"middle\" class=\"flow-node-label\" data-lang-en=\"email + sheet\" data-lang-id=\"email + sheet\">email + sheet</text>\r\n</g>\r\n</svg>\r\n</div><div class=\"mobile-swipe-hint\" aria-hidden=\"true\">\r\n  <span class=\"swipe-side-icon\" aria-hidden=\"true\">←</span>\r\n  <span class=\"swipe-text\" data-i18n=\"en\">Swipe</span>\r\n  <span class=\"swipe-text\" data-i18n=\"id\">Geser</span>\r\n  <span class=\"swipe-side-icon\" aria-hidden=\"true\">→</span>\r\n</div>\r\n\r\n</div>\r\n</div>\r\n</section>\r\n\r\n<!-- SERVICES -->\r\n<section id=\"services\">\r\n<div class=\"wrap\">\r\n<h2 class=\"sec-title\">\r\n{{t:index.services.t1}}\r\n</h2>\r\n<p class=\"sec-sub\">\r\n{{t:index.services.t2}}\r\n</p>\r\n<div class=\"service-grid\">\r\n<div class=\"service-card\">\r\n<div class=\"icon-box ai-consulting-icon\">\r\n<svg viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\">\r\n<defs>\r\n<linearGradient id=\"aiGradient\" x1=\"6\" y1=\"4\" x2=\"42\" y2=\"44\" gradientUnits=\"userSpaceOnUse\">\r\n<stop stop-color=\"#8B5CF6\"/>\r\n<stop offset=\"0.5\" stop-color=\"#EC4899\"/>\r\n<stop offset=\"1\" stop-color=\"#F59E0B\"/>\r\n</linearGradient>\r\n</defs>\r\n<path d=\"M24 5.5c-3.6 0-6.5 2.9-6.5 6.5v2.1c-4.2.8-7.3 4.5-7.3 8.9v3c0 4.4 3.1 8.1 7.3 8.9v1.6c0 3.6 2.9 6.5 6.5 6.5s6.5-2.9 6.5-6.5v-1.6c4.2-.8 7.3-4.5 7.3-8.9v-3c0-4.4-3.1-8.1-7.3-8.9V12c0-3.6-2.9-6.5-6.5-6.5Z\" fill=\"url(#aiGradient)\" opacity=\".18\" stroke=\"url(#aiGradient)\" stroke-width=\"2.2\"/>\r\n<path d=\"M17 20.5h.01M31 20.5h.01M17 29h14M20 34c2.2 1.5 5.8 1.5 8 0\" stroke=\"url(#aiGradient)\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\r\n<path d=\"M24 2.5v4M24 41.5v4M6.5 24h4M37.5 24h4M11.6 11.6l2.8 2.8M33.6 33.6l2.8 2.8M36.4 11.6l-2.8 2.8M14.4 33.6l-2.8 2.8\" stroke=\"url(#aiGradient)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\r\n</svg>\r\n</div>\r\n<h3>{{t:index.services.t3}}</h3>\r\n<p>{{t:index.services.t4}}</p>\r\n</div>\r\n<div class=\"service-card\">\r\n<div class=\"icon-box n8n-icon-box\">\r\n<img class=\"n8n-logo\" src=\"{{a:index.services.a1}}\" alt=\"n8n logo\">\r\n</div>\r\n<h3>{{t:index.services.t5}}</h3>\r\n<p>{{t:index.services.t6}}</p>\r\n</div>\r\n<div class=\"service-card\">\r\n<div class=\"icon-box mentoring-icon\">\r\n<svg viewBox=\"0 0 48 48\" fill=\"none\" aria-hidden=\"true\">\r\n<defs>\r\n<linearGradient id=\"mentorGradient\" x1=\"5\" y1=\"6\" x2=\"43\" y2=\"43\" gradientUnits=\"userSpaceOnUse\">\r\n<stop stop-color=\"#06B6D4\"/>\r\n<stop offset=\"0.52\" stop-color=\"#3B82F6\"/>\r\n<stop offset=\"1\" stop-color=\"#8B5CF6\"/>\r\n</linearGradient>\r\n</defs>\r\n<path d=\"M7 15.5 24 7l17 8.5-17 8.5L7 15.5Z\" fill=\"url(#mentorGradient)\" opacity=\".2\" stroke=\"url(#mentorGradient)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\r\n<path d=\"M14 19v10.2c0 2.7 4.5 5.3 10 5.3s10-2.6 10-5.3V19\" stroke=\"url(#mentorGradient)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\r\n<circle cx=\"24\" cy=\"17\" r=\"3.3\" fill=\"url(#mentorGradient)\"/>\r\n<path d=\"M18.5 40.5c.8-3.8 2.7-5.7 5.5-5.7s4.7 1.9 5.5 5.7\" stroke=\"url(#mentorGradient)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\r\n<path d=\"M41 17v8\" stroke=\"url(#mentorGradient)\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\r\n<circle cx=\"41\" cy=\"28.5\" r=\"1.3\" fill=\"url(#mentorGradient)\"/>\r\n</svg>\r\n</div>\r\n<h3>{{t:index.services.t7}}</h3>\r\n<p>{{t:index.services.t8}}</p>\r\n</div>\r\n\r\n<!-- SERVICE MESSAGE CTA — same concept as the Projects message card -->\r\n<article class=\"featured-card cta-card service-message-card\">\r\n  <div class=\"cta-card-text\">\r\n    <div class=\"featured-tags cta-tags-row\"><span class=\"tag\">Custom</span><div class=\"cta-icon\"><span>✦</span></div></div>\r\n    <h3>{{t:index.services.t9}}</h3>\r\n    <p>{{t:index.services.t10}}</p>\r\n  </div>\r\n  <button type=\"button\" class=\"btn service-open-btn\" data-service=\"\">\r\n    {{t:index.services.t11}}\r\n  </button>\r\n</article>\r\n</div>\r\n</div>\r\n</section>\r\n\r\n<!-- SKILLS -->\r\n<section id=\"skill\">\r\n<div class=\"wrap\">\r\n<h2 class=\"sec-title\">\r\n{{t:index.skill.t1}}\r\n</h2>\r\n<p class=\"sec-sub\">\r\n{{t:index.skill.t2}}\r\n</p>\r\n\r\n<div class=\"skill-grid\">\r\n\r\n<!-- 01 — AUTOMATION & AI -->\r\n<div class=\"skill-card skill-card-automation\">\r\n  <div class=\"num\">01</div>\r\n  <h3>{{t:index.skill.t3}}</h3>\r\n  <p>\r\n    {{t:index.skill.t4}}\r\n  </p>\r\n\r\n  <!-- Featured row: n8n + Error Handling -->\r\n  <div class=\"skill-featured-logos\">\r\n    <span class=\"tag\">\r\n      <img src=\"{{a:index.skill.a1}}\" alt=\"n8n logo\" title=\"n8n\">\r\n      n8n\r\n    </span>\r\n    <span class=\"tag\">\r\n      <svg class=\"error-handling-logo\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"Error Handling\" title=\"Error Handling\">\r\n        <defs>\r\n          <linearGradient id=\"errorGradientNew\" x1=\"4\" y1=\"36\" x2=\"36\" y2=\"4\" gradientUnits=\"userSpaceOnUse\">\r\n            <stop offset=\"0\" stop-color=\"#FF4D6D\"/>\r\n            <stop offset=\"0.5\" stop-color=\"#FF9F1C\"/>\r\n            <stop offset=\"1\" stop-color=\"#FFD166\"/>\r\n          </linearGradient>\r\n        </defs>\r\n        <rect x=\"2\" y=\"2\" width=\"36\" height=\"36\" rx=\"10\" fill=\"url(#errorGradientNew)\"/>\r\n        <path d=\"M20 10.5v11.5\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\r\n        <circle cx=\"20\" cy=\"28.5\" r=\"2\" fill=\"#fff\"/>\r\n        <path d=\"M11 14.5a11 11 0 0 1 18 0M9 25.5a13 13 0 0 0 22 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".85\"/>\r\n      </svg>\r\n      Error Handling\r\n    </span>\r\n  </div>\r\n\r\n  <!-- Moving row: requested core automation skills -->\r\n  <div class=\"skill-marquee skill-marquee-core\" aria-label=\"Automation and AI skills\">\r\n    <div class=\"skill-marquee-track\">\r\n      <div class=\"skill-marquee-set\">\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a2}}\" alt=\"n8n logo\">n8n</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a3}}\" alt=\"REST API logo\" title=\"REST API\">REST API</span>\r\n        <span class=\"tag\"><svg class=\"webhook-original-logo\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"Webhook\" title=\"Webhook\"><line x1=\"20\" y1=\"12.5\" x2=\"14.3\" y2=\"24.5\" stroke=\"#2b2b2b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"14\" y1=\"27\" x2=\"26\" y2=\"27\" stroke=\"#2b2b2b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M20.5 11.5c4.2 1 6.3 5.2 5.2 9.6\" fill=\"none\" stroke=\"#EA4B71\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"10.5\" r=\"4\" fill=\"#fff\" stroke=\"#EA4B71\" stroke-width=\"2.6\"/><circle cx=\"13\" cy=\"27\" r=\"4\" fill=\"#fff\" stroke=\"#2b2b2b\" stroke-width=\"2.6\"/><circle cx=\"27\" cy=\"27\" r=\"4\" fill=\"#fff\" stroke=\"#2b2b2b\" stroke-width=\"2.6\"/></svg>Webhook</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a4}}\" alt=\"AI LLM logo\" title=\"AI/LLM\">AI/LLM</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a5}}\" alt=\"CRM logo\">CRM</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a6}}\" alt=\"Database logo\">SQL Database</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a7}}\" alt=\"Logging logo\">Logging</span>\r\n        <span class=\"tag skill-python-js\"><span class=\"skill-dual-logo\"><img src=\"{{a:index.skill.a8}}\" alt=\"Python logo\"><img src=\"{{a:index.skill.a9}}\" alt=\"JavaScript logo\"></span>Python/JavaScript</span>\r\n        <span class=\"tag\"><span class=\"skill-dual-logo\"><img src=\"{{a:index.skill.a10}}\" alt=\"Docker logo\"><img src=\"{{a:index.skill.a11}}\" alt=\"VPS logo\" title=\"VPS\"></span>Docker/VPS</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a12}}\" alt=\"Documentation logo\">Dokumentasi</span>\r\n      </div>\r\n      <div class=\"skill-marquee-set\" aria-hidden=\"true\">\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a13}}\" alt=\"n8n logo\">n8n</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a14}}\" alt=\"REST API logo\" title=\"REST API\">REST API</span>\r\n        <span class=\"tag\"><svg class=\"webhook-original-logo\" viewBox=\"0 0 40 40\" role=\"img\" aria-label=\"Webhook\" title=\"Webhook\"><line x1=\"20\" y1=\"12.5\" x2=\"14.3\" y2=\"24.5\" stroke=\"#2b2b2b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><line x1=\"14\" y1=\"27\" x2=\"26\" y2=\"27\" stroke=\"#2b2b2b\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M20.5 11.5c4.2 1 6.3 5.2 5.2 9.6\" fill=\"none\" stroke=\"#EA4B71\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"10.5\" r=\"4\" fill=\"#fff\" stroke=\"#EA4B71\" stroke-width=\"2.6\"/><circle cx=\"13\" cy=\"27\" r=\"4\" fill=\"#fff\" stroke=\"#2b2b2b\" stroke-width=\"2.6\"/><circle cx=\"27\" cy=\"27\" r=\"4\" fill=\"#fff\" stroke=\"#2b2b2b\" stroke-width=\"2.6\"/></svg>Webhook</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a15}}\" alt=\"AI LLM logo\" title=\"AI/LLM\">AI/LLM</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a16}}\" alt=\"CRM logo\">CRM</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a17}}\" alt=\"Database logo\">SQL Database</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a18}}\" alt=\"Logging logo\">Logging</span>\r\n        <span class=\"tag skill-python-js\"><span class=\"skill-dual-logo\"><img src=\"{{a:index.skill.a19}}\" alt=\"Python logo\"><img src=\"{{a:index.skill.a20}}\" alt=\"JavaScript logo\"></span>Python/JavaScript</span>\r\n        <span class=\"tag\"><span class=\"skill-dual-logo\"><img src=\"{{a:index.skill.a21}}\" alt=\"Docker logo\"><img src=\"{{a:index.skill.a22}}\" alt=\"VPS logo\" title=\"VPS\"></span>Docker/VPS</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a23}}\" alt=\"Documentation logo\">Dokumentasi</span>\r\n      </div>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n<!-- 02 — DESIGN & CONTENT -->\r\n<div class=\"skill-card skill-card-design\">\r\n  <div class=\"num\">02</div>\r\n  <h3>{{t:index.skill.t5}}</h3>\r\n  <p>\r\n    {{t:index.skill.t6}}\r\n  </p>\r\n  <div class=\"skill-design-marquee\" aria-label=\"Design and content skills\">\r\n    <div class=\"skill-design-track\">\r\n      <div class=\"skill-design-set\">\r\n        <span class=\"tag\">\r\n          <svg class=\"canva-original-logo\" viewBox=\"0 0 64 64\" role=\"img\" aria-label=\"Canva logo\" title=\"Canva\">\r\n            <defs>\r\n              <linearGradient id=\"canvaGradientNew\" x1=\"8\" y1=\"54\" x2=\"56\" y2=\"10\" gradientUnits=\"userSpaceOnUse\">\r\n                <stop offset=\"0\" stop-color=\"#00C4CC\"/><stop offset=\"0.5\" stop-color=\"#7B2CFF\"/><stop offset=\"1\" stop-color=\"#8B3DFF\"/>\r\n              </linearGradient>\r\n            </defs>\r\n            <circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"url(#canvaGradientNew)\"/>\r\n            <path d=\"M42.5 27.2c-2.1-3.5-5.8-5.5-10.2-5.5-7 0-12.6 4.6-12.6 10.7 0 6.2 5.5 10.7 12.6 10.7 4.4 0 8.1-2 10.2-5.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.2\" stroke-linecap=\"round\"/>\r\n          </svg>Canva\r\n        </span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a24}}\" alt=\"WordPress logo\">WordPress</span>\r\n        <span class=\"tag github-skill-tag\"><img src=\"{{a:index.skill.a25}}\" alt=\"GitHub logo\">GitHub</span>\r\n      </div>\r\n      <div class=\"skill-design-set\" aria-hidden=\"true\">\r\n        <span class=\"tag\">\r\n          <svg class=\"canva-original-logo\" viewBox=\"0 0 64 64\" aria-hidden=\"true\">\r\n            <defs>\r\n              <linearGradient id=\"canvaGradientClone\" x1=\"8\" y1=\"54\" x2=\"56\" y2=\"10\" gradientUnits=\"userSpaceOnUse\">\r\n                <stop offset=\"0\" stop-color=\"#00C4CC\"/><stop offset=\"0.5\" stop-color=\"#7B2CFF\"/><stop offset=\"1\" stop-color=\"#8B3DFF\"/>\r\n              </linearGradient>\r\n            </defs>\r\n            <circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"url(#canvaGradientClone)\"/>\r\n            <path d=\"M42.5 27.2c-2.1-3.5-5.8-5.5-10.2-5.5-7 0-12.6 4.6-12.6 10.7 0 6.2 5.5 10.7 12.6 10.7 4.4 0 8.1-2 10.2-5.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4.2\" stroke-linecap=\"round\"/>\r\n          </svg>Canva\r\n        </span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a26}}\" alt=\"WordPress logo\">WordPress</span>\r\n        <span class=\"tag github-skill-tag\"><img src=\"{{a:index.skill.a27}}\" alt=\"GitHub logo\">GitHub</span>\r\n      </div>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n<!-- 03 — TOOLS & INTEGRATIONS: moved out of the Automation marquee -->\r\n<div class=\"skill-card skill-card-integrations\">\r\n  <div class=\"num\">03</div>\r\n  <h3>\r\n    {{t:index.skill.t7}}\r\n  </h3>\r\n  <p>\r\n    {{t:index.skill.t8}}\r\n  </p>\r\n  <div class=\"integration-marquee\" aria-label=\"Tools and integrations\">\r\n    <div class=\"integration-track\">\r\n      <div class=\"integration-set\">\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a28}}\" alt=\"Docker logo\">Docker</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a29}}\" alt=\"WhatsApp logo\">WhatsApp</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a30}}\" alt=\"Fonnte logo\" title=\"Fonnte\">Fonnte</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a31}}\" alt=\"Telegram logo\">Telegram</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a32}}\" alt=\"Tailscale logo\">Tailscale</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a33}}\" alt=\"YouTube logo\">YouTube API</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a34}}\" alt=\"Google Sheets logo\">Google Sheets API</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a35}}\" alt=\"Google Drive logo\">Google Drive API</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a36}}\" alt=\"Gmail logo\">Gmail API</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a37}}\" alt=\"Google logo\">Google Workspace</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a38}}\" alt=\"Google Gemini logo\">Google Gemini AI</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a39}}\" alt=\"Claude AI logo\">Claude AI</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a40}}\" alt=\"ChatGPT logo\">ChatGPT</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a41}}\" alt=\"DeepSeek logo\">DeepSeek AI</span>\r\n      </div>\r\n      <div class=\"integration-set\" aria-hidden=\"true\">\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a42}}\" alt=\"Docker logo\">Docker</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a43}}\" alt=\"WhatsApp logo\">WhatsApp</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a44}}\" alt=\"Fonnte logo\" title=\"Fonnte\">Fonnte</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a45}}\" alt=\"Telegram logo\">Telegram</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a46}}\" alt=\"Tailscale logo\">Tailscale</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a47}}\" alt=\"YouTube logo\">YouTube API</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a48}}\" alt=\"Google Sheets logo\">Google Sheets API</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a49}}\" alt=\"Google Drive logo\">Google Drive API</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a50}}\" alt=\"Gmail logo\">Gmail API</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a51}}\" alt=\"Google logo\">Google Workspace</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a52}}\" alt=\"Google Gemini logo\">Google Gemini AI</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a53}}\" alt=\"Claude AI logo\">Claude AI</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a54}}\" alt=\"ChatGPT logo\">ChatGPT</span>\r\n        <span class=\"tag\"><img src=\"{{a:index.skill.a55}}\" alt=\"DeepSeek logo\">DeepSeek AI</span>\r\n      </div>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n</div>\r\n</div>\r\n</section>\r\n\r\n<!-- PROJECT -->\r\n<section id=\"project\">\r\n<div class=\"wrap\">\r\n<div class=\"featured-projects\">\r\n<h2 class=\"featured-projects-title\">{{t:index.project.t1}}</h2>\r\n<div class=\"featured-grid\">\r\n\r\n<article class=\"featured-card cv-card reveal-project\">\r\n  <div class=\"featured-visual cv\" aria-hidden=\"true\">\r\n    <svg viewBox=\"0 0 420 220\" role=\"presentation\">\r\n      <defs>\r\n        <linearGradient id=\"cvPanel\" x1=\"0\" x2=\"1\"><stop stop-color=\"#121B20\"/><stop offset=\"1\" stop-color=\"#0C1115\"/></linearGradient>\r\n        <linearGradient id=\"cvBar\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop stop-color=\"#2F7D70\"/><stop offset=\"1\" stop-color=\"#5EEAD4\"/></linearGradient>\r\n      </defs>\r\n      <path class=\"gridline\" d=\"M0 180H420M0 140H420M0 100H420M0 60H420M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220\"/>\r\n      <rect x=\"24\" y=\"26\" width=\"372\" height=\"166\" rx=\"10\" fill=\"url(#cvPanel)\" stroke=\"#2A333C\"/>\r\n      <rect x=\"24\" y=\"26\" width=\"372\" height=\"28\" rx=\"10\" fill=\"#151E24\"/>\r\n      <circle cx=\"42\" cy=\"40\" r=\"4\" fill=\"#5EEAD4\"/><circle cx=\"56\" cy=\"40\" r=\"4\" fill=\"#2F7D70\"/><circle cx=\"70\" cy=\"40\" r=\"4\" fill=\"#5B6169\"/>\r\n      <text x=\"88\" y=\"43\" class=\"tiny\" data-lang-en=\"AI RECRUITMENT DASHBOARD\" data-lang-id=\"DASBOR REKRUTMEN AI\">AI RECRUITMENT DASHBOARD</text>\r\n      <rect x=\"42\" y=\"70\" width=\"96\" height=\"104\" rx=\"7\" class=\"soft\"/>\r\n      <circle cx=\"90\" cy=\"96\" r=\"19\" fill=\"rgba(94,234,212,.12)\" stroke=\"#5EEAD4\"/>\r\n      <path d=\"M90 85v12l9 5\" stroke=\"#5EEAD4\" stroke-width=\"2\" fill=\"none\"/>\r\n      <text x=\"57\" y=\"132\" class=\"label\" data-lang-en=\"CVs PROCESSED\" data-lang-id=\"CV DIPROSES\">CVs PROCESSED</text><text x=\"57\" y=\"153\" class=\"title\">500+</text>\r\n      <text x=\"57\" y=\"168\" class=\"tiny\" data-lang-en=\"AUTO-SCORING ACTIVE\" data-lang-id=\"PENILAIAN OTOMATIS AKTIF\">AUTO-SCORING ACTIVE</text>\r\n      <rect x=\"156\" y=\"70\" width=\"220\" height=\"104\" rx=\"7\" fill=\"#10161B\" stroke=\"#2A333C\"/>\r\n      <text x=\"174\" y=\"90\" class=\"label\" data-lang-en=\"CANDIDATE SCORE\" data-lang-id=\"SKOR KANDIDAT\">CANDIDATE SCORE</text>\r\n      <path d=\"M174 152V111H190V152H204V94H220V152H234V121H250V152H264V82H280V152H294V104H310V152H324V74H340V152H354V116H370V152\" fill=\"none\" stroke=\"url(#cvBar)\" stroke-width=\"7\" stroke-linecap=\"round\" class=\"glow\"/>\r\n      <path d=\"M174 158H360\" class=\"mutedline\"/>\r\n      <circle cx=\"345\" cy=\"86\" r=\"17\" fill=\"#122522\" stroke=\"#5EEAD4\"/><path d=\"m337 86 6 6 11-13\" fill=\"none\" stroke=\"#5EEAD4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\r\n      <text x=\"311\" y=\"120\" class=\"tiny\" data-lang-en=\"92% MATCH\" data-lang-id=\"92% COCOK\">92% MATCH</text>\r\n    </svg>\r\n  </div>\r\n  <div class=\"featured-tags\"><span class=\"tag\">n8n</span><span class=\"tag\">AI</span><span class=\"tag\">Google Sheets</span></div>\r\n  <h3>{{t:index.project.t2}}</h3>\r\n  <p>{{t:index.project.t3}}</p>\r\n  <button class=\"project-open\" type=\"button\"><span>{{t:index.project.t4}}</span><span class=\"arrow\">→</span></button>\r\n<button class=\"video-watch-btn\" type=\"button\" data-video-target=\"cv\"><svg class=\"youtube-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\r\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"></rect>\r\n  <path d=\"M10 9 L16 12 L10 15 Z\"></path>\r\n</svg>{{t:index.project.t5}}</button>\r\n<button class=\"project-workflow-btn\" type=\"button\" data-workflow-target=\"cv\">\r\n  <img class=\"project-workflow-icon n8n-logo\" src=\"{{a:index.project.a1}}\" alt=\"n8n logo\">\r\n  {{t:index.project.t6}}\r\n</button>\r\n\r\n</article>\r\n\r\n<article class=\"featured-card docs-card reveal-project\">\r\n  <div class=\"featured-visual docs\" aria-hidden=\"true\">\r\n    <svg viewBox=\"0 0 420 220\" role=\"presentation\">\r\n      <path class=\"gridline\" d=\"M0 170H420M0 130H420M0 90H420M0 50H420M70 0V220M140 0V220M210 0V220M280 0V220M350 0V220\"/>\r\n      <path d=\"M86 82 210 38l124 44-124 44z\" fill=\"rgba(94,234,212,.05)\" stroke=\"rgba(94,234,212,.28)\"/>\r\n      <path d=\"M86 82v44l124 44v-44zm248 0v44l-124 44v-44z\" fill=\"rgba(94,234,212,.035)\" stroke=\"rgba(94,234,212,.22)\"/>\r\n      <g class=\"glow\">\r\n        <rect x=\"166\" y=\"62\" width=\"88\" height=\"112\" rx=\"7\" fill=\"#121A1E\" stroke=\"#5EEAD4\"/>\r\n        <path d=\"M184 86h52M184 102h52M184 118h38M184 142h52M184 158h30\" stroke=\"rgba(94,234,212,.58)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\r\n        <circle cx=\"274\" cy=\"90\" r=\"12\" fill=\"#122522\" stroke=\"#5EEAD4\"/><path d=\"m268 90 4 4 7-8\" fill=\"none\" stroke=\"#5EEAD4\" stroke-width=\"2.4\"/>\r\n        <circle cx=\"146\" cy=\"126\" r=\"12\" fill=\"#122522\" stroke=\"#5EEAD4\"/><path d=\"m140 126 4 4 7-8\" fill=\"none\" stroke=\"#5EEAD4\" stroke-width=\"2.4\"/>\r\n      </g>\r\n      <path d=\"M118 126h18M254 90h8\" stroke=\"#5EEAD4\" stroke-dasharray=\"4 5\"/>\r\n      <rect x=\"48\" y=\"34\" width=\"104\" height=\"34\" rx=\"17\" fill=\"rgba(94,234,212,.08)\" stroke=\"rgba(94,234,212,.25)\"/>\r\n      <text x=\"69\" y=\"55\" class=\"label\" data-lang-en=\"SORT\" data-lang-id=\"URUTKAN\">SORT</text><text x=\"99\" y=\"55\" class=\"tiny\">→ AI</text>\r\n      <rect x=\"268\" y=\"150\" width=\"104\" height=\"34\" rx=\"17\" fill=\"rgba(94,234,212,.08)\" stroke=\"rgba(94,234,212,.25)\"/>\r\n      <text x=\"286\" y=\"171\" class=\"label\" data-lang-en=\"SUMMARY\" data-lang-id=\"RINGKASAN\">SUMMARY</text>\r\n      <text x=\"144\" y=\"199\" class=\"tiny\" data-lang-en=\"CLASSIFY • EXTRACT • SUMMARIZE\" data-lang-id=\"KLASIFIKASI • EKSTRAK • RINGKAS\">CLASSIFY • EXTRACT • SUMMARIZE</text>\r\n    </svg>\r\n  </div>\r\n  <div class=\"featured-tags\"><span class=\"tag\">n8n</span><span class=\"tag\">AI</span><span class=\"tag\">Google Drive</span></div>\r\n  <h3>{{t:index.project.t7}}</h3>\r\n  <p>{{t:index.project.t8}}</p>\r\n  <button class=\"project-open\" type=\"button\"><span>{{t:index.project.t9}}</span><span class=\"arrow\">→</span></button>\r\n<button class=\"video-watch-btn\" type=\"button\" data-video-target=\"document\"><svg class=\"youtube-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\r\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"></rect>\r\n  <path d=\"M10 9 L16 12 L10 15 Z\"></path>\r\n</svg>{{t:index.project.t10}}</button>\r\n<button class=\"project-workflow-btn\" type=\"button\" data-workflow-target=\"document\">\r\n  <img class=\"project-workflow-icon n8n-logo\" src=\"{{a:index.project.a2}}\" alt=\"n8n logo\">\r\n  {{t:index.project.t11}}\r\n</button>\r\n\r\n</article>\r\n\r\n<article class=\"featured-card chat-card reveal-project\">\r\n  <div class=\"featured-visual chat\" aria-hidden=\"true\">\r\n    <svg viewBox=\"0 0 420 220\" role=\"presentation\">\r\n      <path class=\"gridline\" d=\"M0 180H420M0 140H420M0 100H420M0 60H420M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220\"/>\r\n      <g transform=\"rotate(10 210 110)\">\r\n        <rect x=\"128\" y=\"22\" width=\"164\" height=\"184\" rx=\"20\" fill=\"#0A0F13\" stroke=\"#3A4850\" stroke-width=\"2\"/>\r\n        <rect x=\"141\" y=\"43\" width=\"138\" height=\"145\" rx=\"12\" fill=\"#11191E\"/>\r\n        <rect x=\"188\" y=\"30\" width=\"44\" height=\"5\" rx=\"2.5\" fill=\"#303A42\"/>\r\n        <circle cx=\"210\" cy=\"196\" r=\"4\" fill=\"#303A42\"/>\r\n        <rect x=\"154\" y=\"62\" width=\"72\" height=\"22\" rx=\"10\" fill=\"rgba(94,234,212,.12)\" stroke=\"rgba(94,234,212,.26)\"/>\r\n        <rect x=\"177\" y=\"92\" width=\"84\" height=\"24\" rx=\"10\" fill=\"rgba(94,234,212,.18)\" stroke=\"rgba(94,234,212,.38)\"/>\r\n        <rect x=\"153\" y=\"124\" width=\"98\" height=\"24\" rx=\"10\" fill=\"rgba(94,234,212,.09)\" stroke=\"rgba(94,234,212,.24)\"/>\r\n        <text x=\"163\" y=\"77\" class=\"tiny\" data-lang-en=\"Hello, how can I help?\" data-lang-id=\"Halo, ada yang bisa saya bantu?\">Hello, how can I help?</text>\r\n        <text x=\"188\" y=\"108\" class=\"tiny\" data-lang-en=\"AI response\" data-lang-id=\"Balasan AI\">AI response</text>\r\n        <text x=\"163\" y=\"140\" class=\"tiny\" data-lang-en=\"Smart &amp; contextual\" data-lang-id=\"Pintar &amp; kontekstual\">Smart &amp; contextual</text>\r\n      </g>\r\n      <g class=\"glow\">\r\n        <circle cx=\"85\" cy=\"74\" r=\"23\" fill=\"#122522\" stroke=\"#5EEAD4\"/>\r\n        <path d=\"M76 74h18M85 65v18\" stroke=\"#5EEAD4\" stroke-width=\"3\" stroke-linecap=\"round\"/>\r\n        <path d=\"M109 82c18 9 27 18 37 32\" fill=\"none\" stroke=\"#5EEAD4\" stroke-width=\"1.5\" stroke-dasharray=\"4 5\"/>\r\n        <circle cx=\"336\" cy=\"154\" r=\"23\" fill=\"#122522\" stroke=\"#5EEAD4\"/>\r\n        <path d=\"M326 154h20M336 144v20\" stroke=\"#5EEAD4\" stroke-width=\"3\" stroke-linecap=\"round\"/>\r\n      </g>\r\n      <text x=\"43\" y=\"121\" class=\"label\" data-lang-en=\"MESSAGE\" data-lang-id=\"PESAN\">MESSAGE</text>\r\n      <text x=\"305\" y=\"194\" class=\"label\" data-lang-en=\"AI AGENT\" data-lang-id=\"AGEN AI\">AI AGENT</text>\r\n    </svg>\r\n  </div>\r\n  <div class=\"featured-tags\"><span class=\"tag\">n8n</span><span class=\"tag\">AI</span><span class=\"tag\">Fonnte</span></div>\r\n  <h3>{{t:index.project.t12}}</h3>\r\n  <p>{{t:index.project.t13}}</p>\r\n  <button class=\"project-open\" type=\"button\"><span>{{t:index.project.t14}}</span><span class=\"arrow\">→</span></button>\r\n<button class=\"video-watch-btn\" type=\"button\" data-video-target=\"whatsapp\"><svg class=\"youtube-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\r\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"></rect>\r\n  <path d=\"M10 9 L16 12 L10 15 Z\"></path>\r\n</svg>{{t:index.project.t15}}</button>\r\n<button class=\"project-workflow-btn\" type=\"button\" data-workflow-target=\"whatsapp\">\r\n  <img class=\"project-workflow-icon n8n-logo\" src=\"{{a:index.project.a3}}\" alt=\"n8n logo\">\r\n  {{t:index.project.t16}}\r\n</button>\r\n\r\n</article>\r\n\r\n<article class=\"featured-card reveal-project\">\r\n  <div class=\"featured-visual\" aria-hidden=\"true\">\r\n    <svg viewBox=\"0 0 420 220\" role=\"presentation\">\r\n      <defs>\r\n        <linearGradient id=\"msPanel\" x1=\"0\" x2=\"1\"><stop stop-color=\"#121B20\"/><stop offset=\"1\" stop-color=\"#0C1115\"/></linearGradient>\r\n      </defs>\r\n      <path class=\"gridline\" d=\"M0 180H420M0 140H420M0 100H420M0 60H420M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220\"/>\r\n      <rect x=\"24\" y=\"26\" width=\"372\" height=\"166\" rx=\"10\" fill=\"url(#msPanel)\" stroke=\"#2A333C\"/>\r\n      <rect x=\"24\" y=\"26\" width=\"372\" height=\"28\" rx=\"10\" fill=\"#151E24\"/>\r\n      <circle cx=\"42\" cy=\"40\" r=\"4\" fill=\"#5EEAD4\"/><circle cx=\"56\" cy=\"40\" r=\"4\" fill=\"#2F7D70\"/><circle cx=\"70\" cy=\"40\" r=\"4\" fill=\"#5B6169\"/>\r\n      <text x=\"88\" y=\"43\" class=\"tiny\">memorisejarah.eu.org</text>\r\n      <rect x=\"42\" y=\"64\" width=\"336\" height=\"48\" rx=\"7\" fill=\"rgba(94,234,212,.06)\" stroke=\"#2A333C\"/>\r\n      <text x=\"56\" y=\"82\" class=\"label\" data-lang-en=\"FEATURED ARTICLE\" data-lang-id=\"ARTIKEL PILIHAN\">FEATURED ARTICLE</text>\r\n      <path d=\"M56 96h170\" stroke=\"rgba(94,234,212,.58)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\r\n      <rect x=\"300\" y=\"78\" width=\"62\" height=\"20\" rx=\"10\" fill=\"rgba(94,234,212,.08)\" stroke=\"#5EEAD4\"/>\r\n      <text x=\"314\" y=\"92\" class=\"tiny\" data-lang-en=\"READ\" data-lang-id=\"BACA\">READ</text>\r\n      <rect x=\"42\" y=\"122\" width=\"104\" height=\"56\" rx=\"7\" class=\"soft\"/>\r\n      <rect x=\"158\" y=\"122\" width=\"104\" height=\"56\" rx=\"7\" class=\"soft\"/>\r\n      <rect x=\"274\" y=\"122\" width=\"104\" height=\"56\" rx=\"7\" class=\"soft\"/>\r\n      <path d=\"M54 138h60M54 150h80M54 162h46M170 138h60M170 150h80M170 162h46M286 138h60M286 150h80M286 162h46\" stroke=\"rgba(94,234,212,.4)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\r\n      <text x=\"96\" y=\"206\" class=\"tiny\">NEXT.JS • POSTGRES • CLOUDFLARE</text>\r\n    </svg>\r\n  </div>\r\n  <div class=\"featured-tags\"><span class=\"tag\">Next.js</span><span class=\"tag\">Postgres</span><span class=\"tag\">Cloudflare</span></div>\r\n  <h3>{{t:index.project.t17}}</h3>\r\n  <p>{{t:index.project.t18}}</p>\r\n  <div class=\"ms-actions\">\r\n    <a class=\"primary\" href=\"{{a:index.project.a4}}\" target=\"_blank\" rel=\"noopener noreferrer\">{{t:index.project.t19}} →</a>\r\n    <a href=\"{{a:index.project.a5}}\" target=\"_blank\" rel=\"noopener noreferrer\">{{t:index.project.t20}} →</a>\r\n  </div>\r\n  </article>\r\n\r\n<article class=\"featured-card cta-card reveal-project project-message-card\">\r\n  <div class=\"cta-card-text\">\r\n    <div class=\"featured-tags cta-tags-row\"><span class=\"tag\">Custom</span><div class=\"cta-icon\"><span>✦</span></div></div>\r\n    <h3>{{t:index.project.t21}}</h3>\r\n    <p>{{t:index.project.t22}}</p>\r\n  </div>\r\n  <button type=\"button\" class=\"btn service-open-btn\" data-service=\"\">{{t:index.project.t23}}</button>\r\n</article>\r\n\r\n</div>\r\n</div>\r\n<div class=\"project-live-bar reveal-project\" id=\"project-live-bar\" style=\"--live-color:#39e58c\">\r\n  <div class=\"project-live-info\"><span class=\"project-live-dot\"></span><div><strong id=\"project-live-title\">AI CV Screening System</strong><span id=\"project-live-text\">Automation flow ready • 500+ CV capacity</span></div></div>\r\n  <div class=\"project-progress\" aria-hidden=\"true\"><i id=\"project-live-progress\"></i></div>\r\n</div>\r\n</div>\r\n</section>\r\n\r\n<!-- CONTACT -->\r\n{{apps}}\n<section id=\"contact\">\r\n<div class=\"wrap\">\r\n<div class=\"contact-layout\">\r\n<div class=\"contact-left\">\r\n<h2 class=\"sec-title\">\r\n{{t:index.contact.t1}}\r\n</h2>\r\n<p class=\"sec-sub\">\r\n{{t:index.contact.t2}}\r\n</p>\r\n<div class=\"contact-info\">\r\n<a href=\"{{a:index.contact.a1}}\" class=\"email\">\r\n<svg class=\"email-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5zm2 .2V6l7 5.2L19 6v-.3a.5.5 0 0 0-.5-.5h-13a.5.5 0 0 0-.5.5M19 8.5l-6.4 4.8a1 1 0 0 1-1.2 0L5 8.5v10a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5z\"/></svg>\r\n<span>job.muhammadaslambik@gmail.com</span>\r\n</a>\r\n<div class=\"social-list\">\r\n<a href=\"{{a:index.contact.a2}}\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"GitHub\" title=\"GitHub\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.74.08-.74 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.92 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.53.12-3.19 0 0 1-.32 3.3 1.23A11.4 11.4 0 0 1 12 6.8c1.02 0 2.05.14 3.01.4 2.29-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.89.12 3.19.77.84 1.23 1.91 1.23 3.22 0 4.6-2.8 5.61-5.47 5.91.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5\"/></svg></a>\r\n<a href=\"{{a:index.contact.a3}}\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"LinkedIn\" title=\"LinkedIn\"><svg class=\"linkedin-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"8\" y1=\"10\" x2=\"8\" y2=\"17\"/><circle cx=\"8\" cy=\"7\" r=\"1\"/><path d=\"M12 17v-4a3 3 0 0 1 6 0v4\"/><line x1=\"12\" y1=\"13\" x2=\"12\" y2=\"10\"/></svg></a>\r\n<a href=\"{{a:index.contact.a4}}\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Instagram\" title=\"Instagram\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2m0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6\"/></svg></a>\r\n</div>\r\n</div>\r\n</div>\r\n<div class=\"contact-form-card\">\r\n<form id=\"contact-form\" action=\"https://api.staticforms.dev/submit\" method=\"POST\">\r\n<input type=\"hidden\" name=\"apiKey\" value=\"sf_6b4ccbd6e3f0d3b43ee471de\">\r\n<input type=\"text\" name=\"honeypot\" tabindex=\"-1\" autocomplete=\"off\" style=\"display:none\">\r\n<input type=\"hidden\" name=\"subject\" value=\"New message from muhammadaslambik.github.io\">\r\n<input type=\"hidden\" name=\"from_name\" value=\"Muhammad Aslambik Portfolio\">\r\n<input type=\"checkbox\" name=\"botcheck\" style=\"display:none\">\r\n<div class=\"field\">\r\n<label for=\"contact-service\">\r\n{{t:index.contact.t3}}\r\n</label>\r\n<select id=\"contact-service\" name=\"service\" class=\"service-select\" required>\r\n<option value=\"\" selected disabled data-en=\"Select Your Service Need\" data-id=\"Pilih Layanan Kebutuhan Anda\">Select Your Service Need</option>\r\n<option class=\"contact-service-option\" value=\"ai-automation-project\" data-en=\"AI Automation Project\" data-id=\"Proyek Membangun Otomatisasi AI\">AI Automation Project</option>\r\n<option class=\"contact-service-option\" value=\"website-project\" data-en=\"Simple Website Development Project\" data-id=\"Proyek Membangun Situs Website Sederhana\">Simple Website Development Project</option>\r\n<option class=\"contact-service-option\" value=\"n8n-template\" data-en=\"n8n Workflow Template Purchase\" data-id=\"Pembelian Template Workflow n8n\">n8n Workflow Template Purchase</option>\r\n<option class=\"contact-service-option\" value=\"error-handling\" data-en=\"Error Handling Service\" data-id=\"Jasa Penanganan Kesalahan\">Error Handling Service</option>\r\n<option class=\"contact-service-option\" value=\"maintenance\" data-en=\"System Maintenance Service\" data-id=\"Jasa Pemeliharaan Sistem\">System Maintenance Service</option>\r\n<option class=\"contact-service-option\" value=\"other\" data-en=\"Other\" data-id=\"Lainnya\">Other</option>\r\n</select>\r\n</div>\r\n<div class=\"field\">\r\n<label for=\"contact-name\">{{t:index.contact.t4}}</label>\r\n<input id=\"contact-name\" name=\"name\" type=\"text\" autocomplete=\"name\" placeholder=\"Your Name\" data-placeholder-en=\"Your Name\" data-placeholder-id=\"Nama Anda\" required>\r\n</div>\r\n<div class=\"field\">\r\n<label for=\"contact-phone\">\r\n{{t:index.contact.t5}}\r\n</label>\r\n<input id=\"contact-phone\" name=\"phone\" type=\"tel\" autocomplete=\"tel\"\r\nplaceholder=\"Your Phone Number\" data-placeholder-en=\"Your Phone Number\" data-placeholder-id=\"Nomor Telepon Anda\" required>\r\n</div>\r\n<div class=\"field\">\r\n<label for=\"contact-email\">Email</label>\r\n<input id=\"contact-email\" name=\"email\" type=\"email\" autocomplete=\"email\" placeholder=\"your@email.com\" data-placeholder-en=\"your@email.com\" data-placeholder-id=\"anda@email.com\" required>\r\n</div>\r\n<div class=\"field\">\r\n<label for=\"contact-message\">{{t:index.contact.t6}}</label>\r\n<textarea id=\"contact-message\" name=\"message\" placeholder=\"How can I help you?\" data-placeholder-en=\"How can I help you?\" data-placeholder-id=\"Bagaimana saya bisa membantu Anda?\" required></textarea>\r\n</div>\r\n<button type=\"submit\" class=\"btn\" id=\"contact-submit\">\r\n{{t:index.contact.t7}}\r\n</button>\r\n<p id=\"contact-status\" role=\"status\" aria-live=\"polite\" style=\"font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px;\"></p>\r\n</form>\r\n</div>\r\n</div>\r\n</div>\r\n</section>\r\n\r\n<!-- CV SCREENING CASE STUDY MODAL -->\r\n<div class=\"cv-case-modal\" id=\"cv-case-modal\" aria-hidden=\"true\">\r\n  <div class=\"cv-case-card\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"cv-case-title\">\r\n    <div class=\"cv-case-ambient\" aria-hidden=\"true\">\r\n      <span class=\"cv-case-orb one\"></span><span class=\"cv-case-orb two\"></span><span class=\"cv-case-orb three\"></span>\r\n    </div>\r\n    <button type=\"button\" class=\"cv-case-close\" id=\"cv-case-close\" aria-label=\"Close project details\">×</button>\r\n\r\n    <div class=\"cv-case-header\">\r\n      <span class=\"cv-case-kicker\"><i></i>{{t:index.contact.t8}}</span>\r\n      <h2 id=\"cv-case-title\">{{t:index.contact.t9}}</h2>\r\n      <p>{{t:index.contact.t10}}</p>\r\n    </div>\r\n\r\n    <div class=\"cv-case-flow cv-workflow-marquee\" aria-label=\"Automation flow\">\r\n  <div class=\"cv-workflow-track\">\r\n    <div class=\"cv-workflow-set\">\r\n      <span class=\"cv-flow-node\"><b>01</b>{{t:index.contact.t11}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>02</b>{{t:index.contact.t12}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>03</b>{{t:index.contact.t13}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>04</b>{{t:index.contact.t14}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>05</b>{{t:index.contact.t15}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>06</b>{{t:index.contact.t16}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>07</b>{{t:index.contact.t17}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>08</b>{{t:index.contact.t18}}</span>\r\n    </div>\r\n    <div class=\"cv-workflow-set\" aria-hidden=\"true\">\r\n      <span class=\"cv-flow-node\"><b>01</b>{{t:index.contact.t19}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>02</b>{{t:index.contact.t20}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>03</b>{{t:index.contact.t21}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>04</b>{{t:index.contact.t22}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>05</b>{{t:index.contact.t23}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>06</b>{{t:index.contact.t24}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>07</b>{{t:index.contact.t25}}</span><span class=\"cv-flow-arrow\">→</span>\r\n      <span class=\"cv-flow-node\"><b>08</b>{{t:index.contact.t26}}</span>\r\n    </div>\r\n  </div>\r\n</div>\r\n\r\n    <div class=\"cv-case-sections\">\r\n      <article class=\"cv-case-section problem\">\r\n        <div class=\"cv-case-section-heading\">\r\n        <div class=\"cv-case-icon\">⌛</div>\r\n        <h3>{{t:index.contact.t27}}</h3>\r\n        </div>\r\n        <ul class=\"cv-case-list\">\r\n          <li>{{t:index.contact.t28}}</li>\r\n          <li>{{t:index.contact.t29}}</li>\r\n          <li>{{t:index.contact.t30}}</li>\r\n          <li>{{t:index.contact.t31}}</li>\r\n        </ul>\r\n      </article>\r\n\r\n      <article class=\"cv-case-section solution\">\r\n        <div class=\"cv-case-section-heading\">\r\n        <div class=\"cv-case-icon\">💡</div>\r\n        <h3>{{t:index.contact.t32}}</h3>\r\n        </div>\r\n        <ul class=\"cv-case-list\">\r\n          <li>{{t:index.contact.t33}}</li>\r\n          <li>{{t:index.contact.t34}}</li>\r\n          <li>{{t:index.contact.t35}}</li>\r\n          <li>{{t:index.contact.t36}}</li>\r\n          <li>{{t:index.contact.t37}}</li>\r\n        </ul>\r\n      </article>\r\n\r\n      <article class=\"cv-case-section result\">\r\n        <div class=\"cv-case-section-heading\">\r\n        <div class=\"cv-case-icon\">🚀</div>\r\n        <h3>{{t:index.contact.t38}}</h3>\r\n        </div>\r\n        <ul class=\"cv-case-list\">\r\n          <li>{{t:index.contact.t39}}</li>\r\n          <li>{{t:index.contact.t40}}</li>\r\n          <li>{{t:index.contact.t41}}</li>\r\n          <li>{{t:index.contact.t42}}</li>\r\n          <li>{{t:index.contact.t43}}</li>\r\n        </ul>\r\n        <div class=\"cv-case-result-note\"><strong>{{t:index.contact.t44}}</strong> {{t:index.contact.t45}}</div>\r\n      </article>\r\n    </div>\r\n\r\n    <div class=\"cv-case-actions\" aria-label=\"Case study actions\">\r\n      <button type=\"button\" class=\"cv-case-action video\" data-video-target=\"cv\">\r\n        <svg class=\"cv-action-icon youtube\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\r\n          <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"></rect>\r\n          <path d=\"M10 9 L16 12 L10 15 Z\"></path>\r\n        </svg>\r\n        {{t:index.contact.t46}}\r\n      </button>\r\n\r\n      <button type=\"button\" class=\"cv-case-action workflow\" id=\"cv-example-workflow\">\r\n        <img class=\"cv-action-icon n8n-bright-logo\" src=\"{{a:index.contact.a5}}\" alt=\"n8n logo\">\r\n        {{t:index.contact.t47}}\r\n      </button>\r\n    </div>\r\n\r\n    <div class=\"cv-case-footer\">\r\n      <div class=\"cv-case-stack\"><span>n8n</span><span>Google Gemini</span><span>Google Drive</span><span>Google Sheets</span><span>Gmail</span></div>\r\n      <div class=\"cv-case-footer-note\">{{t:index.contact.t48}}</div>\r\n    </div>\r\n\r\n    \r\n  </div>\r\n</div>\r\n\r\n<!-- SERVICE MESSAGE MODAL -->\r\n<div class=\"service-modal\" id=\"service-message-modal\" aria-hidden=\"true\">\r\n  <div class=\"service-modal-card\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"service-modal-title\">\r\n    <div class=\"service-modal-head\">\r\n      <h2 class=\"service-modal-title\" id=\"service-modal-title\">\r\n        {{t:index.contact.t49}}\r\n      </h2>\r\n      <button type=\"button\" class=\"service-modal-close\" id=\"service-modal-close\" aria-label=\"Close\">×</button>\r\n    </div>\r\n\r\n    <form id=\"service-contact-form\" action=\"https://api.staticforms.dev/submit\" method=\"POST\">\r\n      <input type=\"hidden\" name=\"apiKey\" value=\"sf_6b4ccbd6e3f0d3b43ee471de\">\r\n      <input type=\"text\" name=\"honeypot\" tabindex=\"-1\" autocomplete=\"off\" style=\"display:none\">\r\n      <input type=\"hidden\" name=\"subject\" id=\"service-form-subject\" value=\"New service inquiry from muhammadaslambik.github.io\">\r\n      <input type=\"hidden\" name=\"from_name\" value=\"Muhammad Aslambik Portfolio\">\r\n      <input type=\"checkbox\" name=\"botcheck\" style=\"display:none\">\r\n\r\n      <div class=\"field\">\r\n        <label for=\"service-choice\">\r\n          {{t:index.contact.t50}}\r\n        </label>\r\n        <select id=\"service-choice\" name=\"service\" class=\"service-select\" required>\r\n          <option value=\"\" selected disabled data-en=\"Select Your Service Need\" data-id=\"Pilih Layanan Kebutuhan Anda\">Select Your Service Need</option>\r\n          <option class=\"service-option\" value=\"ai-automation-project\" data-en=\"AI Automation Project\" data-id=\"Proyek Membangun Otomatisasi AI\">AI Automation Project</option>\r\n          <option class=\"service-option\" value=\"website-project\" data-en=\"Simple Website Development Project\" data-id=\"Proyek Membangun Situs Website Sederhana\">Simple Website Development Project</option>\r\n          <option class=\"service-option\" value=\"n8n-template\" data-en=\"n8n Workflow Template Purchase\" data-id=\"Pembelian Template Workflow n8n\">n8n Workflow Template Purchase</option>\r\n          <option class=\"service-option\" value=\"error-handling\" data-en=\"Error Handling Service\" data-id=\"Jasa Penanganan Kesalahan\">Error Handling Service</option>\r\n          <option class=\"service-option\" value=\"maintenance\" data-en=\"System Maintenance Service\" data-id=\"Jasa Pemeliharaan Sistem\">System Maintenance Service</option>\r\n          <option class=\"service-option\" value=\"other\" data-en=\"Other\" data-id=\"Lainnya\">Other</option>\r\n        </select>\r\n      </div>\r\n\r\n      <div class=\"field\">\r\n        <label for=\"service-name\">\r\n          {{t:index.contact.t51}}\r\n        </label>\r\n        <input id=\"service-name\" name=\"name\" type=\"text\" autocomplete=\"name\"\r\n          placeholder=\"Your Name\" data-placeholder-en=\"Your Name\" data-placeholder-id=\"Nama Anda\" required>\r\n      </div>\r\n\r\n      <div class=\"field\">\r\n        <label for=\"service-phone\">\r\n          {{t:index.contact.t52}}\r\n        </label>\r\n        <input id=\"service-phone\" name=\"phone\" type=\"tel\" autocomplete=\"tel\"\r\n          placeholder=\"Your Phone Number\" data-placeholder-en=\"Your Phone Number\" data-placeholder-id=\"Nomor Telepon Anda\" required>\r\n      </div>\r\n\r\n      <div class=\"field\">\r\n        <label for=\"service-email\">Email</label>\r\n        <input id=\"service-email\" name=\"email\" type=\"email\" autocomplete=\"email\"\r\n          placeholder=\"your@email.com\" data-placeholder-en=\"your@email.com\" data-placeholder-id=\"anda@email.com\" required>\r\n      </div>\r\n\r\n      <div class=\"field\">\r\n        <label for=\"service-message\">\r\n          {{t:index.contact.t53}}\r\n        </label>\r\n        <textarea id=\"service-message\" name=\"message\"\r\n          placeholder=\"How can I help you?\" data-placeholder-en=\"How can I help you?\"\r\n          data-placeholder-id=\"Bagaimana saya bisa membantu Anda?\" required></textarea>\r\n      </div>\r\n\r\n      <button type=\"submit\" class=\"btn\" id=\"service-contact-submit\">\r\n        {{t:index.contact.t54}}\r\n      </button>\r\n      <p id=\"service-contact-status\" role=\"status\" aria-live=\"polite\"\r\n        style=\"font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px;\"></p>\r\n    </form>\r\n  </div>\r\n</div>\r\n\r\n</main>\r\n\r\n<footer>\r\n<div class=\"wrap\">\r\n<p>muhammadaslambik.github.io</p>\r\n<p>{{t:index.footer.t1}}</p>\r\n</div>\r\n</footer>\r\n\r\n<script src=\"js/script-1.js\"></script>\r\n<script src=\"js/script-2.js\"></script>\r\n<script src=\"js/script-3.js\"></script>\r\n<script src=\"js/script-4.js\"></script>\r\n",
+  "head": "\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"css/site.css\">\n{{seo}}\n",
+  "body": "\n<header>\n<div class=\"container bar\">\n<a href=\"{{a:index.header.a1}}\" class=\"brand\"><span class=\"logo\">MA</span><span class=\"brand-text\"><span class=\"brand-name\">Muhammad Aslambik</span><span class=\"brand-role\">{{t:index.header.t1}}</span></span></a>\n<div class=\"navlinks\">{{menu:header}}</div>\n<div class=\"bar-right\">\n<div class=\"lang-toggle\" role=\"group\" aria-label=\"Language\"><button type=\"button\" data-setlang=\"en\">EN</button><button type=\"button\" data-setlang=\"id\">ID</button></div>\n<a href=\"{{a:index.header.a2}}\" class=\"btn btn-cta\">{{t:index.header.t2}}</a>\n<button class=\"navmenu-toggle\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" aria-controls=\"mobile-menu\"><span></span><span></span><span></span></button>\n</div>\n</div>\n<div class=\"mobile-menu\" id=\"mobile-menu\">\n<div class=\"container\">\n<div class=\"navlinks-mobile\">\n<a href=\"{{a:index.header.a3}}\" data-navlink>{{t:index.header.t3}}</a>\n<a href=\"{{a:index.header.a4}}\" data-navlink>{{t:index.header.t4}}</a>\n<a href=\"{{a:index.header.a5}}\" data-navlink>{{t:index.header.t5}}</a>\n<a href=\"{{a:index.header.a6}}\" data-navlink>{{t:index.header.t6}}</a>\n<a href=\"{{a:index.header.a7}}\" data-navlink>{{t:index.header.t7}}</a>\n<a href=\"{{a:index.header.a8}}\" data-navlink>{{t:index.header.t8}}</a>\n</div>\n<a href=\"{{a:index.header.a9}}\" class=\"btn btn-cta btn-block\">{{t:index.header.t9}}</a>\n</div>\n</div>\n</header>\n<main>\n<section id=\"home\" class=\"hero\">\n<div class=\"hero-grid\"></div><div class=\"glow glow-a\"></div><div class=\"glow glow-b\"></div>\n<div class=\"container hero-inner\">\n<div class=\"hero-copy\">\n<div class=\"badge\"><span class=\"dot\"></span>{{t:index.home.t1}}</div>\n<h1 class=\"headline\">Muhammad<br><span class=\"text-gradient\">Aslambik</span></h1>\n<p class=\"role\">{{t:index.home.t2}}</p>\n<p class=\"lede\">{{t:index.home.t3}}</p>\n<div class=\"hero-cta\">\n<a href=\"{{a:index.home.a1}}\" class=\"btn btn-primary\">{{t:index.home.t4}}<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>\n<a href=\"{{a:index.home.a2}}\" class=\"btn btn-ghost\">{{t:index.home.t5}}</a>\n</div>\n<div class=\"chips\"><span class=\"chip\">{{t:index.home.t6}}</span><span class=\"chip\">{{t:index.home.t7}}</span><span class=\"chip\">{{t:index.home.t8}}</span><span class=\"chip\">{{t:index.home.t9}}</span><span class=\"chip\">{{t:index.home.t10}}</span></div>\n<div class=\"stats\"><div class=\"stat\"><p class=\"stat-n\">{{t:index.home.t11}}</p><p class=\"stat-l\">{{t:index.home.t12}}</p></div><div class=\"stat\"><p class=\"stat-n\">{{t:index.home.t13}}</p><p class=\"stat-l\">{{t:index.home.t14}}</p></div><div class=\"stat\"><p class=\"stat-n\">{{t:index.home.t15}}</p><p class=\"stat-l\">{{t:index.home.t16}}</p></div></div>\n</div>\n<figure class=\"hero-photo\">\n<div class=\"photo-frame\"><img src=\"{{a:index.home.a3}}\" alt=\"Muhammad Aslambik\" width=\"800\" height=\"1011\"></div>\n<figcaption><span class=\"cap-name\">Muhammad Aslambik</span><span class=\"cap-role\">{{t:index.home.t17}}</span></figcaption>\n</figure>\n</div>\n</section>\n<section id=\"about\" class=\"sec\">\n<div class=\"container about-grid\">\n<div><h2 class=\"sec-title\">{{t:index.about.t1}}</h2><p class=\"about-lead\">{{t:index.about.t2}}</p></div>\n<div class=\"about-body\">\n<p>{{t:index.about.t3}}</p>\n<p>{{t:index.about.t4}}</p>\n<div class=\"mini-grid\"><div class=\"mini-card\"><svg class=\"c-amber\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/></svg><p class=\"mini-t\">{{t:index.about.t5}}</p><p class=\"mini-d\">{{t:index.about.t6}}</p></div><div class=\"mini-card\"><svg class=\"c-sky\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/></svg><p class=\"mini-t\">{{t:index.about.t7}}</p><p class=\"mini-d\">{{t:index.about.t8}}</p></div><div class=\"mini-card\"><svg class=\"c-violet\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z\"/></svg><p class=\"mini-t\">{{t:index.about.t9}}</p><p class=\"mini-d\">{{t:index.about.t10}}</p></div></div>\n</div>\n</div>\n</section>\n<section id=\"skill\" class=\"sec sec-alt\">\n<div class=\"container\">\n<div class=\"sec-head\"><div><h2 class=\"sec-title\">{{t:index.skill.t1}}</h2><p class=\"sec-sub\">{{t:index.skill.t2}}</p></div><span class=\"mono-note\">{{t:index.skill.t3}}</span></div>\n<div class=\"grid grid-3\"><article class=\"card skill-card\"><div class=\"skill-head\"><span class=\"icon-sq\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg></span><h3>{{t:index.skill.t4}}</h3></div><div class=\"skill-list\"><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t5}}</span><span class=\"skill-pct\">90%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:90%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t6}}</span><span class=\"skill-pct\">88%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:88%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t7}}</span><span class=\"skill-pct\">78%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:78%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t8}}</span><span class=\"skill-pct\">92%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:92%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t9}}</span><span class=\"skill-pct\">87%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:87%\"></div></div></div></div></article><article class=\"card skill-card\"><div class=\"skill-head\"><span class=\"icon-sq\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\"/><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/></svg></span><h3>{{t:index.skill.t10}}</h3></div><div class=\"skill-list\"><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t11}}</span><span class=\"skill-pct\">82%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:82%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t12}}</span><span class=\"skill-pct\">88%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:88%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t13}}</span><span class=\"skill-pct\">86%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:86%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t14}}</span><span class=\"skill-pct\">84%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:84%\"></div></div></div></div></article><article class=\"card skill-card\"><div class=\"skill-head\"><span class=\"icon-sq\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z\"/></svg></span><h3>{{t:index.skill.t15}}</h3></div><div class=\"skill-list\"><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t16}}</span><span class=\"skill-pct\">90%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:90%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t17}}</span><span class=\"skill-pct\">86%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:86%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t18}}</span><span class=\"skill-pct\">91%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:91%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t19}}</span><span class=\"skill-pct\">84%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:84%\"></div></div></div><div class=\"skill\"><div class=\"skill-top\"><span class=\"skill-name\">{{t:index.skill.t20}}</span><span class=\"skill-pct\">82%</span></div><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:82%\"></div></div></div></div></article></div>\n</div>\n</section>\n<section id=\"project\" class=\"sec\">\n<div class=\"container\">\n<div class=\"sec-head\"><div><h2 class=\"sec-title\">{{t:index.project.t1}}</h2><p class=\"sec-sub\">{{t:index.project.t2}}</p></div><span class=\"mono-note\">{{t:index.project.t3}}</span></div>\n<div class=\"filters\" id=\"project-filters\" role=\"group\" aria-label=\"Filter\"></div>\n<div class=\"grid grid-proj\" id=\"project-grid\"><article class=\"card proj-card\"><div class=\"proj-top\" style=\"background:linear-gradient(135deg,#7c5cff,#2563eb)\"><span class=\"proj-ini\">{{t:index.project.t4}}</span><span class=\"proj-cat\">{{t:index.project.t5}}</span></div><div class=\"proj-body\"><div class=\"proj-title\"><h3>{{t:index.project.t6}}</h3><a class=\"proj-go\" href=\"{{a:index.project.a1}}\" aria-label=\"Open project\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"proj-desc\">{{t:index.project.t7}}</p><p class=\"proj-dom\">{{t:index.project.t8}}</p><div class=\"tags\"><span class=\"tag\">{{t:index.project.t9}}</span><span class=\"tag\">{{t:index.project.t10}}</span><span class=\"tag\">{{t:index.project.t11}}</span></div></div></article><article class=\"card proj-card\"><div class=\"proj-top\" style=\"background:linear-gradient(135deg,#2563eb,#06b6d4)\"><span class=\"proj-ini\">{{t:index.project.t12}}</span><span class=\"proj-cat\">{{t:index.project.t13}}</span></div><div class=\"proj-body\"><div class=\"proj-title\"><h3>{{t:index.project.t14}}</h3><a class=\"proj-go\" href=\"{{a:index.project.a2}}\" aria-label=\"Open project\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"proj-desc\">{{t:index.project.t15}}</p><p class=\"proj-dom\">{{t:index.project.t16}}</p><div class=\"tags\"><span class=\"tag\">{{t:index.project.t17}}</span><span class=\"tag\">{{t:index.project.t18}}</span><span class=\"tag\">{{t:index.project.t19}}</span></div></div></article><article class=\"card proj-card\"><div class=\"proj-top\" style=\"background:linear-gradient(135deg,#a855f7,#ec4899)\"><span class=\"proj-ini\">{{t:index.project.t20}}</span><span class=\"proj-cat\">{{t:index.project.t21}}</span></div><div class=\"proj-body\"><div class=\"proj-title\"><h3>{{t:index.project.t22}}</h3><a class=\"proj-go\" href=\"{{a:index.project.a3}}\" aria-label=\"Open project\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"proj-desc\">{{t:index.project.t23}}</p><p class=\"proj-dom\">{{t:index.project.t24}}</p><div class=\"tags\"><span class=\"tag\">{{t:index.project.t25}}</span><span class=\"tag\">{{t:index.project.t26}}</span><span class=\"tag\">{{t:index.project.t27}}</span></div></div></article><article class=\"card proj-card\"><div class=\"proj-top\" style=\"background:linear-gradient(135deg,#f59e0b,#f43f5e)\"><span class=\"proj-ini\">{{t:index.project.t28}}</span><span class=\"proj-cat\">{{t:index.project.t29}}</span></div><div class=\"proj-body\"><div class=\"proj-title\"><h3>{{t:index.project.t30}}</h3><a class=\"proj-go\" href=\"{{a:index.project.a4}}\" aria-label=\"Open project\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"proj-desc\">{{t:index.project.t31}}</p><p class=\"proj-dom\">{{t:index.project.t32}}</p><div class=\"tags\"><span class=\"tag\">{{t:index.project.t33}}</span><span class=\"tag\">{{t:index.project.t34}}</span><span class=\"tag\">{{t:index.project.t35}}</span></div></div></article><article class=\"card proj-card\"><div class=\"proj-top\" style=\"background:linear-gradient(135deg,#16a34a,#0ea5e9)\"><span class=\"proj-ini\">{{t:index.project.t36}}</span><span class=\"proj-cat\">{{t:index.project.t37}}</span></div><div class=\"proj-body\"><div class=\"proj-title\"><h3>{{t:index.project.t38}}</h3><a class=\"proj-go\" href=\"{{a:index.project.a5}}\" aria-label=\"Open project\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"proj-desc\">{{t:index.project.t39}}</p><p class=\"proj-dom\">{{t:index.project.t40}}</p><div class=\"tags\"><span class=\"tag\">{{t:index.project.t41}}</span><span class=\"tag\">{{t:index.project.t42}}</span><span class=\"tag\">{{t:index.project.t43}}</span></div></div></article><article class=\"card proj-card\"><div class=\"proj-top\" style=\"background:linear-gradient(135deg,#6366f1,#38bdf8)\"><span class=\"proj-ini\">{{t:index.project.t44}}</span><span class=\"proj-cat\">{{t:index.project.t45}}</span></div><div class=\"proj-body\"><div class=\"proj-title\"><h3>{{t:index.project.t46}}</h3><a class=\"proj-go\" href=\"{{a:index.project.a6}}\" aria-label=\"Open project\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"proj-desc\">{{t:index.project.t47}}</p><p class=\"proj-dom\">{{t:index.project.t48}}</p><div class=\"tags\"><span class=\"tag\">{{t:index.project.t49}}</span><span class=\"tag\">{{t:index.project.t50}}</span><span class=\"tag\">{{t:index.project.t51}}</span></div></div></article><article class=\"card proj-card\"><div class=\"proj-top\" style=\"background:linear-gradient(135deg,#b45309,#f59e0b)\"><span class=\"proj-ini\">{{t:index.project.t52}}</span><span class=\"proj-cat\">{{t:index.project.t53}}</span></div><div class=\"proj-body\"><div class=\"proj-title\"><h3>{{t:index.project.t54}}</h3><a class=\"proj-go\" href=\"{{a:index.project.a7}}\" aria-label=\"Open project\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"proj-desc\">{{t:index.project.t55}}</p><p class=\"proj-dom\">{{t:index.project.t56}}</p><div class=\"tags\"><span class=\"tag\">{{t:index.project.t57}}</span><span class=\"tag\">{{t:index.project.t58}}</span><span class=\"tag\">{{t:index.project.t59}}</span></div></div></article><article class=\"card proj-card\"><div class=\"proj-top\" style=\"background:linear-gradient(135deg,#db2777,#7c5cff)\"><span class=\"proj-ini\">{{t:index.project.t60}}</span><span class=\"proj-cat\">{{t:index.project.t61}}</span></div><div class=\"proj-body\"><div class=\"proj-title\"><h3>{{t:index.project.t62}}</h3><a class=\"proj-go\" href=\"{{a:index.project.a8}}\" aria-label=\"Open project\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"proj-desc\">{{t:index.project.t63}}</p><p class=\"proj-dom\">{{t:index.project.t64}}</p><div class=\"tags\"><span class=\"tag\">{{t:index.project.t65}}</span><span class=\"tag\">{{t:index.project.t66}}</span><span class=\"tag\">{{t:index.project.t67}}</span></div></div></article></div>\n</div>\n</section>\n<section id=\"services\" class=\"sec sec-alt\">\n<div class=\"container\">\n<h2 class=\"sec-title\">{{t:index.services.t1}}</h2>\n<p class=\"sec-sub\">{{t:index.services.t2}}</p>\n<div class=\"grid grid-4\"><article class=\"card svc-card\"><div class=\"svc-top\"><span class=\"icon-sq icon-lg\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg></span><span class=\"mono-note\">01</span></div><h3>{{t:index.services.t3}}</h3><p class=\"svc-desc\">{{t:index.services.t4}}</p><ul><li><span class=\"bullet\"></span>{{t:index.services.t5}}</li><li><span class=\"bullet\"></span>{{t:index.services.t6}}</li><li><span class=\"bullet\"></span>{{t:index.services.t7}}</li></ul></article><article class=\"card svc-card\"><div class=\"svc-top\"><span class=\"icon-sq icon-lg\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/></svg></span><span class=\"mono-note\">02</span></div><h3>{{t:index.services.t8}}</h3><p class=\"svc-desc\">{{t:index.services.t9}}</p><ul><li><span class=\"bullet\"></span>{{t:index.services.t10}}</li><li><span class=\"bullet\"></span>{{t:index.services.t11}}</li><li><span class=\"bullet\"></span>{{t:index.services.t12}}</li></ul></article><article class=\"card svc-card\"><div class=\"svc-top\"><span class=\"icon-sq icon-lg\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/></svg></span><span class=\"mono-note\">03</span></div><h3>{{t:index.services.t13}}</h3><p class=\"svc-desc\">{{t:index.services.t14}}</p><ul><li><span class=\"bullet\"></span>{{t:index.services.t15}}</li><li><span class=\"bullet\"></span>{{t:index.services.t16}}</li><li><span class=\"bullet\"></span>{{t:index.services.t17}}</li></ul></article><article class=\"card svc-card\"><div class=\"svc-top\"><span class=\"icon-sq icon-lg\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"13.5\" cy=\"6.5\" r=\".5\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\"/><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\"/></svg></span><span class=\"mono-note\">04</span></div><h3>{{t:index.services.t18}}</h3><p class=\"svc-desc\">{{t:index.services.t19}}</p><ul><li><span class=\"bullet\"></span>{{t:index.services.t20}}</li><li><span class=\"bullet\"></span>{{t:index.services.t21}}</li><li><span class=\"bullet\"></span>{{t:index.services.t22}}</li></ul></article></div>\n</div>\n</section>\n<!--no-apps-->\n<section id=\"contact\" class=\"sec contact\">\n<div class=\"glow glow-c\"></div>\n<div class=\"container contact-grid\">\n<div>\n<h2 class=\"sec-title\">{{t:index.contact.t1}}</h2>\n<p class=\"contact-lead\">{{t:index.contact.t2}}</p>\n<div class=\"channels\">\n<button type=\"button\" class=\"channel ch-wa\" data-channel=\"whatsapp\" data-msg-en=\"Hi Muhammad, I would like to discuss a project via WhatsApp.\" data-msg-id=\"Halo Muhammad, saya ingin berdiskusi tentang proyek via WhatsApp.\"><span class=\"ch-l\"><span class=\"ch-ic\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 2-7 20-4-9-9-4z\"/><path d=\"M22 2 11 13\"/></svg></span><span><span class=\"ch-t\">WhatsApp</span><span class=\"ch-s\">{{t:index.contact.t3}}</span></span></span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>\n<button type=\"button\" class=\"channel ch-mail\" data-channel=\"email\" data-msg-en=\"Hi Muhammad, I would like to discuss a project via email.\" data-msg-id=\"Halo Muhammad, saya ingin berdiskusi tentang proyek via email.\"><span class=\"ch-l\"><span class=\"ch-ic\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg></span><span><span class=\"ch-t\">Email</span><span class=\"ch-s\">{{t:index.contact.t4}}</span></span></span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>\n</div>\n<div class=\"chips chips-c\"><span class=\"chip\">{{t:index.contact.t5}}</span><span class=\"chip\">{{t:index.contact.t6}}</span><span class=\"chip\">{{t:index.contact.t7}}</span></div>\n<div class=\"socials\"><a class=\"soc soc-github\" href=\"{{a:index.contact.a1}}\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"GitHub\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4\"/><path d=\"M9 18c-4.51 2-5-2-7-2\"/></svg></a><a class=\"soc soc-linkedin\" href=\"{{a:index.contact.a2}}\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"LinkedIn\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z\"/><rect width=\"4\" height=\"12\" x=\"2\" y=\"9\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/></svg></a><a class=\"soc soc-instagram\" href=\"{{a:index.contact.a3}}\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Instagram\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" rx=\"5\" ry=\"5\"/><path d=\"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\"/><line x1=\"17.5\" x2=\"17.51\" y1=\"6.5\" y2=\"6.5\"/></svg></a></div>\n</div>\n<form id=\"contact-form\" class=\"card form-card\" action=\"https://api.staticforms.dev/submit\" method=\"POST\">\n<input type=\"hidden\" name=\"apiKey\" value=\"sf_6b4ccbd6e3f0d3b43ee471de\">\n<input type=\"text\" name=\"honeypot\" tabindex=\"-1\" autocomplete=\"off\" style=\"display:none\">\n<input type=\"hidden\" name=\"subject\" value=\"New message from muhammadaslambik.github.io\">\n<input type=\"hidden\" name=\"from_name\" value=\"Muhammad Aslambik Portfolio\">\n<input type=\"checkbox\" name=\"botcheck\" style=\"display:none\">\n<div class=\"form-row\">\n<label class=\"field\"><span class=\"lbl\">{{t:index.contact.t8}}</span><input id=\"contact-name\" name=\"name\" type=\"text\" autocomplete=\"name\" required placeholder=\"Your full name\" data-placeholder-en=\"Your full name\" data-placeholder-id=\"Nama lengkap Anda\"></label>\n<label class=\"field\"><span class=\"lbl\">Email</span><input id=\"contact-email\" name=\"email\" type=\"email\" autocomplete=\"email\" required placeholder=\"name@email.com\" data-placeholder-en=\"name@email.com\" data-placeholder-id=\"nama@email.com\"></label>\n</div>\n<label class=\"field\"><span class=\"lbl\">{{t:index.contact.t9}}</span><textarea id=\"contact-message\" name=\"message\" rows=\"6\" required placeholder=\"Tell me about your project, main features, and target timeline…\" data-placeholder-en=\"Tell me about your project, main features, and target timeline…\" data-placeholder-id=\"Ceritakan proyek, fitur utama, dan target waktu Anda…\"></textarea></label>\n<p id=\"contact-status\" role=\"status\" aria-live=\"polite\" class=\"form-status\"></p>\n<button type=\"submit\" class=\"btn btn-primary btn-block\" id=\"contact-submit\">{{t:index.contact.t10}}<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 2-7 20-4-9-9-4z\"/><path d=\"M22 2 11 13\"/></svg></button>\n<p class=\"form-note\">{{t:index.contact.t11}}</p>\n</form>\n</div>\n</section>\n</main>\n<footer>\n<div class=\"container foot\">\n<div><div class=\"foot-brand\"><span class=\"logo logo-sm\">MA</span><span class=\"brand-name\">Muhammad Aslambik</span></div><p class=\"foot-role\">{{t:index.footer.t1}}</p></div>\n<nav class=\"foot-nav\" aria-label=\"Footer\">\n<a href=\"{{a:index.footer.a1}}\" data-navlink>{{t:index.footer.t2}}</a>\n<a href=\"{{a:index.footer.a2}}\" data-navlink>{{t:index.footer.t3}}</a>\n<a href=\"{{a:index.footer.a3}}\" data-navlink>{{t:index.footer.t4}}</a>\n<a href=\"{{a:index.footer.a4}}\" data-navlink>{{t:index.footer.t5}}</a>\n<a href=\"{{a:index.footer.a5}}\" data-navlink>{{t:index.footer.t6}}</a>\n<a href=\"{{a:index.footer.a6}}\" data-navlink>{{t:index.footer.t7}}</a>\n</nav>\n<p class=\"foot-copy\">Muhammad Aslambik © 2026</p>\n</div>\n</footer>\n<script src=\"js/site.js\"></script>\n",
   "rootAssets": true,
   "sections": [
    {
@@ -21,8 +21,8 @@ export const pages: Record<string, PageTemplate> = {
     "label": "Hero (Beranda)"
    },
    {
-    "id": "services",
-    "label": "Layanan"
+    "id": "about",
+    "label": "Tentang"
    },
    {
     "id": "skill",
@@ -31,6 +31,10 @@ export const pages: Record<string, PageTemplate> = {
    {
     "id": "project",
     "label": "Proyek"
+   },
+   {
+    "id": "services",
+    "label": "Layanan"
    },
    {
     "id": "contact",
@@ -45,23 +49,23 @@ export const pages: Record<string, PageTemplate> = {
    "index.header.t1": {
     "section": "header",
     "kind": "t",
-    "ord": 0,
-    "en": "Open",
-    "id": "Terbuka",
+    "ord": 1,
+    "en": "Junior Full Stack Website/Software Developer<br>AI Automation Engineer",
+    "id": "Junior Full Stack Website/Software Developer<br>AI Automation Engineer",
     "hint": ""
    },
    "index.header.t2": {
     "section": "header",
     "kind": "t",
-    "ord": 2,
-    "en": "Hire Me",
-    "id": "Rekrut Saya",
+    "ord": 3,
+    "en": "Start Project",
+    "id": "Mulai Proyek",
     "hint": ""
    },
    "index.header.t3": {
     "section": "header",
     "kind": "t",
-    "ord": 4,
+    "ord": 5,
     "en": "Home",
     "id": "Beranda",
     "hint": ""
@@ -69,15 +73,15 @@ export const pages: Record<string, PageTemplate> = {
    "index.header.t4": {
     "section": "header",
     "kind": "t",
-    "ord": 6,
-    "en": "Services",
-    "id": "Layanan",
+    "ord": 7,
+    "en": "About",
+    "id": "Tentang",
     "hint": ""
    },
    "index.header.t5": {
     "section": "header",
     "kind": "t",
-    "ord": 8,
+    "ord": 9,
     "en": "Skills",
     "id": "Keahlian",
     "hint": ""
@@ -85,7 +89,7 @@ export const pages: Record<string, PageTemplate> = {
    "index.header.t6": {
     "section": "header",
     "kind": "t",
-    "ord": 10,
+    "ord": 11,
     "en": "Projects",
     "id": "Proyek",
     "hint": ""
@@ -93,159 +97,247 @@ export const pages: Record<string, PageTemplate> = {
    "index.header.t7": {
     "section": "header",
     "kind": "t",
-    "ord": 12,
-    "en": "Contact",
-    "id": "Kontak",
+    "ord": 13,
+    "en": "Services",
+    "id": "Layanan",
     "hint": ""
    },
    "index.header.t8": {
     "section": "header",
     "kind": "t",
-    "ord": 14,
-    "en": "Hire Me",
-    "id": "Rekrut Saya",
+    "ord": 15,
+    "en": "Contact",
+    "id": "Kontak",
+    "hint": ""
+   },
+   "index.header.t9": {
+    "section": "header",
+    "kind": "t",
+    "ord": 17,
+    "en": "Start Project",
+    "id": "Mulai Proyek",
     "hint": ""
    },
    "index.home.t1": {
     "section": "home",
     "kind": "t",
-    "ord": 15,
-    "en": "AI Automation<br><span class=\"accent\">for Efficiency.</span>",
-    "id": "Otomatisasi AI<br><span class=\"accent\">untuk Efisiensi.</span>",
+    "ord": 18,
+    "en": "Available for web &amp; automation projects",
+    "id": "Siap untuk proyek web &amp; otomasi",
     "hint": ""
    },
    "index.home.t2": {
     "section": "home",
     "kind": "t",
-    "ord": 16,
-    "en": "I'm Muhammad Aslambik. I'm ready to build AI-powered workflows that eliminate repetitive tasks and help your business work smarter.",
-    "id": "Saya Muhammad Aslambik. Saya siap membangun alur kerja otomatis berbasis Kecerdasan Buatan (AI) yang menghilangkan pekerjaan berulang dan membantu bisnis Anda bekerja lebih cerdas.",
+    "ord": 19,
+    "en": "Junior Full Stack Website/Software Developer &amp; AI Automation Engineer",
+    "id": "Junior Full Stack Website/Software Developer &amp; AI Automation Engineer",
     "hint": ""
    },
    "index.home.t3": {
     "section": "home",
     "kind": "t",
-    "ord": 18,
-    "en": "See how it works ↓",
-    "id": "Lihat cara kerjanya ↓",
+    "ord": 20,
+    "en": "Building fast, clean, AI-automated web applications — from idea, interface, to a product ready to use.",
+    "id": "Membangun aplikasi web yang cepat, rapi, dan terotomasi dengan AI — dari ide, antarmuka, sampai produk yang bisa langsung dipakai.",
     "hint": ""
    },
    "index.home.t4": {
     "section": "home",
     "kind": "t",
-    "ord": 20,
-    "en": "Get in touch",
-    "id": "Hubungi saya",
+    "ord": 22,
+    "en": "View Projects",
+    "id": "Lihat Proyek",
     "hint": ""
    },
    "index.home.t5": {
     "section": "home",
     "kind": "t",
-    "ord": 22,
-    "en": "AI Automation Simulation Example",
-    "id": "Contoh Simulasi Otomatisasi AI",
+    "ord": 24,
+    "en": "Contact Me",
+    "id": "Hubungi Saya",
     "hint": ""
    },
    "index.home.t6": {
     "section": "home",
     "kind": "t",
-    "ord": 23,
-    "en": "WORKFLOW LIVE — 7 nodes · running",
-    "id": "WORKFLOW AKTIF — 7 node · berjalan",
+    "ord": 25,
+    "en": "React",
+    "id": "React",
     "hint": ""
    },
-   "index.services.t1": {
-    "section": "services",
+   "index.home.t7": {
+    "section": "home",
     "kind": "t",
-    "ord": 24,
+    "ord": 26,
+    "en": "TypeScript",
+    "id": "TypeScript",
+    "hint": ""
+   },
+   "index.home.t8": {
+    "section": "home",
+    "kind": "t",
+    "ord": 27,
+    "en": "Cloudflare Pages",
+    "id": "Cloudflare Pages",
+    "hint": ""
+   },
+   "index.home.t9": {
+    "section": "home",
+    "kind": "t",
+    "ord": 28,
+    "en": "AI Workflow",
+    "id": "AI Workflow",
+    "hint": ""
+   },
+   "index.home.t10": {
+    "section": "home",
+    "kind": "t",
+    "ord": 29,
+    "en": "n8n-style automation",
+    "id": "n8n-style automation",
+    "hint": ""
+   },
+   "index.home.t11": {
+    "section": "home",
+    "kind": "t",
+    "ord": 30,
+    "en": "8",
+    "id": "8",
+    "hint": ""
+   },
+   "index.home.t12": {
+    "section": "home",
+    "kind": "t",
+    "ord": 31,
+    "en": "Featured Projects",
+    "id": "Proyek pilihan",
+    "hint": ""
+   },
+   "index.home.t13": {
+    "section": "home",
+    "kind": "t",
+    "ord": 32,
+    "en": "4",
+    "id": "4",
+    "hint": ""
+   },
+   "index.home.t14": {
+    "section": "home",
+    "kind": "t",
+    "ord": 33,
     "en": "Services",
     "id": "Layanan",
     "hint": ""
    },
-   "index.services.t2": {
-    "section": "services",
-    "kind": "t",
-    "ord": 25,
-    "en": "Three ways I can help turn your manual process into an automated one.",
-    "id": "Tiga cara saya bisa membantu mengubah proses manual anda jadi otomatis.",
-    "hint": ""
-   },
-   "index.services.t3": {
-    "section": "services",
-    "kind": "t",
-    "ord": 26,
-    "en": "AI Automation Consulting",
-    "id": "Konsultasi Otomatisasi AI",
-    "hint": ""
-   },
-   "index.services.t4": {
-    "section": "services",
-    "kind": "t",
-    "ord": 27,
-    "en": "Analyze your business process and design an automation that saves time and cost.",
-    "id": "Menganalisis proses bisnis anda dan merancang otomatisasi yang menghemat waktu dan biaya.",
-    "hint": ""
-   },
-   "index.services.t5": {
-    "section": "services",
-    "kind": "t",
-    "ord": 29,
-    "en": "n8n Implementation",
-    "id": "Implementasi n8n",
-    "hint": ""
-   },
-   "index.services.t6": {
-    "section": "services",
-    "kind": "t",
-    "ord": 30,
-    "en": "Build end-to-end workflow automation using n8n, from setup to deployment.",
-    "id": "Membangun automasi workflow end-to-end menggunakan n8n, dari setup sampai deployment.",
-    "hint": ""
-   },
-   "index.services.t7": {
-    "section": "services",
-    "kind": "t",
-    "ord": 31,
-    "en": "Private Mentoring",
-    "id": "Mentoring Privat",
-    "hint": ""
-   },
-   "index.services.t8": {
-    "section": "services",
-    "kind": "t",
-    "ord": 32,
-    "en": "Learn AI automation hands-on using your own real business case.",
-    "id": "Belajar automasi AI secara langsung menggunakan studi kasus bisnis anda sendiri.",
-    "hint": ""
-   },
-   "index.services.t9": {
-    "section": "services",
-    "kind": "t",
-    "ord": 33,
-    "en": "Send a Message About Your Needs",
-    "id": "Kirim Pesan Sesuai Kebutuhan Anda",
-    "hint": ""
-   },
-   "index.services.t10": {
-    "section": "services",
+   "index.home.t15": {
+    "section": "home",
     "kind": "t",
     "ord": 34,
-    "en": "Not sure which service fits your needs? Send me a message and let's discuss the right automation solution together.",
-    "id": "Belum yakin layanan mana yang sesuai? Kirim pesan dan mari diskusikan solusi otomatisasi yang tepat untuk kebutuhan Anda.",
+    "en": "3",
+    "id": "3",
     "hint": ""
    },
-   "index.services.t11": {
-    "section": "services",
+   "index.home.t16": {
+    "section": "home",
     "kind": "t",
     "ord": 35,
-    "en": "Send Message",
-    "id": "Kirim Pesan",
+    "en": "Skill Areas",
+    "id": "Bidang keahlian",
+    "hint": ""
+   },
+   "index.home.t17": {
+    "section": "home",
+    "kind": "t",
+    "ord": 37,
+    "en": "Junior Full Stack Website/Software Developer &amp; AI Automation Engineer",
+    "id": "Junior Full Stack Website/Software Developer &amp; AI Automation Engineer",
+    "hint": ""
+   },
+   "index.about.t1": {
+    "section": "about",
+    "kind": "t",
+    "ord": 38,
+    "en": "About",
+    "id": "Tentang",
+    "hint": ""
+   },
+   "index.about.t2": {
+    "section": "about",
+    "kind": "t",
+    "ord": 39,
+    "en": "I build web products that are easy to use and easy to grow — without sacrificing speed and visual quality.",
+    "id": "Saya membangun produk web yang mudah dipakai dan mudah dikembangkan — tanpa mengorbankan kecepatan dan kualitas visual.",
+    "hint": ""
+   },
+   "index.about.t3": {
+    "section": "about",
+    "kind": "t",
+    "ord": 40,
+    "en": "I am a Junior Full Stack Website/Software Developer &amp; AI Automation Engineer. I work with React/Vite to build clean, responsive, and consistent interfaces, then ship them through Cloudflare Pages so products can be released quickly and stably.",
+    "id": "Saya adalah Junior Full Stack Website/Software Developer &amp; AI Automation Engineer. Saya bekerja dengan React/Vite untuk membangun antarmuka yang bersih, responsif, dan konsisten, lalu menerapkannya lewat Cloudflare Pages agar produk bisa dirilis cepat dan stabil.",
+    "hint": ""
+   },
+   "index.about.t4": {
+    "section": "about",
+    "kind": "t",
+    "ord": 41,
+    "en": "On the automation side, I design AI workflows that help work run more efficiently — from AI-based content, music, and visual processing to repetitive processes that can run automatically with an n8n-style automation approach.",
+    "id": "Di sisi otomasi, saya merancang AI workflow yang membantu pekerjaan berjalan lebih efisien — mulai dari pengolahan konten, musik, dan visual berbasis AI, hingga proses berulang yang bisa berjalan otomatis dengan pendekatan n8n-style automation.",
+    "hint": ""
+   },
+   "index.about.t5": {
+    "section": "about",
+    "kind": "t",
+    "ord": 42,
+    "en": "Fast",
+    "id": "Cepat",
+    "hint": ""
+   },
+   "index.about.t6": {
+    "section": "about",
+    "kind": "t",
+    "ord": 43,
+    "en": "Lightweight, responsive, and ready to ship.",
+    "id": "Ringan, responsif, dan siap rilis.",
+    "hint": ""
+   },
+   "index.about.t7": {
+    "section": "about",
+    "kind": "t",
+    "ord": 44,
+    "en": "Clean",
+    "id": "Rapi",
+    "hint": ""
+   },
+   "index.about.t8": {
+    "section": "about",
+    "kind": "t",
+    "ord": 45,
+    "en": "Clear structure and easy to maintain.",
+    "id": "Struktur jelas dan mudah dirawat.",
+    "hint": ""
+   },
+   "index.about.t9": {
+    "section": "about",
+    "kind": "t",
+    "ord": 46,
+    "en": "Automated",
+    "id": "Terotomasi",
+    "hint": ""
+   },
+   "index.about.t10": {
+    "section": "about",
+    "kind": "t",
+    "ord": 47,
+    "en": "AI helps the workflow.",
+    "id": "AI membantu proses kerja.",
     "hint": ""
    },
    "index.skill.t1": {
     "section": "skill",
     "kind": "t",
-    "ord": 36,
+    "ord": 48,
     "en": "Skills",
     "id": "Keahlian",
     "hint": ""
@@ -253,1290 +345,1242 @@ export const pages: Record<string, PageTemplate> = {
    "index.skill.t2": {
     "section": "skill",
     "kind": "t",
-    "ord": 37,
-    "en": "I can help build the system and customize the way it looks to people.",
-    "id": "Saya dapat membantu membangun sistemnya dan sekaligus menyesuaikan tampilan yang dilihat orang.",
+    "ord": 49,
+    "en": "Three foundations I use to turn needs into working products.",
+    "id": "Tiga fondasi yang saya pakai untuk mengubah kebutuhan menjadi produk yang berfungsi.",
     "hint": ""
    },
    "index.skill.t3": {
     "section": "skill",
     "kind": "t",
-    "ord": 38,
-    "en": "Automation",
-    "id": "Otomatisasi",
+    "ord": 50,
+    "en": "MAIN STACK // 2026",
+    "id": "STACK UTAMA // 2026",
     "hint": ""
    },
    "index.skill.t4": {
     "section": "skill",
     "kind": "t",
-    "ord": 39,
-    "en": "Designing and running end-to-end automated systems.",
-    "id": "Merancang dan menjalankan sistem otomatis end-to-end.",
+    "ord": 51,
+    "en": "Frontend",
+    "id": "Frontend",
     "hint": ""
    },
    "index.skill.t5": {
     "section": "skill",
     "kind": "t",
-    "ord": 63,
-    "en": "Design &amp; Content",
-    "id": "Desain &amp; Konten",
+    "ord": 52,
+    "en": "React",
+    "id": "React",
     "hint": ""
    },
    "index.skill.t6": {
     "section": "skill",
     "kind": "t",
-    "ord": 64,
-    "en": "Handling the side people directly see and use.",
-    "id": "Menyiapkan sisi yang dilihat dan digunakan langsung oleh orang.",
+    "ord": 53,
+    "en": "Vite",
+    "id": "Vite",
     "hint": ""
    },
    "index.skill.t7": {
     "section": "skill",
     "kind": "t",
-    "ord": 69,
-    "en": "Tools &amp; Integrations",
-    "id": "Alat &amp; Integrasi",
+    "ord": 54,
+    "en": "Astro",
+    "id": "Astro",
     "hint": ""
    },
    "index.skill.t8": {
     "section": "skill",
     "kind": "t",
-    "ord": 70,
-    "en": "Platforms and integrations used to connect, deploy, and operate automation systems.",
-    "id": "Platform dan integrasi yang digunakan untuk menghubungkan, menjalankan, dan mengoperasikan sistem otomatisasi.",
+    "ord": 55,
+    "en": "Tailwind CSS",
+    "id": "Tailwind CSS",
+    "hint": ""
+   },
+   "index.skill.t9": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 56,
+    "en": "JavaScript / TypeScript",
+    "id": "JavaScript / TypeScript",
+    "hint": ""
+   },
+   "index.skill.t10": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 57,
+    "en": "Backend &amp; Tools",
+    "id": "Backend &amp; Tools",
+    "hint": ""
+   },
+   "index.skill.t11": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 58,
+    "en": "Node.js",
+    "id": "Node.js",
+    "hint": ""
+   },
+   "index.skill.t12": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 59,
+    "en": "Cloudflare Pages",
+    "id": "Cloudflare Pages",
+    "hint": ""
+   },
+   "index.skill.t13": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 60,
+    "en": "Git",
+    "id": "Git",
+    "hint": ""
+   },
+   "index.skill.t14": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 61,
+    "en": "REST API",
+    "id": "REST API",
+    "hint": ""
+   },
+   "index.skill.t15": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 62,
+    "en": "AI &amp; Automation",
+    "id": "AI &amp; Automation",
+    "hint": ""
+   },
+   "index.skill.t16": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 63,
+    "en": "AI Workflow",
+    "id": "AI Workflow",
+    "hint": ""
+   },
+   "index.skill.t17": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 64,
+    "en": "Suno / AI Music",
+    "id": "Suno / AI Music",
+    "hint": ""
+   },
+   "index.skill.t18": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 65,
+    "en": "Prompt Engineering",
+    "id": "Prompt Engineering",
+    "hint": ""
+   },
+   "index.skill.t19": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 66,
+    "en": "AI Image Generation",
+    "id": "AI Image Generation",
+    "hint": ""
+   },
+   "index.skill.t20": {
+    "section": "skill",
+    "kind": "t",
+    "ord": 67,
+    "en": "n8n-style automation",
+    "id": "n8n-style automation",
     "hint": ""
    },
    "index.project.t1": {
     "section": "project",
     "kind": "t",
-    "ord": 99,
-    "en": "Projects",
-    "id": "Proyek",
+    "ord": 68,
+    "en": "Featured Projects",
+    "id": "Proyek Pilihan",
     "hint": ""
    },
    "index.project.t2": {
     "section": "project",
     "kind": "t",
-    "ord": 100,
-    "en": "AI CV Screening System",
-    "id": "Sistem Screening CV Berbasis AI",
+    "ord": 69,
+    "en": "Work that shows how I build web, AI, game, and company profile products.",
+    "id": "Karya yang menunjukkan cara saya membangun produk web, AI, game, dan company profile.",
     "hint": ""
    },
    "index.project.t3": {
     "section": "project",
     "kind": "t",
-    "ord": 101,
-    "en": "Automated screening for 500+ CVs using AI. Saves 90% of recruitment processing time.",
-    "id": "Screening 500+ CV secara otomatis menggunakan AI. Menghemat hingga 90% waktu proses rekrutmen.",
+    "ord": 70,
+    "en": "08 PROJECTS",
+    "id": "08 PROYEK",
     "hint": ""
    },
    "index.project.t4": {
     "section": "project",
     "kind": "t",
-    "ord": 102,
-    "en": "View CV Screening Details",
-    "id": "Lihat Detail CV Screening",
+    "ord": 71,
+    "en": "MP",
+    "id": "MP",
     "hint": ""
    },
    "index.project.t5": {
     "section": "project",
     "kind": "t",
-    "ord": 103,
-    "en": "Watch Video",
-    "id": "Tonton Video",
+    "ord": 72,
+    "en": "Web App",
+    "id": "Web App",
     "hint": ""
    },
    "index.project.t6": {
     "section": "project",
     "kind": "t",
-    "ord": 105,
-    "en": "Workflow Example",
-    "id": "Contoh Alur Kerja",
+    "ord": 73,
+    "en": "MAB-Player",
+    "id": "MAB-Player",
     "hint": ""
    },
    "index.project.t7": {
     "section": "project",
     "kind": "t",
-    "ord": 106,
-    "en": "Document Sorting &amp; Summarize",
-    "id": "Pengurutan &amp; Ringkasan Dokumen",
+    "ord": 75,
+    "en": "A video player with a modern UI and a responsive visualizer for a more lively watching experience.",
+    "id": "Video player dengan UI modern dan visualizer yang responsif untuk pengalaman menonton yang lebih hidup.",
     "hint": ""
    },
    "index.project.t8": {
     "section": "project",
     "kind": "t",
-    "ord": 107,
-    "en": "Automatically sort, classify, and summarize incoming documents using AI.",
-    "id": "Mengurutkan, mengklasifikasikan, dan merangkum dokumen masuk secara otomatis menggunakan AI.",
+    "ord": 76,
+    "en": "mab-player",
+    "id": "mab-player",
     "hint": ""
    },
    "index.project.t9": {
     "section": "project",
     "kind": "t",
-    "ord": 108,
-    "en": "View Document Automation Details",
-    "id": "Lihat Detail Otomatisasi Dokumen",
+    "ord": 77,
+    "en": "React",
+    "id": "React",
     "hint": ""
    },
    "index.project.t10": {
     "section": "project",
     "kind": "t",
-    "ord": 109,
-    "en": "Watch Video",
-    "id": "Tonton Video",
+    "ord": 78,
+    "en": "Vite",
+    "id": "Vite",
     "hint": ""
    },
    "index.project.t11": {
     "section": "project",
     "kind": "t",
-    "ord": 111,
-    "en": "Workflow Example",
-    "id": "Contoh Alur Kerja",
+    "ord": 79,
+    "en": "Audio Visualizer",
+    "id": "Audio Visualizer",
     "hint": ""
    },
    "index.project.t12": {
     "section": "project",
     "kind": "t",
-    "ord": 112,
-    "en": "WhatsApp AI Chatbot",
-    "id": "Chatbot AI WhatsApp",
+    "ord": 80,
+    "en": "PDF",
+    "id": "PDF",
     "hint": ""
    },
    "index.project.t13": {
     "section": "project",
     "kind": "t",
-    "ord": 113,
-    "en": "Auto-reply WhatsApp chatbot integrated with AI for smart, contextual responses.",
-    "id": "Chatbot WhatsApp auto-reply terintegrasi AI untuk memberikan respons cerdas dan kontekstual.",
+    "ord": 81,
+    "en": "Web App",
+    "id": "Web App",
     "hint": ""
    },
    "index.project.t14": {
     "section": "project",
     "kind": "t",
-    "ord": 114,
-    "en": "View WhatsApp Chatbot Details",
-    "id": "Lihat Detail Chatbot WhatsApp",
+    "ord": 82,
+    "en": "MAB-PDF",
+    "id": "MAB-PDF",
     "hint": ""
    },
    "index.project.t15": {
     "section": "project",
     "kind": "t",
-    "ord": 115,
-    "en": "Watch Video",
-    "id": "Tonton Video",
+    "ord": 84,
+    "en": "A Vite/React-based web PDF tool running fast on Cloudflare Pages for everyday document needs.",
+    "id": "PDF tool web berbasis Vite/React yang berjalan cepat di Cloudflare Pages untuk kebutuhan dokumen harian.",
     "hint": ""
    },
    "index.project.t16": {
     "section": "project",
     "kind": "t",
-    "ord": 117,
-    "en": "Workflow Example",
-    "id": "Contoh Alur Kerja",
+    "ord": 85,
+    "en": "mab-app.eu.org/mab-pdf",
+    "id": "mab-app.eu.org/mab-pdf",
     "hint": ""
    },
    "index.project.t17": {
     "section": "project",
     "kind": "t",
-    "ord": 118,
-    "en": "Memori Sejarah: History Website + CMS",
-    "id": "Memori Sejarah: Situs Sejarah + CMS",
+    "ord": 86,
+    "en": "Vite",
+    "id": "Vite",
     "hint": ""
    },
    "index.project.t18": {
     "section": "project",
     "kind": "t",
-    "ord": 119,
-    "en": "An Indonesian history publishing site with a custom-built CMS: rich-text editor, categories, draft/publish status, and a featured-article hero. Runs entirely on free tiers.",
-    "id": "Situs artikel sejarah berbahasa Indonesia dengan CMS buatan sendiri: editor teks, kategori, status draf/terbit, dan hero artikel pilihan. Berjalan sepenuhnya di layanan gratis.",
+    "ord": 87,
+    "en": "React",
+    "id": "React",
     "hint": ""
    },
    "index.project.t19": {
     "section": "project",
     "kind": "t",
-    "ord": 121,
-    "en": "Visit Website",
-    "id": "Kunjungi Situs",
+    "ord": 88,
+    "en": "Cloudflare Pages",
+    "id": "Cloudflare Pages",
     "hint": ""
    },
    "index.project.t20": {
     "section": "project",
     "kind": "t",
-    "ord": 123,
-    "en": "View on GitHub",
-    "id": "Lihat di GitHub",
+    "ord": 89,
+    "en": "MF",
+    "id": "MF",
     "hint": ""
    },
    "index.project.t21": {
     "section": "project",
     "kind": "t",
-    "ord": 124,
-    "en": "Submit Your Project According to Your Needs",
-    "id": "Sampaikan Proyek Sesuai Kebutuhan Anda",
+    "ord": 90,
+    "en": "Web App",
+    "id": "Web App",
     "hint": ""
    },
    "index.project.t22": {
     "section": "project",
     "kind": "t",
-    "ord": 125,
-    "en": "Have a different project in mind? Let's discuss it and find the right automation solution together.",
-    "id": "Punya proyek lain yang ingin dikerjakan? Mari diskusikan dan temukan solusi otomatisasi yang tepat.",
+    "ord": 91,
+    "en": "MAB-File",
+    "id": "MAB-File",
     "hint": ""
    },
    "index.project.t23": {
     "section": "project",
     "kind": "t",
+    "ord": 93,
+    "en": "A web file manager with clear navigation, tidy file handling, and a lightweight interface.",
+    "id": "File manager web dengan navigasi yang jelas, pengelolaan berkas yang rapi, dan antarmuka yang ringan.",
+    "hint": ""
+   },
+   "index.project.t24": {
+    "section": "project",
+    "kind": "t",
+    "ord": 94,
+    "en": "mab-file",
+    "id": "mab-file",
+    "hint": ""
+   },
+   "index.project.t25": {
+    "section": "project",
+    "kind": "t",
+    "ord": 95,
+    "en": "React",
+    "id": "React",
+    "hint": ""
+   },
+   "index.project.t26": {
+    "section": "project",
+    "kind": "t",
+    "ord": 96,
+    "en": "TypeScript",
+    "id": "TypeScript",
+    "hint": ""
+   },
+   "index.project.t27": {
+    "section": "project",
+    "kind": "t",
+    "ord": 97,
+    "en": "Tailwind",
+    "id": "Tailwind",
+    "hint": ""
+   },
+   "index.project.t28": {
+    "section": "project",
+    "kind": "t",
+    "ord": 98,
+    "en": "MM",
+    "id": "MM",
+    "hint": ""
+   },
+   "index.project.t29": {
+    "section": "project",
+    "kind": "t",
+    "ord": 99,
+    "en": "AI",
+    "id": "AI",
+    "hint": ""
+   },
+   "index.project.t30": {
+    "section": "project",
+    "kind": "t",
+    "ord": 100,
+    "en": "MAB-Music",
+    "id": "MAB-Music",
+    "hint": ""
+   },
+   "index.project.t31": {
+    "section": "project",
+    "kind": "t",
+    "ord": 102,
+    "en": "An AI music app powered by ACE-Step 1.5 for exploring and creating music with artificial intelligence.",
+    "id": "Aplikasi musik AI yang memanfaatkan ACE-Step 1.5 untuk eksplorasi dan pembuatan musik berbasis kecerdasan buatan.",
+    "hint": ""
+   },
+   "index.project.t32": {
+    "section": "project",
+    "kind": "t",
+    "ord": 103,
+    "en": "mab-app.eu.org/mab-music",
+    "id": "mab-app.eu.org/mab-music",
+    "hint": ""
+   },
+   "index.project.t33": {
+    "section": "project",
+    "kind": "t",
+    "ord": 104,
+    "en": "AI Music",
+    "id": "AI Music",
+    "hint": ""
+   },
+   "index.project.t34": {
+    "section": "project",
+    "kind": "t",
+    "ord": 105,
+    "en": "ACE-Step 1.5",
+    "id": "ACE-Step 1.5",
+    "hint": ""
+   },
+   "index.project.t35": {
+    "section": "project",
+    "kind": "t",
+    "ord": 106,
+    "en": "Web Audio",
+    "id": "Web Audio",
+    "hint": ""
+   },
+   "index.project.t36": {
+    "section": "project",
+    "kind": "t",
+    "ord": 107,
+    "en": "FB",
+    "id": "FB",
+    "hint": ""
+   },
+   "index.project.t37": {
+    "section": "project",
+    "kind": "t",
+    "ord": 108,
+    "en": "Game",
+    "id": "Game",
+    "hint": ""
+   },
+   "index.project.t38": {
+    "section": "project",
+    "kind": "t",
+    "ord": 109,
+    "en": "MAB-Football",
+    "id": "MAB-Football",
+    "hint": ""
+   },
+   "index.project.t39": {
+    "section": "project",
+    "kind": "t",
+    "ord": 111,
+    "en": "A grassroots football game with a PES concept, featuring anthems and cover music for match atmosphere.",
+    "id": "Game sepak bola tarkam dengan konsep PES, dilengkapi anthem dan cover music untuk atmosfer pertandingan.",
+    "hint": ""
+   },
+   "index.project.t40": {
+    "section": "project",
+    "kind": "t",
+    "ord": 112,
+    "en": "mab-football",
+    "id": "mab-football",
+    "hint": ""
+   },
+   "index.project.t41": {
+    "section": "project",
+    "kind": "t",
+    "ord": 113,
+    "en": "Game Design",
+    "id": "Game Design",
+    "hint": ""
+   },
+   "index.project.t42": {
+    "section": "project",
+    "kind": "t",
+    "ord": 114,
+    "en": "AI Music",
+    "id": "AI Music",
+    "hint": ""
+   },
+   "index.project.t43": {
+    "section": "project",
+    "kind": "t",
+    "ord": 115,
+    "en": "Web Game",
+    "id": "Web Game",
+    "hint": ""
+   },
+   "index.project.t44": {
+    "section": "project",
+    "kind": "t",
+    "ord": 116,
+    "en": "MA",
+    "id": "MA",
+    "hint": ""
+   },
+   "index.project.t45": {
+    "section": "project",
+    "kind": "t",
+    "ord": 117,
+    "en": "Platform",
+    "id": "Platform",
+    "hint": ""
+   },
+   "index.project.t46": {
+    "section": "project",
+    "kind": "t",
+    "ord": 118,
+    "en": "mab-app.eu.org",
+    "id": "mab-app.eu.org",
+    "hint": ""
+   },
+   "index.project.t47": {
+    "section": "project",
+    "kind": "t",
+    "ord": 120,
+    "en": "A desktop &amp; mobile app container repository bringing apps, games, business, and education together in one place.",
+    "id": "Container repository aplikasi desktop &amp; mobile yang menghimpun aplikasi, game, bisnis, dan edukasi dalam satu tempat.",
+    "hint": ""
+   },
+   "index.project.t48": {
+    "section": "project",
+    "kind": "t",
+    "ord": 121,
+    "en": "mab-app.eu.org",
+    "id": "mab-app.eu.org",
+    "hint": ""
+   },
+   "index.project.t49": {
+    "section": "project",
+    "kind": "t",
+    "ord": 122,
+    "en": "Repository",
+    "id": "Repository",
+    "hint": ""
+   },
+   "index.project.t50": {
+    "section": "project",
+    "kind": "t",
+    "ord": 123,
+    "en": "Web Platform",
+    "id": "Web Platform",
+    "hint": ""
+   },
+   "index.project.t51": {
+    "section": "project",
+    "kind": "t",
+    "ord": 124,
+    "en": "App Catalog",
+    "id": "App Catalog",
+    "hint": ""
+   },
+   "index.project.t52": {
+    "section": "project",
+    "kind": "t",
+    "ord": 125,
+    "en": "PM",
+    "id": "PM",
+    "hint": ""
+   },
+   "index.project.t53": {
+    "section": "project",
+    "kind": "t",
     "ord": 126,
-    "en": "Send Message",
-    "id": "Kirim Pesan",
+    "en": "Company Profile",
+    "id": "Company Profile",
+    "hint": ""
+   },
+   "index.project.t54": {
+    "section": "project",
+    "kind": "t",
+    "ord": 127,
+    "en": "Pandawa Mebel",
+    "id": "Pandawa Mebel",
+    "hint": ""
+   },
+   "index.project.t55": {
+    "section": "project",
+    "kind": "t",
+    "ord": 129,
+    "en": "An HPL &amp; aluminium furniture website: kitchen sets, wardrobes, and partitions with a clean, convincing product presentation.",
+    "id": "Website furniture HPL &amp; aluminium: kitchen set, lemari, dan partisi dengan presentasi produk yang bersih dan meyakinkan.",
+    "hint": ""
+   },
+   "index.project.t56": {
+    "section": "project",
+    "kind": "t",
+    "ord": 130,
+    "en": "pandawamebel.pages.dev",
+    "id": "pandawamebel.pages.dev",
+    "hint": ""
+   },
+   "index.project.t57": {
+    "section": "project",
+    "kind": "t",
+    "ord": 131,
+    "en": "Company Profile",
+    "id": "Company Profile",
+    "hint": ""
+   },
+   "index.project.t58": {
+    "section": "project",
+    "kind": "t",
+    "ord": 132,
+    "en": "Product Catalog",
+    "id": "Product Catalog",
+    "hint": ""
+   },
+   "index.project.t59": {
+    "section": "project",
+    "kind": "t",
+    "ord": 133,
+    "en": "Basic SEO",
+    "id": "Basic SEO",
+    "hint": ""
+   },
+   "index.project.t60": {
+    "section": "project",
+    "kind": "t",
+    "ord": 134,
+    "en": "AW",
+    "id": "AW",
+    "hint": ""
+   },
+   "index.project.t61": {
+    "section": "project",
+    "kind": "t",
+    "ord": 135,
+    "en": "Company Profile",
+    "id": "Company Profile",
+    "hint": ""
+   },
+   "index.project.t62": {
+    "section": "project",
+    "kind": "t",
+    "ord": 136,
+    "en": "Afina &amp; Wisnu Digital Invitation",
+    "id": "Afina &amp; Wisnu Digital Invitation",
+    "hint": ""
+   },
+   "index.project.t63": {
+    "section": "project",
+    "kind": "t",
+    "ord": 138,
+    "en": "A digital invitation with guest names via URL, digital gifts, music, RSVP confirmation, and a wishes column.",
+    "id": "Undangan digital dengan nama tamu via URL, gift digital, musik, konfirmasi kehadiran, dan kolom wishes.",
+    "hint": ""
+   },
+   "index.project.t64": {
+    "section": "project",
+    "kind": "t",
+    "ord": 139,
+    "en": "afina-wisnu.pages.dev",
+    "id": "afina-wisnu.pages.dev",
+    "hint": ""
+   },
+   "index.project.t65": {
+    "section": "project",
+    "kind": "t",
+    "ord": 140,
+    "en": "Digital Invitation",
+    "id": "Digital Invitation",
+    "hint": ""
+   },
+   "index.project.t66": {
+    "section": "project",
+    "kind": "t",
+    "ord": 141,
+    "en": "RSVP",
+    "id": "RSVP",
+    "hint": ""
+   },
+   "index.project.t67": {
+    "section": "project",
+    "kind": "t",
+    "ord": 142,
+    "en": "Digital Gift",
+    "id": "Digital Gift",
+    "hint": ""
+   },
+   "index.services.t1": {
+    "section": "services",
+    "kind": "t",
+    "ord": 143,
+    "en": "Services",
+    "id": "Layanan",
+    "hint": ""
+   },
+   "index.services.t2": {
+    "section": "services",
+    "kind": "t",
+    "ord": 144,
+    "en": "Choose the service that best fits your product stage right now.",
+    "id": "Pilih layanan yang paling sesuai dengan tahap produk Anda saat ini.",
+    "hint": ""
+   },
+   "index.services.t3": {
+    "section": "services",
+    "kind": "t",
+    "ord": 145,
+    "en": "Web Development",
+    "id": "Web Development",
+    "hint": ""
+   },
+   "index.services.t4": {
+    "section": "services",
+    "kind": "t",
+    "ord": 146,
+    "en": "Fast, responsive, and easy-to-maintain web applications — from MVP to a product ready for users.",
+    "id": "Aplikasi web cepat, responsif, dan mudah dirawat — dari MVP sampai produk yang siap dipakai pengguna.",
+    "hint": ""
+   },
+   "index.services.t5": {
+    "section": "services",
+    "kind": "t",
+    "ord": 147,
+    "en": "React / Vite / Astro",
+    "id": "React / Vite / Astro",
+    "hint": ""
+   },
+   "index.services.t6": {
+    "section": "services",
+    "kind": "t",
+    "ord": 148,
+    "en": "API integration &amp; deployment",
+    "id": "Integrasi API &amp; deployment",
+    "hint": ""
+   },
+   "index.services.t7": {
+    "section": "services",
+    "kind": "t",
+    "ord": 149,
+    "en": "Performance and clean structure",
+    "id": "Performa dan struktur rapi",
+    "hint": ""
+   },
+   "index.services.t8": {
+    "section": "services",
+    "kind": "t",
+    "ord": 150,
+    "en": "AI Automation",
+    "id": "AI Automation",
+    "hint": ""
+   },
+   "index.services.t9": {
+    "section": "services",
+    "kind": "t",
+    "ord": 151,
+    "en": "Automated workflows that cut repetitive work and connect the tools you already use.",
+    "id": "Workflow otomatis yang memangkas pekerjaan berulang dan menghubungkan tools yang sudah Anda pakai.",
+    "hint": ""
+   },
+   "index.services.t10": {
+    "section": "services",
+    "kind": "t",
+    "ord": 152,
+    "en": "Business process automation",
+    "id": "Otomasi proses bisnis",
+    "hint": ""
+   },
+   "index.services.t11": {
+    "section": "services",
+    "kind": "t",
+    "ord": 153,
+    "en": "Practical AI workflows",
+    "id": "Workflow AI yang praktis",
+    "hint": ""
+   },
+   "index.services.t12": {
+    "section": "services",
+    "kind": "t",
+    "ord": 154,
+    "en": "Usage documentation",
+    "id": "Dokumentasi cara pakai",
+    "hint": ""
+   },
+   "index.services.t13": {
+    "section": "services",
+    "kind": "t",
+    "ord": 155,
+    "en": "Landing Page / Company Profile",
+    "id": "Landing Page / Company Profile",
+    "hint": ""
+   },
+   "index.services.t14": {
+    "section": "services",
+    "kind": "t",
+    "ord": 156,
+    "en": "Pages that explain your product clearly and guide visitors toward the next action.",
+    "id": "Halaman yang menjelaskan produk secara jelas dan mengarahkan pengunjung ke tindakan berikutnya.",
+    "hint": ""
+   },
+   "index.services.t15": {
+    "section": "services",
+    "kind": "t",
+    "ord": 157,
+    "en": "Sharp content structure",
+    "id": "Struktur konten yang tajam",
+    "hint": ""
+   },
+   "index.services.t16": {
+    "section": "services",
+    "kind": "t",
+    "ord": 158,
+    "en": "Premium &amp; responsive design",
+    "id": "Desain premium &amp; responsif",
+    "hint": ""
+   },
+   "index.services.t17": {
+    "section": "services",
+    "kind": "t",
+    "ord": 159,
+    "en": "Conversion focus",
+    "id": "Fokus konversi",
+    "hint": ""
+   },
+   "index.services.t18": {
+    "section": "services",
+    "kind": "t",
+    "ord": 160,
+    "en": "UI Redesign CMS",
+    "id": "UI Redesign CMS",
+    "hint": ""
+   },
+   "index.services.t19": {
+    "section": "services",
+    "kind": "t",
+    "ord": 161,
+    "en": "Refresh a legacy CMS into a clean, consistent interface that is comfortable to use every day.",
+    "id": "Perbarui tampilan CMS lama menjadi antarmuka yang bersih, konsisten, dan nyaman digunakan setiap hari.",
+    "hint": ""
+   },
+   "index.services.t20": {
+    "section": "services",
+    "kind": "t",
+    "ord": 162,
+    "en": "UI &amp; UX audit",
+    "id": "Audit UI &amp; UX",
+    "hint": ""
+   },
+   "index.services.t21": {
+    "section": "services",
+    "kind": "t",
+    "ord": 163,
+    "en": "Consistent component system",
+    "id": "Sistem komponen konsisten",
+    "hint": ""
+   },
+   "index.services.t22": {
+    "section": "services",
+    "kind": "t",
+    "ord": 164,
+    "en": "Gradual design migration",
+    "id": "Migrasi desain bertahap",
     "hint": ""
    },
    "index.contact.t1": {
     "section": "contact",
     "kind": "t",
-    "ord": 127,
-    "en": "Let's Work Together",
-    "id": "Mari Bekerja Sama",
+    "ord": 165,
+    "en": "Let's build something useful.",
+    "id": "Mari bangun sesuatu yang berguna.",
     "hint": ""
    },
    "index.contact.t2": {
     "section": "contact",
     "kind": "t",
-    "ord": 128,
-    "en": "Got a process you want to automate? Or want to learn how to do it yourself. Let's talk about your project.",
-    "id": "Ada proses yang ingin diotomatisasi? Atau mau belajar cara buatnya sendiri. Mari bicarakan project anda.",
+    "ord": 166,
+    "en": "Tell me about your project needs — main features, target users, and your expected timeline. I will reply with the most sensible next step.",
+    "id": "Ceritakan kebutuhan proyek Anda — fitur utama, target pengguna, dan waktu yang Anda harapkan. Saya akan membalas dengan langkah berikutnya yang paling masuk akal.",
     "hint": ""
    },
    "index.contact.t3": {
     "section": "contact",
     "kind": "t",
-    "ord": 133,
-    "en": "Service",
-    "id": "Layanan",
+    "ord": 167,
+    "en": "Prepare a message for WhatsApp",
+    "id": "Siapkan pesan untuk WhatsApp",
     "hint": ""
    },
    "index.contact.t4": {
     "section": "contact",
     "kind": "t",
-    "ord": 134,
-    "en": "Name",
-    "id": "Nama",
+    "ord": 168,
+    "en": "Prepare a message for email",
+    "id": "Siapkan pesan untuk email",
     "hint": ""
    },
    "index.contact.t5": {
     "section": "contact",
     "kind": "t",
-    "ord": 135,
-    "en": "Phone Number",
-    "id": "Nomor Telepon",
+    "ord": 169,
+    "en": "Structured response",
+    "id": "Respon terstruktur",
     "hint": ""
    },
    "index.contact.t6": {
     "section": "contact",
     "kind": "t",
-    "ord": 136,
-    "en": "Message",
-    "id": "Pesan",
+    "ord": 170,
+    "en": "Clear scope",
+    "id": "Ruang lingkup jelas",
     "hint": ""
    },
    "index.contact.t7": {
     "section": "contact",
     "kind": "t",
-    "ord": 137,
-    "en": "Send Message",
-    "id": "Kirim Pesan",
+    "ord": 171,
+    "en": "Outcome focus",
+    "id": "Fokus hasil",
     "hint": ""
    },
    "index.contact.t8": {
     "section": "contact",
     "kind": "t",
-    "ord": 138,
-    "en": "AI AUTOMATION CASE STUDY",
-    "id": "STUDI KASUS OTOMATISASI AI",
+    "ord": 175,
+    "en": "Name",
+    "id": "Nama",
     "hint": ""
    },
    "index.contact.t9": {
     "section": "contact",
     "kind": "t",
-    "ord": 139,
-    "en": "AI CV Screening Automation",
-    "id": "Otomatisasi Screening CV Berbasis AI",
+    "ord": 176,
+    "en": "Message",
+    "id": "Pesan",
     "hint": ""
    },
    "index.contact.t10": {
     "section": "contact",
     "kind": "t",
-    "ord": 140,
-    "en": "A complete recruitment screening workflow designed to replace repetitive administrative work with an automated, AI-powered process.",
-    "id": "Alur kerja screening rekrutmen lengkap yang dirancang untuk menggantikan pekerjaan administratif berulang dengan proses otomatis berbasis AI.",
+    "ord": 177,
+    "en": "Send Message",
+    "id": "Kirim Pesan",
     "hint": ""
    },
    "index.contact.t11": {
     "section": "contact",
     "kind": "t",
-    "ord": 141,
-    "en": "CV Submission",
-    "id": "Kirim CV",
-    "hint": ""
-   },
-   "index.contact.t12": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 142,
-    "en": "File Size Validation",
-    "id": "Validasi Ukuran File",
-    "hint": ""
-   },
-   "index.contact.t13": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 143,
-    "en": "Duplicate Check",
-    "id": "Cek Duplikat",
-    "hint": ""
-   },
-   "index.contact.t14": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 144,
-    "en": "Upload &amp; Download in Google Drive",
-    "id": "Upload &amp; Download di Google Drive",
-    "hint": ""
-   },
-   "index.contact.t15": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 145,
-    "en": "AI Evaluation &amp; Decision",
-    "id": "Evaluasi &amp; Keputusan AI",
-    "hint": ""
-   },
-   "index.contact.t16": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 146,
-    "en": "Data Logging in Sheet",
-    "id": "Pendataan di Sheet",
-    "hint": ""
-   },
-   "index.contact.t17": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 147,
-    "en": "Send Results to Applicant Email",
-    "id": "Kirim Hasilnya ke Email Pendaftar",
-    "hint": ""
-   },
-   "index.contact.t18": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 148,
-    "en": "Everything Runs Automatically",
-    "id": "Semuanya Berjalan Otomatis",
-    "hint": ""
-   },
-   "index.contact.t19": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 149,
-    "en": "CV Submission",
-    "id": "Kirim CV",
-    "hint": ""
-   },
-   "index.contact.t20": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 150,
-    "en": "File Size Validation",
-    "id": "Validasi Ukuran File",
-    "hint": ""
-   },
-   "index.contact.t21": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 151,
-    "en": "Duplicate Check",
-    "id": "Cek Duplikat",
-    "hint": ""
-   },
-   "index.contact.t22": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 152,
-    "en": "Upload &amp; Download in Google Drive",
-    "id": "Upload &amp; Download di Google Drive",
-    "hint": ""
-   },
-   "index.contact.t23": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 153,
-    "en": "AI Evaluation &amp; Decision",
-    "id": "Evaluasi &amp; Keputusan AI",
-    "hint": ""
-   },
-   "index.contact.t24": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 154,
-    "en": "Data Logging in Sheet",
-    "id": "Pendataan di Sheet",
-    "hint": ""
-   },
-   "index.contact.t25": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 155,
-    "en": "Send Results to Applicant Email",
-    "id": "Kirim Hasilnya ke Email Pendaftar",
-    "hint": ""
-   },
-   "index.contact.t26": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 156,
-    "en": "Everything Runs Automatically",
-    "id": "Semuanya Berjalan Otomatis",
-    "hint": ""
-   },
-   "index.contact.t27": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 157,
-    "en": "The Problem",
-    "id": "Masalahnya",
-    "hint": ""
-   },
-   "index.contact.t28": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 158,
-    "en": "Recruiters spend valuable time downloading CVs one by one.",
-    "id": "Perekrut menghabiskan waktu untuk mengunduh CV satu per satu.",
-    "hint": ""
-   },
-   "index.contact.t29": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 159,
-    "en": "CVs must be reviewed manually, results recorded in Google Sheets, and emails sent individually to candidates.",
-    "id": "CV harus dibaca manual, hasilnya dicatat di Google Sheets, lalu email dikirim satu per satu kepada kandidat.",
-    "hint": ""
-   },
-   "index.contact.t30": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 160,
-    "en": "Repetitive administrative work may require multiple people to handle the process.",
-    "id": "Pekerjaan administratif yang berulang dapat membutuhkan beberapa tenaga manusia.",
-    "hint": ""
-   },
-   "index.contact.t31": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 161,
-    "en": "The repeated process slows recruitment and makes consistent evaluation harder to maintain.",
-    "id": "Proses berulang memperlambat perekrutan dan menyulitkan menjaga konsistensi evaluasi.",
-    "hint": ""
-   },
-   "index.contact.t32": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 162,
-    "en": "The Solution",
-    "id": "Solusinya",
-    "hint": ""
-   },
-   "index.contact.t33": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 163,
-    "en": "Collects CV submissions through an online form.",
-    "id": "Mengumpulkan kiriman CV melalui formulir online.",
-    "hint": ""
-   },
-   "index.contact.t34": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 164,
-    "en": "Validates file size and detects duplicate applications automatically.",
-    "id": "Memvalidasi ukuran file dan mengecek duplikat secara otomatis.",
-    "hint": ""
-   },
-   "index.contact.t35": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 165,
-    "en": "Stores PDF CVs in Google Drive and extracts their text automatically.",
-    "id": "Menyimpan CV PDF di Google Drive dan menarik teksnya secara otomatis.",
-    "hint": ""
-   },
-   "index.contact.t36": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 166,
-    "en": "Uses Google Gemini AI to evaluate each CV against predefined job requirements.",
-    "id": "Menggunakan Google Gemini AI untuk menilai CV berdasarkan kriteria posisi yang telah ditetapkan.",
-    "hint": ""
-   },
-   "index.contact.t37": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 167,
-    "en": "Records screening results in Google Sheets and sends acceptance or rejection emails automatically.",
-    "id": "Mencatat hasil screening di Google Sheets dan mengirim email penerimaan atau penolakan secara otomatis.",
-    "hint": ""
-   },
-   "index.contact.t38": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 168,
-    "en": "The Result",
-    "id": "Hasilnya",
-    "hint": ""
-   },
-   "index.contact.t39": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 169,
-    "en": "Significantly reduces repetitive manual screening work.",
-    "id": "Memangkas pekerjaan penyaringan manual yang berulang secara drastis.",
-    "hint": ""
-   },
-   "index.contact.t40": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 170,
-    "en": "Provides more consistent candidate evaluations with AI assistance.",
-    "id": "Memberikan penilaian kandidat yang lebih konsisten dengan dukungan AI.",
-    "hint": ""
-   },
-   "index.contact.t41": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 171,
-    "en": "Automatically responds to candidates by email.",
-    "id": "Memberikan respons email otomatis kepada setiap pelamar.",
-    "hint": ""
-   },
-   "index.contact.t42": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 172,
-    "en": "Keeps recruitment data organized in Google Sheets.",
-    "id": "Membuat seluruh data rekrutmen lebih terorganisir di Google Sheets.",
-    "hint": ""
-   },
-   "index.contact.t43": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 173,
-    "en": "The system runs automatically, allowing recruiters to focus on interviews and decision-making instead of manual administrative tasks.",
-    "id": "Sistem berjalan otomatis, sehingga perekrut dapat fokus pada tahap wawancara dan pengambilan keputusan daripada urusan administrasi manual.",
-    "hint": ""
-   },
-   "index.contact.t44": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 174,
-    "en": "Efficiency note:",
-    "id": "Catatan efisiensi:",
-    "hint": ""
-   },
-   "index.contact.t45": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 175,
-    "en": "No unverified percentage is claimed here. Actual efficiency can be measured after a manual-vs-automated benchmark.",
-    "id": "Tidak ada persentase yang belum terverifikasi yang diklaim di sini. Efisiensi aktual dapat diukur melalui benchmark proses manual dibandingkan otomatis.",
-    "hint": ""
-   },
-   "index.contact.t46": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 176,
-    "en": "Watch Video",
-    "id": "Tonton Video",
-    "hint": ""
-   },
-   "index.contact.t47": {
-    "section": "contact",
-    "kind": "t",
     "ord": 178,
-    "en": "Workflow Example",
-    "id": "Contoh Alur Kerja",
-    "hint": ""
-   },
-   "index.contact.t48": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 179,
-    "en": "End-to-end recruitment automation",
-    "id": "Otomatisasi rekrutmen end-to-end",
-    "hint": ""
-   },
-   "index.contact.t49": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 180,
-    "en": "Send Message",
-    "id": "Kirim Pesan",
-    "hint": ""
-   },
-   "index.contact.t50": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 181,
-    "en": "Service",
-    "id": "Layanan",
-    "hint": ""
-   },
-   "index.contact.t51": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 182,
-    "en": "Name",
-    "id": "Nama",
-    "hint": ""
-   },
-   "index.contact.t52": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 183,
-    "en": "Phone Number",
-    "id": "Nomor Telepon",
-    "hint": ""
-   },
-   "index.contact.t53": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 184,
-    "en": "Message",
-    "id": "Pesan",
-    "hint": ""
-   },
-   "index.contact.t54": {
-    "section": "contact",
-    "kind": "t",
-    "ord": 185,
-    "en": "Send Message",
-    "id": "Kirim Pesan",
+    "en": "Messages go straight to my inbox.",
+    "id": "Pesan langsung masuk ke inbox saya.",
     "hint": ""
    },
    "index.footer.t1": {
     "section": "footer",
     "kind": "t",
-    "ord": 186,
-    "en": "Built with plain HTML — hosted on GitHub Pages.",
-    "id": "Dibangun dengan HTML murni — hosted di GitHub Pages.",
+    "ord": 179,
+    "en": "Junior Full Stack Website/Software Developer<br>AI Automation Engineer",
+    "id": "Junior Full Stack Website/Software Developer<br>AI Automation Engineer",
+    "hint": ""
+   },
+   "index.footer.t2": {
+    "section": "footer",
+    "kind": "t",
+    "ord": 181,
+    "en": "Home",
+    "id": "Beranda",
+    "hint": ""
+   },
+   "index.footer.t3": {
+    "section": "footer",
+    "kind": "t",
+    "ord": 183,
+    "en": "About",
+    "id": "Tentang",
+    "hint": ""
+   },
+   "index.footer.t4": {
+    "section": "footer",
+    "kind": "t",
+    "ord": 185,
+    "en": "Skills",
+    "id": "Keahlian",
+    "hint": ""
+   },
+   "index.footer.t5": {
+    "section": "footer",
+    "kind": "t",
+    "ord": 187,
+    "en": "Projects",
+    "id": "Proyek",
+    "hint": ""
+   },
+   "index.footer.t6": {
+    "section": "footer",
+    "kind": "t",
+    "ord": 189,
+    "en": "Services",
+    "id": "Layanan",
+    "hint": ""
+   },
+   "index.footer.t7": {
+    "section": "footer",
+    "kind": "t",
+    "ord": 191,
+    "en": "Contact",
+    "id": "Kontak",
     "hint": ""
    },
    "index.header.a1": {
     "section": "header",
     "kind": "a",
-    "ord": 1,
-    "en": "#contact",
+    "ord": 0,
+    "en": "#home",
     "id": null,
-    "hint": "Tautan — Hire Me"
+    "hint": "Tautan — Junior Full Stack Website/Software Developer AI Automation E"
    },
    "index.header.a2": {
     "section": "header",
     "kind": "a",
-    "ord": 3,
-    "en": "#home",
+    "ord": 2,
+    "en": "#contact",
     "id": null,
-    "hint": "Tautan — Home"
+    "hint": "Tautan — Start Project"
    },
    "index.header.a3": {
     "section": "header",
     "kind": "a",
-    "ord": 5,
-    "en": "#services",
+    "ord": 4,
+    "en": "#home",
     "id": null,
-    "hint": "Tautan — Services"
+    "hint": "Tautan — Home"
    },
    "index.header.a4": {
     "section": "header",
     "kind": "a",
-    "ord": 7,
-    "en": "#skill",
+    "ord": 6,
+    "en": "#about",
     "id": null,
-    "hint": "Tautan — Skills"
+    "hint": "Tautan — About"
    },
    "index.header.a5": {
     "section": "header",
     "kind": "a",
-    "ord": 9,
-    "en": "#project",
+    "ord": 8,
+    "en": "#skill",
     "id": null,
-    "hint": "Tautan — Projects"
+    "hint": "Tautan — Skills"
    },
    "index.header.a6": {
     "section": "header",
     "kind": "a",
-    "ord": 11,
-    "en": "#contact",
+    "ord": 10,
+    "en": "#project",
     "id": null,
-    "hint": "Tautan — Contact"
+    "hint": "Tautan — Projects"
    },
    "index.header.a7": {
     "section": "header",
     "kind": "a",
-    "ord": 13,
+    "ord": 12,
+    "en": "#services",
+    "id": null,
+    "hint": "Tautan — Services"
+   },
+   "index.header.a8": {
+    "section": "header",
+    "kind": "a",
+    "ord": 14,
     "en": "#contact",
     "id": null,
-    "hint": "Tautan — Hire Me"
+    "hint": "Tautan — Contact"
+   },
+   "index.header.a9": {
+    "section": "header",
+    "kind": "a",
+    "ord": 16,
+    "en": "#contact",
+    "id": null,
+    "hint": "Tautan — Start Project"
    },
    "index.home.a1": {
     "section": "home",
     "kind": "a",
-    "ord": 17,
+    "ord": 21,
     "en": "#project",
     "id": null,
-    "hint": "Tautan — See how it works ↓"
+    "hint": "Tautan — View Projects"
    },
    "index.home.a2": {
     "section": "home",
     "kind": "a",
-    "ord": 19,
+    "ord": 23,
     "en": "#contact",
     "id": null,
-    "hint": "Tautan — Get in touch"
+    "hint": "Tautan — Contact Me"
    },
    "index.home.a3": {
     "section": "home",
     "kind": "a",
-    "ord": 21,
+    "ord": 36,
     "en": "foto-profil-transparan-tajam.png",
     "id": null,
     "hint": "Gambar — Muhammad Aslambik"
    },
-   "index.services.a1": {
-    "section": "services",
-    "kind": "a",
-    "ord": 28,
-    "en": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png",
-    "id": null,
-    "hint": "Gambar — n8n logo"
-   },
-   "index.skill.a1": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 40,
-    "en": "https://cdn.simpleicons.org/n8n/EA4B71",
-    "id": null,
-    "hint": "Gambar — n8n logo"
-   },
-   "index.skill.a2": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 41,
-    "en": "https://cdn.simpleicons.org/n8n/EA4B71",
-    "id": null,
-    "hint": "Gambar — n8n logo"
-   },
-   "index.skill.a3": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 42,
-    "en": "assets/img/img-180a2c1999.png",
-    "id": null,
-    "hint": "Gambar — REST API logo"
-   },
-   "index.skill.a4": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 43,
-    "en": "assets/img/img-6df32e2a39.png",
-    "id": null,
-    "hint": "Gambar — AI LLM logo"
-   },
-   "index.skill.a5": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 44,
-    "en": "https://cdn.simpleicons.org/hubspot/FF7A59",
-    "id": null,
-    "hint": "Gambar — CRM logo"
-   },
-   "index.skill.a6": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 45,
-    "en": "https://cdn.simpleicons.org/postgresql/4169E1",
-    "id": null,
-    "hint": "Gambar — Database logo"
-   },
-   "index.skill.a7": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 46,
-    "en": "https://cdn.simpleicons.org/elastic/00BFB3",
-    "id": null,
-    "hint": "Gambar — Logging logo"
-   },
-   "index.skill.a8": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 47,
-    "en": "https://cdn.simpleicons.org/python/3776AB",
-    "id": null,
-    "hint": "Gambar — Python logo"
-   },
-   "index.skill.a9": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 48,
-    "en": "https://cdn.simpleicons.org/javascript/F7DF1E",
-    "id": null,
-    "hint": "Gambar — JavaScript logo"
-   },
-   "index.skill.a10": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 49,
-    "en": "https://cdn.simpleicons.org/docker/2496ED",
-    "id": null,
-    "hint": "Gambar — Docker logo"
-   },
-   "index.skill.a11": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 50,
-    "en": "assets/img/img-5491093119.jpg",
-    "id": null,
-    "hint": "Gambar — VPS logo"
-   },
-   "index.skill.a12": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 51,
-    "en": "https://cdn.simpleicons.org/readthedocs/8B5CF6",
-    "id": null,
-    "hint": "Gambar — Documentation logo"
-   },
-   "index.skill.a13": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 52,
-    "en": "https://cdn.simpleicons.org/n8n/EA4B71",
-    "id": null,
-    "hint": "Gambar — n8n logo"
-   },
-   "index.skill.a14": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 53,
-    "en": "assets/img/img-180a2c1999.png",
-    "id": null,
-    "hint": "Gambar — REST API logo"
-   },
-   "index.skill.a15": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 54,
-    "en": "assets/img/img-6df32e2a39.png",
-    "id": null,
-    "hint": "Gambar — AI LLM logo"
-   },
-   "index.skill.a16": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 55,
-    "en": "https://cdn.simpleicons.org/hubspot/FF7A59",
-    "id": null,
-    "hint": "Gambar — CRM logo"
-   },
-   "index.skill.a17": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 56,
-    "en": "https://cdn.simpleicons.org/postgresql/4169E1",
-    "id": null,
-    "hint": "Gambar — Database logo"
-   },
-   "index.skill.a18": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 57,
-    "en": "https://cdn.simpleicons.org/elastic/00BFB3",
-    "id": null,
-    "hint": "Gambar — Logging logo"
-   },
-   "index.skill.a19": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 58,
-    "en": "https://cdn.simpleicons.org/python/3776AB",
-    "id": null,
-    "hint": "Gambar — Python logo"
-   },
-   "index.skill.a20": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 59,
-    "en": "https://cdn.simpleicons.org/javascript/F7DF1E",
-    "id": null,
-    "hint": "Gambar — JavaScript logo"
-   },
-   "index.skill.a21": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 60,
-    "en": "https://cdn.simpleicons.org/docker/2496ED",
-    "id": null,
-    "hint": "Gambar — Docker logo"
-   },
-   "index.skill.a22": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 61,
-    "en": "assets/img/img-5491093119.jpg",
-    "id": null,
-    "hint": "Gambar — VPS logo"
-   },
-   "index.skill.a23": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 62,
-    "en": "https://cdn.simpleicons.org/readthedocs/8B5CF6",
-    "id": null,
-    "hint": "Gambar — Documentation logo"
-   },
-   "index.skill.a24": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 65,
-    "en": "https://cdn.simpleicons.org/wordpress/21759B",
-    "id": null,
-    "hint": "Gambar — WordPress logo"
-   },
-   "index.skill.a25": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 66,
-    "en": "https://cdn.simpleicons.org/github/24292F",
-    "id": null,
-    "hint": "Gambar — GitHub logo"
-   },
-   "index.skill.a26": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 67,
-    "en": "https://cdn.simpleicons.org/wordpress/21759B",
-    "id": null,
-    "hint": "Gambar — WordPress logo"
-   },
-   "index.skill.a27": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 68,
-    "en": "https://cdn.simpleicons.org/github/24292F",
-    "id": null,
-    "hint": "Gambar — GitHub logo"
-   },
-   "index.skill.a28": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 71,
-    "en": "https://cdn.simpleicons.org/docker/2496ED",
-    "id": null,
-    "hint": "Gambar — Docker logo"
-   },
-   "index.skill.a29": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 72,
-    "en": "https://cdn.simpleicons.org/whatsapp/25D366",
-    "id": null,
-    "hint": "Gambar — WhatsApp logo"
-   },
-   "index.skill.a30": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 73,
-    "en": "https://fonnte.com/wp-content/uploads/2023/03/Logo-Fonnte-1536x368.png",
-    "id": null,
-    "hint": "Gambar — Fonnte logo"
-   },
-   "index.skill.a31": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 74,
-    "en": "https://cdn.simpleicons.org/telegram/26A5E4",
-    "id": null,
-    "hint": "Gambar — Telegram logo"
-   },
-   "index.skill.a32": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 75,
-    "en": "https://cdn.simpleicons.org/tailscale/4C9EEB",
-    "id": null,
-    "hint": "Gambar — Tailscale logo"
-   },
-   "index.skill.a33": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 76,
-    "en": "https://cdn.simpleicons.org/youtube/FF0000",
-    "id": null,
-    "hint": "Gambar — YouTube logo"
-   },
-   "index.skill.a34": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 77,
-    "en": "https://cdn.simpleicons.org/googlesheets/34A853",
-    "id": null,
-    "hint": "Gambar — Google Sheets logo"
-   },
-   "index.skill.a35": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 78,
-    "en": "https://cdn.simpleicons.org/googledrive/4285F4",
-    "id": null,
-    "hint": "Gambar — Google Drive logo"
-   },
-   "index.skill.a36": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 79,
-    "en": "https://cdn.simpleicons.org/gmail/EA4335",
-    "id": null,
-    "hint": "Gambar — Gmail logo"
-   },
-   "index.skill.a37": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 80,
-    "en": "https://cdn.simpleicons.org/google/4285F4",
-    "id": null,
-    "hint": "Gambar — Google logo"
-   },
-   "index.skill.a38": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 81,
-    "en": "https://cdn.simpleicons.org/googlegemini/8E75B2",
-    "id": null,
-    "hint": "Gambar — Google Gemini logo"
-   },
-   "index.skill.a39": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 82,
-    "en": "https://cdn.simpleicons.org/anthropic/D97757",
-    "id": null,
-    "hint": "Gambar — Claude AI logo"
-   },
-   "index.skill.a40": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 83,
-    "en": "https://cdn.simpleicons.org/openai/10A37F",
-    "id": null,
-    "hint": "Gambar — ChatGPT logo"
-   },
-   "index.skill.a41": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 84,
-    "en": "https://cdn.simpleicons.org/deepseek/4D6BFE",
-    "id": null,
-    "hint": "Gambar — DeepSeek logo"
-   },
-   "index.skill.a42": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 85,
-    "en": "https://cdn.simpleicons.org/docker/2496ED",
-    "id": null,
-    "hint": "Gambar — Docker logo"
-   },
-   "index.skill.a43": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 86,
-    "en": "https://cdn.simpleicons.org/whatsapp/25D366",
-    "id": null,
-    "hint": "Gambar — WhatsApp logo"
-   },
-   "index.skill.a44": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 87,
-    "en": "https://fonnte.com/wp-content/uploads/2023/03/Logo-Fonnte-1536x368.png",
-    "id": null,
-    "hint": "Gambar — Fonnte logo"
-   },
-   "index.skill.a45": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 88,
-    "en": "https://cdn.simpleicons.org/telegram/26A5E4",
-    "id": null,
-    "hint": "Gambar — Telegram logo"
-   },
-   "index.skill.a46": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 89,
-    "en": "https://cdn.simpleicons.org/tailscale/4C9EEB",
-    "id": null,
-    "hint": "Gambar — Tailscale logo"
-   },
-   "index.skill.a47": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 90,
-    "en": "https://cdn.simpleicons.org/youtube/FF0000",
-    "id": null,
-    "hint": "Gambar — YouTube logo"
-   },
-   "index.skill.a48": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 91,
-    "en": "https://cdn.simpleicons.org/googlesheets/34A853",
-    "id": null,
-    "hint": "Gambar — Google Sheets logo"
-   },
-   "index.skill.a49": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 92,
-    "en": "https://cdn.simpleicons.org/googledrive/4285F4",
-    "id": null,
-    "hint": "Gambar — Google Drive logo"
-   },
-   "index.skill.a50": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 93,
-    "en": "https://cdn.simpleicons.org/gmail/EA4335",
-    "id": null,
-    "hint": "Gambar — Gmail logo"
-   },
-   "index.skill.a51": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 94,
-    "en": "https://cdn.simpleicons.org/google/4285F4",
-    "id": null,
-    "hint": "Gambar — Google logo"
-   },
-   "index.skill.a52": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 95,
-    "en": "https://cdn.simpleicons.org/googlegemini/8E75B2",
-    "id": null,
-    "hint": "Gambar — Google Gemini logo"
-   },
-   "index.skill.a53": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 96,
-    "en": "https://cdn.simpleicons.org/anthropic/D97757",
-    "id": null,
-    "hint": "Gambar — Claude AI logo"
-   },
-   "index.skill.a54": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 97,
-    "en": "https://cdn.simpleicons.org/openai/10A37F",
-    "id": null,
-    "hint": "Gambar — ChatGPT logo"
-   },
-   "index.skill.a55": {
-    "section": "skill",
-    "kind": "a",
-    "ord": 98,
-    "en": "https://cdn.simpleicons.org/deepseek/4D6BFE",
-    "id": null,
-    "hint": "Gambar — DeepSeek logo"
-   },
    "index.project.a1": {
     "section": "project",
     "kind": "a",
-    "ord": 104,
-    "en": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png",
+    "ord": 74,
+    "en": "#project",
     "id": null,
-    "hint": "Gambar — n8n logo"
+    "hint": "Tautan — A video player with a modern UI and a responsive visualizer "
    },
    "index.project.a2": {
     "section": "project",
     "kind": "a",
-    "ord": 110,
-    "en": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png",
+    "ord": 83,
+    "en": "https://mab-app.eu.org/mab-pdf/",
     "id": null,
-    "hint": "Gambar — n8n logo"
+    "hint": "Tautan — A Vite/React-based web PDF tool running fast on Cloudflare P"
    },
    "index.project.a3": {
     "section": "project",
     "kind": "a",
-    "ord": 116,
-    "en": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png",
+    "ord": 92,
+    "en": "#project",
     "id": null,
-    "hint": "Gambar — n8n logo"
+    "hint": "Tautan — A web file manager with clear navigation, tidy file handling"
    },
    "index.project.a4": {
     "section": "project",
     "kind": "a",
-    "ord": 120,
-    "en": "https://memorisejarah.eu.org",
+    "ord": 101,
+    "en": "https://mab-app.eu.org/mab-music/",
     "id": null,
-    "hint": "Tautan — Visit Website"
+    "hint": "Tautan — An AI music app powered by ACE-Step 1.5 for exploring and cr"
    },
    "index.project.a5": {
     "section": "project",
     "kind": "a",
-    "ord": 122,
-    "en": "https://github.com/muhammadaslambik/memorisejarah",
+    "ord": 110,
+    "en": "#project",
     "id": null,
-    "hint": "Tautan — View on GitHub"
+    "hint": "Tautan — A grassroots football game with a PES concept, featuring ant"
+   },
+   "index.project.a6": {
+    "section": "project",
+    "kind": "a",
+    "ord": 119,
+    "en": "https://mab-app.eu.org/",
+    "id": null,
+    "hint": "Tautan — A desktop & mobile app container repository bringing apps, g"
+   },
+   "index.project.a7": {
+    "section": "project",
+    "kind": "a",
+    "ord": 128,
+    "en": "https://pandawamebel.pages.dev/",
+    "id": null,
+    "hint": "Tautan — An HPL & aluminium furniture website: kitchen sets, wardrobe"
+   },
+   "index.project.a8": {
+    "section": "project",
+    "kind": "a",
+    "ord": 137,
+    "en": "https://afina-wisnu.pages.dev/",
+    "id": null,
+    "hint": "Tautan — A digital invitation with guest names via URL, digital gifts"
    },
    "index.contact.a1": {
     "section": "contact",
     "kind": "a",
-    "ord": 129,
-    "en": "mailto:job.muhammadaslambik@gmail.com",
+    "ord": 172,
+    "en": "https://github.com/muhammadaslambik",
     "id": null,
     "hint": "Tautan"
    },
    "index.contact.a2": {
     "section": "contact",
     "kind": "a",
-    "ord": 130,
-    "en": "https://github.com/muhammadaslambik",
+    "ord": 173,
+    "en": "https://www.linkedin.com/in/muhammadaslambik/",
     "id": null,
     "hint": "Tautan"
    },
    "index.contact.a3": {
     "section": "contact",
     "kind": "a",
-    "ord": 131,
-    "en": "https://www.linkedin.com/in/muhammadaslambik/",
-    "id": null,
-    "hint": "Tautan"
-   },
-   "index.contact.a4": {
-    "section": "contact",
-    "kind": "a",
-    "ord": 132,
+    "ord": 174,
     "en": "https://www.instagram.com/muhammad_aslambik",
     "id": null,
     "hint": "Tautan"
    },
-   "index.contact.a5": {
-    "section": "contact",
+   "index.footer.a1": {
+    "section": "footer",
     "kind": "a",
-    "ord": 177,
-    "en": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-logo.png",
+    "ord": 180,
+    "en": "#home",
     "id": null,
-    "hint": "Gambar — n8n logo"
+    "hint": "Tautan — Home"
+   },
+   "index.footer.a2": {
+    "section": "footer",
+    "kind": "a",
+    "ord": 182,
+    "en": "#about",
+    "id": null,
+    "hint": "Tautan — About"
+   },
+   "index.footer.a3": {
+    "section": "footer",
+    "kind": "a",
+    "ord": 184,
+    "en": "#skill",
+    "id": null,
+    "hint": "Tautan — Skills"
+   },
+   "index.footer.a4": {
+    "section": "footer",
+    "kind": "a",
+    "ord": 186,
+    "en": "#project",
+    "id": null,
+    "hint": "Tautan — Projects"
+   },
+   "index.footer.a5": {
+    "section": "footer",
+    "kind": "a",
+    "ord": 188,
+    "en": "#services",
+    "id": null,
+    "hint": "Tautan — Services"
+   },
+   "index.footer.a6": {
+    "section": "footer",
+    "kind": "a",
+    "ord": 190,
+    "en": "#contact",
+    "id": null,
+    "hint": "Tautan — Contact"
    }
   },
   "menus": {
@@ -1549,9 +1593,9 @@ export const pages: Record<string, PageTemplate> = {
      "newTab": false
     },
     {
-     "labelEn": "Services",
-     "labelId": "Layanan",
-     "href": "#services",
+     "labelEn": "About",
+     "labelId": "Tentang",
+     "href": "#about",
      "attrs": " data-navlink",
      "newTab": false
     },
@@ -1566,6 +1610,13 @@ export const pages: Record<string, PageTemplate> = {
      "labelEn": "Projects",
      "labelId": "Proyek",
      "href": "#project",
+     "attrs": " data-navlink",
+     "newTab": false
+    },
+    {
+     "labelEn": "Services",
+     "labelId": "Layanan",
+     "href": "#services",
      "attrs": " data-navlink",
      "newTab": false
     },
